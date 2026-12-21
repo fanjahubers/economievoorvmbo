@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkbladen – De loonladder</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/materiaal.css">
+<link rel="stylesheet" href="materiaal.css">
+<style>
+  .baan { background: #eef3fb; }
+  .kaartjes .klein b { color: var(--navy); }
+</style>
+<style id="pas-op-a4">@media print { .vel { zoom: 0.91; } }</style>
+</head>
+<body>
+<div class="balk"><nav class="kruimel" aria-label="Kruimelpad"><a href="../#/">Home</a> › <a href="../#/lessen">Lesideeën</a> › <a href="../#/idee/spel-de-loonladder">De loonladder</a> › Werkbladen</nav><button onclick="print()">Afdrukken / opslaan als pdf</button></div>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · leerlingenblad</span><h1>De loonladder</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="naam"><span>Namen:</span><span>Klas:</span></div>
+  <p>Vul de tabel in met de baantjeskaarten. Reken: <b>uurloon × uren = per week</b>. Een maand telt hier als <b>4 weken</b>.</p>
+  <table>
+    <tr><th>Kaart</th><th>Wie</th><th class="bedrag">Uurloon</th><th class="bedrag">Uren per week</th><th class="bedrag">Per week</th><th class="bedrag">Per maand</th></tr>
+    <tr><td>1</td><td></td><td class="bedrag">€</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr><td>2</td><td></td><td class="bedrag">€</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr><td>3</td><td></td><td class="bedrag">€</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr><td>4</td><td></td><td class="bedrag">€</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr><td>5</td><td></td><td class="bedrag">€</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr><td>6</td><td></td><td class="bedrag">€</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr><td>7</td><td></td><td class="bedrag">€</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr><td>8</td><td></td><td class="bedrag">€</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+  </table>
+  <p>Wie staat bovenaan de ladder per week? <span class="vak"></span> &nbsp;&nbsp; Wie staat onderaan? <span class="vak"></span></p>
+
+  <h2>Ontdek het zelf</h2>
+  <div class="opdracht"><span class="nr">1</span>Daan en Ayoub doen hetzelfde werk en werken evenveel uren. Hoeveel verdient Ayoub per week meer? Hoe kan dat? <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">2</span>Noah en Yara verdienen per week precies evenveel. Leg uit hoe dat kan. <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">3</span>Sara en Noah zijn allebei 16. Waarom krijgt Sara per uur meer? <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">4</span>Lisa wil € 100 per maand verdienen. Hoeveel uur per week moet ze dan werken? <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">5</span>Milan spaart voor een spelcomputer van € 420. Hoeveel weken moet hij werken? <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">6</span>Welk baantje zou jij kiezen? Kijk niet alleen naar het geld. <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Leerlingenblad</span></div>
+</section>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · knipvel</span><h1>Baantjeskaarten</h1></div><img src="../logo.svg" alt=""></div>
+  <p class="knip">Eén set per groepje. Knip langs de randen.</p>
+  <div class="kaartjes" id="kaarten"></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel baantjes</span></div>
+</section>
+
+<script>
+  const kaarten = [
+    [1, 'Folders bezorgen', 'Lisa, 15 jaar', 'Op woensdagmiddag langs de deuren.', 5, 4],
+    [2, 'Vakkenvuller', 'Daan, 15 jaar', 'Na schooltijd in de supermarkt.', 5, 8],
+    [3, 'Afwasser restaurant', 'Sara, 16 jaar', 'Op vrijdag- en zaterdagavond, tot laat.', 7, 9],
+    [4, 'Medewerker snackbar', 'Noah, 16 jaar', 'Friet bakken en bestellingen aannemen.', 6, 10],
+    [5, 'Kassamedewerker', 'Milan, 17 jaar', 'Achter de kassa in de bouwmarkt.', 7, 12],
+    [6, 'Vakkenvuller', 'Ayoub, 18 jaar', 'Na schooltijd in de supermarkt.', 9, 8],
+    [7, 'Fietskoerier', 'Yara, 18 jaar', 'Maaltijden bezorgen, ook als het regent.', 10, 6],
+    [8, 'Vakkenvuller', 'Jesse, 21 jaar', 'Naast zijn studie in de supermarkt.', 14, 8],
+  ];
+  document.getElementById('kaarten').innerHTML = kaarten.map(([nr, baan, wie, tekst, loon, uren]) =>
+    `<div class="baan"><span class="label">Kaart ${nr} · ${baan}</span><span class="klein"><b>${wie}</b><br>${tekst}</span><span class="groot">€ ${loon} per uur</span><span class="klein">${uren} uur per week</span></div>`).join('');
+</script>
+</body>
+</html>

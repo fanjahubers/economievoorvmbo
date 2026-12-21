@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digitaal codeslot – Economie voor vmbo</title>
+<link rel="stylesheet" href="../fonts/lettertypen.css">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<style>
+  :root { --navy: #1d2b53; --bg: #fbf7ef; --paars: #6c4ab6; --paars-licht: #efe9fa; --goud: #ffd23f; --groen: #2f9e6e; --rood: #d7263d; --lijn: #e6e0d2; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--navy); font: 18px/1.5 Inter, system-ui, sans-serif; display: flex; flex-direction: column; }
+  h1, h2, .label, .tijd, .scherm, .toets { font-family: "Space Grotesk", Inter, sans-serif; }
+  button { font: inherit; cursor: pointer; }
+
+  header { display: flex; align-items: center; gap: 24px; padding: 22px 40px 10px; }
+  header img { width: 56px; height: 56px; }
+  .label { display: block; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--paars); }
+  h1 { margin: 2px 0 0; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.1; }
+  .timer { margin-left: auto; display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid var(--lijn); border-radius: 18px; padding: 10px 14px 10px 20px; }
+  .tijd { font-size: clamp(30px, 3.6vw, 48px); font-weight: 700; min-width: 4.2ch; text-align: center; font-variant-numeric: tabular-nums; }
+  .tijd.bijna { color: var(--rood); }
+  .timer button { border: 0; background: var(--paars-licht); color: var(--paars); border-radius: 12px; padding: 10px 14px; font-weight: 600; font-size: 16px; }
+  .timer.aantal { margin-left: auto; padding-left: 16px; }
+  .timer.aantal + .timer { margin-left: 0; }
+  .aantal-label { font-weight: 600; font-size: 16px; color: #46506b; }
+  .timer.aantal .tijd { min-width: 1.6ch; }
+  .timer button.hoofd { background: var(--paars); color: #fff; }
+
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 10px 40px 30px; }
+  .uitleg { margin: 0 0 22px; font-size: 20px; color: #46506b; }
+  .sloten { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; }
+  .slot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+    background: #fff; border: 3px solid var(--lijn); border-radius: 24px; padding: 26px 16px 22px; color: var(--navy); transition: transform .12s, border-color .12s; }
+  .slot:hover { transform: translateY(-3px); border-color: var(--paars); }
+  .slot .nr { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--paars); }
+  .slot .naam { font-weight: 600; font-size: 19px; line-height: 1.25; }
+  .slot svg { width: 74px; height: 74px; }
+  .slot.eind { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .slot.eind .nr { color: var(--goud); }
+  .slot.docent { cursor: default; background: transparent; border-style: dashed; }
+  .slot.docent:hover { transform: none; border-color: var(--lijn); }
+  .slot.docent .naam { color: #46506b; }
+  .slot.docent small { color: #46506b; }
+
+  /* kiezen van een escaperoom */
+  .kies { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .kies a { display: block; background: #fff; border: 3px solid var(--lijn); border-radius: 20px; padding: 22px; text-decoration: none; color: var(--navy); font-weight: 600; font-size: 21px; }
+  .kies a:hover { border-color: var(--paars); }
+  .kies small { display: block; color: #46506b; font-weight: 400; font-size: 16px; }
+
+  /* invoer */
+  .laag { position: fixed; inset: 0; background: rgba(29,43,83,.55); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+  .laag.open { display: flex; }
+  .paneel { background: var(--bg); border-radius: 28px; padding: 28px 30px 26px; width: min(860px, 100%); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  .paneel-kop { display: flex; align-items: flex-start; gap: 16px; }
+  .paneel-kop h2 { margin: 2px 0 0; font-size: 32px; line-height: 1.15; }
+  .sluit { margin-left: auto; border: 0; background: #fff; border-radius: 50%; width: 52px; height: 52px; font-size: 26px; color: var(--navy); flex: none; }
+  .scherm { margin: 18px 0 8px; background: #fff; border: 3px solid var(--lijn); border-radius: 18px; min-height: 86px; display: flex; align-items: center; justify-content: center;
+    font-size: 52px; font-weight: 700; letter-spacing: .14em; padding: 6px 16px; word-break: break-all; }
+  .scherm.leeg::after { content: "typ de code"; font-size: 24px; letter-spacing: 0; font-weight: 500; color: #9aa1b4; }
+  .melding { min-height: 32px; text-align: center; font-weight: 600; font-size: 21px; margin-bottom: 10px; }
+  .melding.fout { color: var(--rood); }
+  .melding.goed { color: var(--groen); }
+  .schud { animation: schud .45s; }
+  @keyframes schud { 20%, 60% { transform: translateX(-12px); } 40%, 80% { transform: translateX(12px); } }
+  .toetsen { display: grid; gap: 8px; }
+  .rij { display: flex; gap: 8px; justify-content: center; }
+  .toets { flex: 1; max-width: 72px; height: 62px; border: 0; border-radius: 14px; background: #fff; color: var(--navy); font-size: 26px; font-weight: 700; box-shadow: 0 2px 0 var(--lijn); }
+  /* Bewust geen kleur of beweging bij het indrukken: zo verraadt het scherm de toets niet. */
+  .toets, .toets:active, .toets:focus { outline: none; -webkit-tap-highlight-color: transparent; }
+  .toets:focus-visible { outline: 3px solid var(--paars); }
+  .toets.cijfer { background: var(--paars-licht); }
+  .toets.breed { max-width: 150px; font-size: 20px; }
+  .toets.ok { max-width: 260px; background: var(--paars); color: #fff; font-size: 22px; }
+
+  /* open slot */
+  .open-slot { text-align: center; padding: 10px 0 4px; }
+  .open-slot svg { width: 130px; height: 130px; }
+  .open-slot h2 { font-size: 44px; margin: 6px 0 4px; color: var(--groen); }
+  .open-slot p { font-size: 22px; margin: 0; }
+  .open-slot .boog { transform-origin: 70% 40%; animation: openen .6s .15s both; }
+  @keyframes openen { from { transform: translateY(0) rotate(0); } to { transform: translateY(-12px) rotate(-14deg); } }
+
+  /* ontsnapt */
+  .ontsnapt { position: fixed; inset: 0; z-index: 20; background: var(--navy); color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; padding: 20px; }
+  .ontsnapt.open { display: flex; }
+  .ontsnapt .label { color: var(--goud); font-size: 20px; }
+  .ontsnapt h2 { font-size: clamp(60px, 10vw, 130px); margin: 6px 0; line-height: 1; }
+  .ontsnapt p { font-size: 26px; margin: 8px 0 30px; color: #dfe4f2; }
+  .ontsnapt button { border: 0; background: var(--goud); color: var(--navy); font-weight: 700; font-size: 20px; border-radius: 14px; padding: 14px 26px; position: relative; z-index: 2; }
+  .snipper { position: absolute; top: -20px; width: 12px; height: 18px; border-radius: 3px; animation: val linear forwards; }
+  @keyframes val { to { transform: translateY(110vh) rotate(720deg); } }
+
+  /* groepen */
+  .groepen { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 0; }
+  .groepen span { font-weight: 600; margin-right: 6px; }
+  .groep { width: 56px; height: 52px; border: 3px solid var(--lijn); border-radius: 14px; background: #fff; color: var(--navy); font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 22px; }
+  .groep.gekozen { background: var(--paars); border-color: var(--paars); color: #fff; }
+  .melding.kies-groep { color: var(--paars); }
+  .bord { margin-top: 26px; display: grid; grid-template-columns: 1fr minmax(240px, 320px); gap: 20px; align-items: start; }
+  .bord h2 { margin: 0 0 8px; font-size: 20px; }
+  .voortgang, .ranglijst { background: #fff; border: 2px solid var(--lijn); border-radius: 18px; padding: 14px 18px; }
+  .voortgang table { border-collapse: collapse; width: 100%; font-size: 17px; }
+  .voortgang th, .voortgang td { padding: 5px 6px; text-align: center; }
+  .voortgang th { font-size: 13px; color: #46506b; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .voortgang td:first-child, .voortgang th:first-child { text-align: left; font-weight: 700; white-space: nowrap; }
+  .bolletje { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--lijn); vertical-align: middle; }
+  .bolletje.open { background: var(--groen); }
+  .bolletje.eind.open { background: var(--goud); box-shadow: 0 0 0 3px var(--navy) inset; }
+  .ranglijst ol { margin: 0; padding-left: 26px; font-size: 19px; }
+  .ranglijst li { margin: 4px 0; }
+  .ranglijst li b { font-family: "Space Grotesk", sans-serif; }
+  .leeg-tekst { color: #8a91a6; margin: 0; font-size: 16px; }
+  .nieuwe-les { margin-top: 10px; border: 0; background: none; color: #8a91a6; text-decoration: underline; font-size: 14px; padding: 0; }
+  footer { padding: 0 40px 18px; font-size: 14px; color: #8a91a6; display: flex; justify-content: space-between; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="../logo.svg" alt="">
+  <div>
+    <span class="label" id="kop-label">Escaperoom · digitaal codeslot</span>
+    <h1 id="titel">Kies een escaperoom</h1>
+  </div>
+  <div class="timer aantal" id="aantal" hidden>
+    <span class="aantal-label">Groepen</span>
+    <button type="button" id="g-min" aria-label="Eén groep minder">−</button>
+    <span class="tijd" id="g-aantal">6</span>
+    <button type="button" id="g-plus" aria-label="Eén groep meer">+</button>
+  </div>
+  <div class="timer" id="timer" hidden>
+    <button type="button" id="min" title="5 minuten minder" aria-label="5 minuten minder">−5</button>
+    <span class="tijd" id="tijd">35:00</span>
+    <button type="button" id="plus" title="5 minuten meer" aria-label="5 minuten meer">+5</button>
+    <button type="button" class="hoofd" id="start">Start</button>
+    <button type="button" id="reset" title="Timer opnieuw" aria-label="Timer opnieuw">↺</button>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer><span>economievoorvmbo.nl</span><span>Tip: zet dit scherm op het digibord. Een groep komt naar voren, tikt een slot aan, kiest het groepsnummer en typt de code.</span></footer>
+
+<div class="laag" id="laag" role="dialog" aria-modal="true" aria-labelledby="slot-naam">
+  <div class="paneel" id="paneel"></div>
+</div>
+
+<div class="ontsnapt" id="ontsnapt">
+  <span class="label">Eindcode goed</span>
+  <h2>Ontsnapt!</h2>
+  <p id="ontsnapt-tekst">Jullie hebben alle codes gekraakt.</p>
+  <button type="button" id="ontsnapt-sluit">Volgende groep</button>
+</div>
+
+<script>
+// Codes staan hier niet leesbaar in: alleen een vingerafdruk (SHA-256) per code.
+// Nieuwe code toevoegen? Vraag het aan wie de site bijhoudt.
+const ESCAPEROOMS = {
+ "escaperoom-de-kluis-van-kees-cacao": {
+  "titel": "De kluis van Kees Cacao",
+  "zout": "602a97f9",
+  "minuten": 25,
+  "sloten": [
+   {
+    "nr": 1,
+    "naam": "Productiefactoren",
+    "h": "9f3e721368c1fd8a8a038da6dd9cbc46849834497ae0e99e49641ab11c4de844",
+    "letters": false
+   },
+   {
+    "nr": 2,
+    "naam": "Bedrijfskolom",
+    "h": "cade51cc648b84c5546f1889d69546f57ca273437897a7249ec196247eee1ec7",
+    "letters": false
+   },
+   {
+    "nr": 3,
+    "naam": "Arbeidsproductiviteit",
+    "h": "be95048d27eff58caccbc9ae6e0c26419a9506d706b76c61747ad5ce75359bf3",
+    "letters": false
+   },
+   {
+    "nr": 4,
+    "naam": "Productiecapaciteit",
+    "h": "880ac70c2218c46316f26c81336c29746e13f955c0e027f9e816450ad54ccaec",
+    "letters": false
+   },
+   {
+    "nr": 5,
+    "naam": "Begrippen",
+    "h": "601d50b884cb4685e6c66ec70be95e148c5e0ba4e011adf4400b5d74fe913fae",
+    "letters": true
+   },
+   {
+    "nr": 6,
+    "naam": "Alle codes samen",
+    "h": "ac8a47b385c2329c858511b5de7bf789c5b35fa779c820752304d7e39baade59",
+    "letters": false,
+    "eind": true
+   }
+  ]
+ },
+ "escaperoom-ontsnap-uit-de-schuld": {
+  "titel": "Ontsnap uit de schuld",
+  "zout": "cedd9a97",
+  "minuten": 35,
+  "sloten": [
+   {
+    "nr": 1,
+    "naam": "Begroting",
+    "h": "167acc800856df00cf432055476335c7b9a0c1b2a6c5b4308aefb530a14faa5c",
+    "letters": false
+   },
+   {
+    "nr": 2,
+    "naam": "Rente",
+    "h": "63ba1ffaeae309e466a29402fbf44063c0f8471d0e2ad515980d80897002bbb7",
+    "letters": false
+   },
+   {
+    "nr": 3,
+    "naam": "Afbetalen",
+    "h": "c75b7e2b5257e4a22ae01eb938d98d22e90bb026887b403af54d126070723470",
+    "letters": false
+   },
+   {
+    "nr": 4,
+    "naam": "Begrippen",
+    "h": "2aa473c189532ea07be57c6f64f4cc1fefb23e62ff1b1d20cfb32442b9abe0d7",
+    "letters": true
+   },
+   {
+    "nr": 4,
+    "naam": "Alle codes samen",
+    "h": "55d9a44167bb4b79016740bbf7e8cc8016d6709a2a9be43ac2b521ba08a1fa6b",
+    "letters": false,
+    "eind": true
+   }
+  ]
+ },
+ "escaperoom-overheid-begroting": {
+  "titel": "Red de schatkist",
+  "zout": "7c35583a",
+  "minuten": 35,
+  "sloten": [
+   {
+    "nr": 1,
+    "naam": "Sorteren",
+    "h": "99baea2bd09688f08ca19acb0a6b953d1deb4fe9807befc97b4814addb8d4ded",
+    "letters": false
+   },
+   {
+    "nr": 2,
+    "naam": "Saldo",
+    "h": "319090d8b442524dab08879a6747f841dad60803df4c61cc1fd15faccbb9afde",
+    "letters": false
+   },
+   {
+    "nr": 3,
+    "naam": "Maatregelen"
+   },
+   {
+    "nr": 4,
+    "naam": "Begrip",
+    "h": "9e0a35b3c37041db499283a24e2a632e924625bd01bf9f332b592abe37bf9892",
+    "letters": true,
+    "eind": true
+   }
+  ]
+ },
+ "escaperoom-de-webshop-val": {
+  "titel": "De webshop-val",
+  "zout": "37324280",
+  "minuten": 35,
+  "sloten": [
+   {
+    "nr": 1,
+    "naam": "Prijs vergelijken",
+    "h": "aa50dac04246571b927565e388f8568dc3a34086f80ca2455bcd59416bb1d6cc",
+    "letters": false
+   },
+   {
+    "nr": 2,
+    "naam": "Bedenktijd",
+    "h": "4d743d64fb3c9db120d5b3617bace5e204524098ba777007e7063f4c7ec7b4c6",
+    "letters": false
+   },
+   {
+    "nr": 3,
+    "naam": "Echt of nep?",
+    "h": "efa194e3b993f07ce0f354c63af27d1db5e7e4a1863e68cd036e8b84a71f4de0",
+    "letters": false
+   },
+   {
+    "nr": 4,
+    "naam": "Begrippen",
+    "h": "43676fb38223d027289c94b4833288af7bbafe6fe50f6d09254217f8b3da3b94",
+    "letters": true
+   },
+   {
+    "nr": 4,
+    "naam": "Alle codes samen",
+    "h": "459c65e41de7112324e96c7269761823cc7ae4730d78a1128d2f955ea0d2ac7e",
+    "letters": false,
+    "eind": true
+   }
+  ]
+ },
+ "escaperoom-de-sollicitatie": {
+  "titel": "Opgesloten op het uitzendbureau",
+  "zout": "b038ec47",
+  "minuten": 35,
+  "sloten": [
+   {
+    "nr": 1,
+    "naam": "Werkloosheid",
+    "h": "c77bce510517ba956c16569e504cf847f29f4a2a55ce894b35452dc6fec0c544",
+    "letters": false
+   },
+   {
+    "nr": 2,
+    "naam": "Soorten werkloosheid",
+    "h": "f54da93914393c07ea3fa8d85571765f42ddcee79e46d010108642a4ba5fa85c",
+    "letters": true
+   },
+   {
+    "nr": 3,
+    "naam": "Loonstrook",
+    "h": "755e5cd7c1b5c5cf0dd6cd21669678ce874a3e6f0c74fade358107ed1ce51a71",
+    "letters": false
+   },
+   {
+    "nr": 4,
+    "naam": "Contracten",
+    "h": "fbc35d7212dc2a4c208c2f4fdfdf387c407d258c2a802fc6581adc07a93f5f3f",
+    "letters": true
+   },
+   {
+    "nr": 5,
+    "naam": "Krapte",
+    "h": "e4789bd209351b6ae62367a51eece5fdccb26bbb586417c1a39a3bd17d8180de",
+    "letters": false
+   },
+   {
+    "nr": 5,
+    "naam": "Alle codes samen",
+    "h": "855b27467d583009c69994211a53d020b445582ead0cbc6bd15422c5f8400f6e",
+    "letters": false,
+    "eind": true
+   }
+  ]
+ },
+ "escaperoom-stilstand-in-de-fabriek": {
+  "titel": "Stilstand in de fabriek",
+  "zout": "10a174a8",
+  "minuten": 35,
+  "sloten": [
+   {
+    "nr": 1,
+    "naam": "Productiefactoren",
+    "h": "2444ac275485da67369b47a969682b8aaa7bdae341d4a58ab6f2df24defea0bb",
+    "letters": true
+   },
+   {
+    "nr": 2,
+    "naam": "Arbeidsproductiviteit",
+    "h": "148d0bcf9ba5d60ca80f4ab018b504cc9dcc37e58665e29eae20ed1b3442b3b4",
+    "letters": false
+   },
+   {
+    "nr": 3,
+    "naam": "Bezettingsgraad",
+    "h": "9388b48a9c62b434ddd06aecbe265d58d2716797d8fbbdaa3f3cfa8616680c94",
+    "letters": false
+   },
+   {
+    "nr": 4,
+    "naam": "Kosten en winst",
+    "h": "2ff9eead32a9930a0387fee30ca67b1850755554880777b5dbb9546205e65c10",
+    "letters": false
+   },
+   {
+    "nr": 5,
+    "naam": "Duurzaam",
+    "h": "ef1d174ee216335e4d5ceb01705e3e747eb47be3d6e6745707ed56b2ba4c47a2",
+    "letters": true
+   },
+   {
+    "nr": 5,
+    "naam": "Alle codes samen",
+    "h": "cc1b82906cc77458ea512dd82ae57d4d760e13e6ee1d8b035850a0083ce0b705",
+    "letters": false,
+    "eind": true
+   }
+  ]
+ },
+ "escaperoom-vast-in-de-haven": {
+  "titel": "Vast in de haven",
+  "zout": "116d8c47",
+  "minuten": 35,
+  "sloten": [
+   {
+    "nr": 1,
+    "naam": "Vrachtbrieven",
+    "h": "2ea8e1002072833f2d1b51b42ac8416759f7d094725f66192e28aa2c0b9cc800",
+    "letters": false
+   },
+   {
+    "nr": 2,
+    "naam": "Handelsbalans",
+    "h": "36221898194ac454f082087bf9c9a597bedcae4b6e7c920d7ca63568dcde6197",
+    "letters": false
+   },
+   {
+    "nr": 3,
+    "naam": "Wisselkoers",
+    "h": "ee6536339b2601fadf98d560dd841b83be9835e66d03abd69fee48a09c136bb0",
+    "letters": false
+   },
+   {
+    "nr": 4,
+    "naam": "Begrippen",
+    "h": "572544cd24f96047780da24ce4466a6302c930efe2b2377281f64f50bc8db9b3",
+    "letters": true
+   },
+   {
+    "nr": 5,
+    "naam": "Eerlijke handel",
+    "h": "095c3978e199c011f490236a1b126aac15a2be5101296718649c5710bb2c4382",
+    "letters": false
+   },
+   {
+    "nr": 5,
+    "naam": "Alle codes samen",
+    "h": "6a4d6a42cb10da276a995118a58c46db104db8901491e3dfe2f61ffec55f3eb1",
+    "letters": false,
+    "eind": true
+   }
+  ]
+ }
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const normaal = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+async function vingerafdruk(tekst) {
+  const data = new TextEncoder().encode(tekst);
+  const h = await crypto.subtle.digest('SHA-256', data);
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+const SLOT_DICHT = '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M24 36V26a16 16 0 0 1 32 0v10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><rect x="14" y="34" width="52" height="38" rx="9" fill="#ffd23f"/><circle cx="40" cy="50" r="5" fill="#1d2b53"/><rect x="37.5" y="52" width="5" height="10" rx="2.5" fill="#1d2b53"/></svg>';
+const SLOT_OPEN = '<svg viewBox="0 0 80 80" aria-hidden="true"><path class="boog" d="M24 36V26a16 16 0 0 1 32 0v10" fill="none" stroke="#2f9e6e" stroke-width="7" stroke-linecap="round"/><rect x="14" y="34" width="52" height="38" rx="9" fill="#2f9e6e"/><path d="M28 53l8 8 16-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const params = new URLSearchParams(location.search);
+const kamer = ESCAPEROOMS[params.get('r')];
+
+// ---------- kiezen ----------
+if (!kamer) {
+  $('main').innerHTML = `<p class="uitleg">Kies de escaperoom die je klas speelt.</p>
+    <div class="kies">${Object.entries(ESCAPEROOMS).map(([id, k]) =>
+      `<a href="?r=${id}">${esc(k.titel)}<small>${k.sloten.filter((s) => s.h).length} codes</small></a>`).join('')}</div>`;
+} else {
+  document.title = `Codeslot: ${kamer.titel} – Economie voor vmbo`;
+  $('titel').textContent = kamer.titel;
+  $('timer').hidden = false;
+  $('aantal').hidden = false;
+}
+
+function tekenSloten() {
+  $('main').innerHTML = `<p class="uitleg">Hebben jullie een code? Tik op het slot van jullie opdracht, kies jullie groep en typ de code.</p>
+    <div class="sloten">${kamer.sloten.map((s, i) => s.h
+      ? `<button type="button" class="slot${s.eind ? ' eind' : ''}" data-i="${i}">
+           <span class="nr">${s.eind ? 'Eindcode' : 'Opdracht ' + s.nr}</span>${SLOT_DICHT}<span class="naam">${esc(s.naam)}</span></button>`
+      : `<div class="slot docent"><span class="nr">Opdracht ${s.nr}</span><span class="naam">${esc(s.naam)}</span><small>Laat dit zien aan de docent.</small></div>`).join('')}</div>`;
+  document.querySelectorAll('.slot[data-i]').forEach((b) => b.addEventListener('click', () => openSlot(+b.dataset.i)));
+  $('main').insertAdjacentHTML('beforeend', '<div class="bord" id="bord"></div>');
+  tekenBord();
+}
+
+function tekenBord() {
+  const bord = $('bord'); if (!bord) return;
+  const sloten = kamer.sloten.map((s, i) => ({ ...s, i })).filter((s) => s.h);
+  const groepen = [...new Set([...Array.from({ length: aantalGroepen }, (_, g) => String(g + 1)), ...Object.keys(stand)])].sort((a, b) => a - b);
+  const klaar = groepen.filter((g) => stand[g]?.klaar).sort((a, b) => stand[a].plaats - stand[b].plaats);
+  bord.innerHTML = `
+    <div class="voortgang"><h2>Voortgang per groep</h2>${groepen.length
+      ? `<table><tr><th>Groep</th>${sloten.map((s) => `<th>${s.eind ? 'Eind' : s.nr}</th>`).join('')}</tr>
+         ${groepen.map((g) => `<tr><td>Groep ${g}</td>${sloten.map((s) => `<td><span class="bolletje${s.eind ? ' eind' : ''}${(stand[g]?.open || []).includes(s.i) ? ' open' : ''}"></span></td>`).join('')}</tr>`).join('')}</table>`
+      : '<p class="leeg-tekst">Nog geen codes gekraakt. Zodra een groep een slot opent, verschijnt die hier.</p>'}</div>
+    <div class="ranglijst"><h2>Ontsnapt</h2>${klaar.length
+      ? `<ol>${klaar.map((g) => `<li><b>Groep ${g}</b> · ${stand[g].metTimer ? stand[g].klaar : 'om ' + stand[g].klaar}</li>`).join('')}</ol>`
+      : '<p class="leeg-tekst">Nog niemand.</p>'}
+      <button type="button" class="nieuwe-les" id="nieuwe-les">Nieuwe les: alles wissen</button></div>`;
+  $('nieuwe-les').addEventListener('click', () => {
+    if (!confirm('Alle voortgang en het scorebord wissen?')) return;
+    stand = {}; bewaar(); tekenBord();
+  });
+}
+
+// ---------- invoer ----------
+let actief = null, invoer = '', bezig = false, groep = null;
+let aantalGroepen = Math.min(12, Math.max(2, +localStorage.getItem('codeslot-aantal-groepen') || 6));
+function zetAantal(n) {
+  aantalGroepen = Math.min(12, Math.max(2, n));
+  localStorage.setItem('codeslot-aantal-groepen', aantalGroepen);
+  $('g-aantal').textContent = aantalGroepen; tekenBord();
+}
+$('g-min').addEventListener('click', () => zetAantal(aantalGroepen - 1));
+$('g-plus').addEventListener('click', () => zetAantal(aantalGroepen + 1));
+const SLEUTEL = 'codeslot-' + params.get('r');
+let stand = JSON.parse(localStorage.getItem(SLEUTEL) || '{}');   // { "3": { open: [0,2], klaar: "12:34", plaats: 1 } }
+const bewaar = () => localStorage.setItem(SLEUTEL, JSON.stringify(stand));
+const RIJEN = ['1234567890', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+
+function openSlot(i) {
+  actief = kamer.sloten[i]; actief.i = i; invoer = ''; bezig = false; groep = null;
+  const letters = actief.letters;
+  $('paneel').innerHTML = `
+    <div class="paneel-kop"><div><span class="label">${actief.eind ? 'Eindcode' : 'Opdracht ' + actief.nr}</span><h2 id="slot-naam">${esc(actief.naam)}</h2></div>
+      <button type="button" class="sluit" id="sluit" aria-label="Sluiten">×</button></div>
+    <div class="groepen"><span>Jullie groep:</span>${Array.from({ length: aantalGroepen }, (_, g) => `<button type="button" class="groep" data-g="${g + 1}">${g + 1}</button>`).join('')}</div>
+    <div class="scherm leeg" id="scherm" aria-live="polite"></div>
+    <div class="melding" id="melding"></div>
+    <div class="toetsen">
+      ${RIJEN.map((r, n) => (n === 0 || letters) ? `<div class="rij">${[...r].map((t) => `<button type="button" class="toets${n === 0 ? ' cijfer' : ''}" data-t="${t}">${t}</button>`).join('')}</div>` : '').join('')}
+      <div class="rij"><button type="button" class="toets breed" data-t="WIS">Wis</button><button type="button" class="toets breed" data-t="TERUG" aria-label="Laatste teken weg">⌫</button><button type="button" class="toets ok" data-t="OK">Controleer</button></div>
+    </div>`;
+  $('laag').classList.add('open');
+  $('sluit').addEventListener('click', sluitSlot);
+  $('paneel').querySelectorAll('.toets').forEach((b) => b.addEventListener('click', () => toets(b.dataset.t)));
+  $('paneel').querySelectorAll('.groep').forEach((b) => b.addEventListener('click', () => {
+    groep = b.dataset.g;
+    $('paneel').querySelectorAll('.groep').forEach((x) => x.classList.toggle('gekozen', x === b));
+    if ($('melding').classList.contains('kies-groep')) { $('melding').textContent = ''; $('melding').className = 'melding'; }
+  }));
+}
+
+function sluitSlot() { $('laag').classList.remove('open'); actief = null; }
+
+function toon() {
+  // De code blijft afgeschermd: de hele klas kijkt mee op het digibord.
+  const s = $('scherm'); s.textContent = '●'.repeat(invoer.length); s.setAttribute('aria-label', `${invoer.length} tekens ingevuld`); s.classList.toggle('leeg', !invoer);
+  $('melding').textContent = ''; $('melding').className = 'melding';
+}
+
+async function toets(t) {
+  if (!actief || bezig) return;
+  if (t === 'WIS') invoer = '';
+  else if (t === 'TERUG') invoer = invoer.slice(0, -1);
+  else if (t === 'OK') return controleer();
+  else if (invoer.length < 12) invoer += t;
+  toon();
+}
+
+async function controleer() {
+  if (!invoer) return;
+  if (!groep) { const m = $('melding'); m.textContent = 'Tik eerst op het nummer van jullie groep.'; m.className = 'melding kies-groep'; return; }
+  // Volgorde: alle eerdere sloten (met code) moeten voor deze groep al open zijn.
+  const eerderDicht = kamer.sloten.find((s, j) => j < actief.i && s.h && !(stand[groep]?.open || []).includes(j));
+  if (eerderDicht) {
+    const m = $('melding'); m.textContent = `Groep ${groep}: open eerst opdracht ${eerderDicht.nr}.`; m.className = 'melding kies-groep';
+    return;
+  }
+  bezig = true;
+  const goed = (await vingerafdruk(kamer.zout + '|' + normaal(invoer))) === actief.h;
+  if (!goed) {
+    const m = $('melding'); m.textContent = 'Helaas, deze code klopt niet. Controleer jullie antwoord.'; m.className = 'melding fout';
+    const p = $('paneel'); p.classList.remove('schud'); void p.offsetWidth; p.classList.add('schud');
+    bezig = false; return;
+  }
+  const st = stand[groep] || (stand[groep] = { open: [] });
+  if (!st.open.includes(actief.i)) st.open.push(actief.i);
+  if (actief.eind && !st.klaar) {
+    st.klaar = loopt || startTijd - over > 0 ? mmss(startTijd - over) : new Date().toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+    st.metTimer = loopt || startTijd - over > 0;
+    st.plaats = Object.values(stand).filter((x) => x.klaar).length;
+  }
+  bewaar(); tekenBord();
+  if (actief.eind) { const g = groep; sluitSlot(); return ontsnapt(g); }
+  $('paneel').innerHTML = `<div class="open-slot">${SLOT_OPEN}<h2>Open!</h2><p>Goed gedaan. Haal de volgende envelop bij de docent.</p></div>`;
+  setTimeout(sluitSlot, 4000);
+}
+
+document.addEventListener('keydown', (e) => {
+  if ($('ontsnapt').classList.contains('open')) { if (e.key === 'Escape' || e.key === 'Enter') sluitOntsnapt(); return; }
+  if (!actief) return;
+  if (e.key === 'Escape') return sluitSlot();
+  if (e.key === 'Enter') return toets('OK');
+  if (e.key === 'Backspace') return toets('TERUG');
+  const k = e.key.toUpperCase();
+  if (/^[A-Z0-9]$/.test(k) && (actief.letters || /[0-9]/.test(k))) toets(k);
+});
+$('laag').addEventListener('click', (e) => { if (e.target === $('laag')) sluitSlot(); });
+
+// ---------- ontsnapt ----------
+function ontsnapt(g) {
+  const st = stand[g];
+  $('ontsnapt-tekst').textContent = `Groep ${g} is ontsnapt` + (st.plaats ? ` als nummer ${st.plaats}` : '') + (st.metTimer ? `, in ${st.klaar}.` : '.');
+  const o = $('ontsnapt'); o.classList.add('open');
+  const kleuren = ['#ffd23f', '#e8603c', '#2f9e6e', '#7cc4ec', '#c2417a', '#fff'];
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement('span'); s.className = 'snipper';
+    s.style.left = Math.random() * 100 + 'vw'; s.style.background = kleuren[i % kleuren.length];
+    s.style.animationDuration = 2.5 + Math.random() * 2.5 + 's'; s.style.animationDelay = Math.random() * 1.2 + 's';
+    o.appendChild(s);
+  }
+}
+function sluitOntsnapt() { const o = $('ontsnapt'); o.classList.remove('open'); o.querySelectorAll('.snipper').forEach((s) => s.remove()); }
+$('ontsnapt-sluit').addEventListener('click', sluitOntsnapt);
+
+// ---------- timer ----------
+let startTijd = (kamer && kamer.minuten || 35) * 60, over = startTijd, loopt = false, tik = null;
+const mmss = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+function toonTijd() { $('tijd').textContent = mmss(Math.max(0, over)); $('tijd').classList.toggle('bijna', over <= 60); }
+$('start').addEventListener('click', () => {
+  loopt = !loopt; $('start').textContent = loopt ? 'Pauze' : 'Start';
+  if (loopt) tik = setInterval(() => { if (over > 0) { over--; toonTijd(); } }, 1000); else clearInterval(tik);
+});
+$('reset').addEventListener('click', () => { clearInterval(tik); loopt = false; $('start').textContent = 'Start'; over = startTijd; toonTijd(); });
+$('plus').addEventListener('click', () => { startTijd += 300; over += 300; toonTijd(); });
+$('min').addEventListener('click', () => { if (startTijd > 300) { startTijd -= 300; over = Math.max(0, over - 300); toonTijd(); } });
+if (kamer) { toonTijd(); $('g-aantal').textContent = aantalGroepen; tekenSloten(); }
+</script>
+</body>
+</html>

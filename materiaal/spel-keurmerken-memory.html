@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory en speurtocht – Keurmerken-memory</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/materiaal.css">
+<link rel="stylesheet" href="materiaal.css">
+<style>
+  .naamk { background: #eaf4fc; }
+  .betek { background: #fff6d1; }
+  .kaartjes > div { min-height: 36mm; }
+</style>
+</head>
+<body>
+<div class="balk"><nav class="kruimel" aria-label="Kruimelpad"><a href="../#/">Home</a> › <a href="../#/lessen">Lesideeën</a> › <a href="../#/idee/les-keurmerken">Keurmerken</a> › Memory en speurtocht</nav><button onclick="print()">Afdrukken / opslaan als pdf</button></div>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · knipvel 1</span><h1>Naamkaartjes (blauw)</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="kaartjes" id="namen"></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel namen</span></div>
+</section>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · knipvel 2</span><h1>Betekeniskaartjes (geel)</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="kaartjes" id="betekenissen"></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel betekenissen</span></div>
+</section>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Opdracht · thuis of in de supermarkt</span><h1>Keurmerken-speurtocht</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="naam"><span>Naam:</span><span>Klas:</span></div>
+  <p>Zoek thuis in de keukenkast, de koelkast of in de supermarkt naar keurmerken. Maak een foto of schrijf het op.</p>
+  <table>
+    <tr><th>Product</th><th>Keurmerk</th><th>Waar staat het voor?</th><th>Duurder dan een product zonder keurmerk?</th></tr>
+    <tr><td style="height:42px"></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:42px"></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:42px"></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:42px"></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:42px"></td><td></td><td></td><td></td></tr>
+  </table>
+  <h2>Denk na</h2>
+  <div class="opdracht"><span class="nr">1</span>Producten met een keurmerk zijn vaak duurder. Hoe komt dat? <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">2</span>Welk keurmerk vind jij het belangrijkst? Waarom? <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">3</span>Vond je ook een sticker die op een keurmerk lijkt, maar het niet is? <div class="lijn"></div></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Speurtocht</span></div>
+</section>
+
+<script>
+  const paren = [
+    ['Fairtrade / Max Havelaar', 'Boeren krijgen een eerlijke prijs voor hun product.'],
+    ['EKO', 'Biologisch, met extra eisen voor duurzaamheid. Strenger dan het Europese keurmerk.'],
+    ['Europees biologisch<br><span class="klein">(groen blaadje)</span>', 'Geteeld zonder kunstmest en zonder chemische bestrijdingsmiddelen.'],
+    ['Beter Leven<br><span class="klein">(1, 2 of 3 sterren)</span>', 'Dieren hebben een beter leven. Meer sterren is beter.'],
+    ['MSC', 'Wilde vis die op een duurzame manier is gevangen.'],
+    ['ASC', 'Vis uit een kwekerij die verantwoord werkt.'],
+    ['FSC', 'Hout en papier uit bossen die goed beheerd worden.'],
+    ['Rainforest Alliance', 'Beter voor natuur en boeren, bijvoorbeeld bij koffie, cacao en bananen.'],
+    ['Thuiswinkel Waarborg', 'Een webwinkel die zich houdt aan afspraken, zoals bedenktijd en veilig betalen.'],
+    ['Energielabel', 'Hoe zuinig een apparaat of huis is, van A tot G.'],
+    ['CE-markering', 'De fabrikant zegt zelf dat het voldoet aan Europese regels. Niemand anders controleert.'],
+    ['"100% natuurlijk"<br><span class="klein">(sticker van het merk)</span>', 'Zelf bedacht door het merk. Niemand controleert het: dit is reclame.'],
+  ];
+  document.getElementById('namen').innerHTML = paren.map(([n]) =>
+    `<div class="naamk"><span class="label">Keurmerk of label</span><span class="groot" style="font-size:19px">${n}</span></div>`).join('');
+  const volgorde = [5, 0, 9, 3, 11, 7, 1, 10, 4, 8, 2, 6];
+  document.getElementById('betekenissen').innerHTML = volgorde.map((i) =>
+    `<div class="betek"><span class="label">Betekenis</span><span>${paren[i][1]}</span></div>`).join('');
+</script>
+</body>
+</html>

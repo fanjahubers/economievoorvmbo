@@ -1,0 +1,73 @@
+/* Printbaar lesmateriaal – A4 */
+@page { size: A4; margin: 12mm 14mm; }
+:root { --navy: #0F1B3D; --ink: #1E2A38; --muted: #5d6780; --line: #d9d3c4; --yellow: #FFC857; --accent: #E4572E; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #ece7dc; color: var(--ink); font: 15px/1.55 Inter, system-ui, sans-serif; }
+h1, h2, h3, .label { font-family: "Space Grotesk", Inter, sans-serif; color: var(--navy); }
+.balk {
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; align-items: center; justify-content: space-between;
+  background: var(--navy); color: #fff; padding: 10px 20px; font-weight: 600;
+}
+.balk a { color: #fff; }
+.balk .kruimel { font-size: 14px; color: #d5dbe8; line-height: 1.5; }
+.balk .kruimel a { color: #FFA487; text-decoration: none; }
+.balk .kruimel a:hover { text-decoration: underline; }
+@media (max-width: 600px) { .balk { flex-wrap: wrap; } }
+.balk button { font: 600 14px Inter, sans-serif; background: var(--yellow); color: var(--navy); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.vel {
+  background: #fff; width: 210mm; min-height: 297mm; margin: 24px auto; padding: 16mm;
+  box-shadow: 0 4px 18px rgba(0,0,0,.12); position: relative;
+}
+.vel-kop { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 3px solid var(--navy); padding-bottom: 10px; margin-bottom: 18px; }
+.vel-kop img { width: 44px; height: 44px; }
+.label { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 700; color: var(--accent); }
+.vel h1 { font-size: 26px; margin: 2px 0 0; line-height: 1.15; }
+.vel h2 { font-size: 18px; margin: 22px 0 8px; }
+.vel h3 { font-size: 15px; margin: 14px 0 6px; }
+.naam { display: flex; gap: 24px; margin: -6px 0 16px; color: var(--muted); }
+.naam span { flex: 1; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.kader { border: 2px solid var(--navy); border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+.kader.geel { background: #fff6d1; border-color: #e9c437; }
+.kader.zacht { border-color: var(--line); background: #faf8f3; }
+.lijn { border-bottom: 1px solid var(--line); height: 28px; }
+.vak { display: inline-block; min-width: 90px; border-bottom: 1px solid var(--navy); }
+table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f3efe6; font-family: "Space Grotesk", sans-serif; }
+td.bedrag, th.bedrag { text-align: right; white-space: nowrap; }
+tr.totaal td { font-weight: 700; border-top: 2px solid var(--navy); }
+ol, ul { padding-left: 22px; margin: 6px 0; }
+li { margin-bottom: 6px; }
+.opdracht { break-inside: avoid; margin-bottom: 14px; }
+.opdracht .nr {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--navy); color: #fff; font: 700 13px "Space Grotesk", sans-serif; margin-right: 8px;
+}
+.code { font: 700 20px "Space Grotesk", monospace; letter-spacing: .25em; }
+.kaartjes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.kaartjes > div {
+  border: 1px dashed #9a9384; padding: 12px; min-height: 42mm; display: flex; flex-direction: column; justify-content: center; text-align: center;
+}
+.kaartjes .groot { font: 700 26px "Space Grotesk", sans-serif; color: var(--navy); }
+.kaartjes .klein { font-size: 12px; color: var(--muted); }
+.twee { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.antw { color: #1f7a4d; font-weight: 600; }
+.voet { position: absolute; bottom: 8mm; left: 16mm; right: 16mm; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.knip { text-align: center; color: var(--muted); font-size: 12px; margin: 4px 0 8px; }
+@media print {
+  body { background: #fff; font-size: 14px; line-height: 1.45; }
+  .kaartjes > div { min-height: 30mm; padding: 8px; }
+  li { margin-bottom: 4px; }
+  .balk { display: none; }
+  .vel { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; break-after: page; }
+  .vel:last-of-type { break-after: auto; }
+  .voet { position: static; margin-top: 10px; }
+  .vel-kop { margin-bottom: 12px; }
+  .vel h2 { margin-top: 14px; }
+}
+@media (max-width: 860px) {
+  .vel { width: auto; min-height: 0; margin: 12px; padding: 20px; }
+  .kaartjes { grid-template-columns: repeat(2, 1fr); }
+  .twee { grid-template-columns: 1fr; }
+  .voet { position: static; margin-top: 18px; }
+}

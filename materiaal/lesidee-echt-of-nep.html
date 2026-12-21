@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkbladen – Echt of nep?</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/materiaal.css">
+<link rel="stylesheet" href="materiaal.css">
+<style>
+  .bericht { text-align: left !important; justify-content: flex-start !important; gap: 6px; background: #f6f8fc; }
+  .bericht .van { font: 700 12px Inter, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .bericht .tekst { font-size: 13.5px; line-height: 1.4; background: #fff; border: 1px solid var(--line); border-radius: 12px 12px 12px 2px; padding: 8px 10px; }
+  .bericht .nr { font: 700 20px "Space Grotesk", sans-serif; color: var(--navy); }
+  .stop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stop div { border-radius: 10px; padding: 10px 12px; }
+  .stop b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="balk"><nav class="kruimel" aria-label="Kruimelpad"><a href="../#/">Home</a> › <a href="../#/lessen">Lesideeën</a> › <a href="../#/idee/lesidee-echt-of-nep">Echt of nep? Oplichting en geldezels</a> › Werkbladen</nav><button onclick="print()">Afdrukken / opslaan als pdf</button></div>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Praktische opdracht · knipvel</span><h1>Berichtkaartjes</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="kaartjes" id="berichten"></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel berichten</span></div>
+</section>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Praktische opdracht · leerlingenblad</span><h1>Echt of nep?</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="naam"><span>Naam:</span><span>Klas:</span></div>
+  <table>
+    <tr><th style="width:44px">Nr</th><th style="width:110px">Echt / nep</th><th>Waaraan zie je dat? (het signaal)</th></tr>
+    <tr><td>1</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td></tr><tr><td>3</td><td></td><td></td></tr>
+    <tr><td>4</td><td></td><td></td></tr><tr><td>5</td><td></td><td></td></tr><tr><td>6</td><td></td><td></td></tr>
+    <tr><td>7</td><td></td><td></td></tr><tr><td>8</td><td></td><td></td></tr><tr><td>9</td><td></td><td></td></tr>
+  </table>
+  <h2>Wat doe jij bij een verdacht bericht?</h2>
+  <div class="stop">
+    <div style="background:#fdeee8"><b>STOP</b>Ik klik niet meteen. Ik ga niet mee in de haast.<div class="lijn"></div></div>
+    <div style="background:#fff6d1"><b>DENK</b>Vraagt iemand om geld, codes of mijn bankpas?<div class="lijn"></div></div>
+    <div style="background:#e7f6ec"><b>CHECK</b>Ik bel zelf het echte nummer of open zelf de app.<div class="lijn"></div></div>
+  </div>
+  <h2>Geldezel</h2>
+  <div class="opdracht"><span class="nr">1</span>Wat is een geldezel? <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">2</span>Noem twee gevolgen als je je bankpas uitleent. <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">3</span>Een vriend vertelt dat hij € 200 kan verdienen met zijn bankpas. Wat zeg je tegen hem? <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Leerlingenblad</span></div>
+</section>
+
+<script>
+  const berichten = [
+    ['Sms · SnelPost', 'Je pakket kon niet worden bezorgd. Betaal € 1,95 binnen 24 uur via deze link, anders gaat het retour: [link]'],
+    ['WhatsApp · onbekend nummer', 'Hoi mam, dit is mijn nieuwe nummer, mijn telefoon is kapot. Kun je snel € 480 overmaken? Ik betaal het morgen terug!'],
+    ['Instagram · bericht', 'Verdien € 500 in één dag 💸 Je hoeft alleen je bankpas en pincode een dagje uit te lenen. Geen risico!'],
+    ['Bank-app · melding', 'Je hebt zelf een nieuwe pas aangevraagd. Na het inloggen in de app zie je: "Je nieuwe pas is verstuurd."'],
+    ['E-mail · "Bank Noord"', 'Let op! Je account wordt binnen 24 uur geblokkeerd. Log hier direct in om dit te voorkomen: [link]'],
+    ['Telefoontje', '"Goedemiddag, met de fraudeafdeling van uw bank. Uw geld is niet veilig. Maak het nu over naar deze veilige rekening."'],
+    ['Webwinkel · advertentie', 'Nieuwe spelcomputer voor maar € 149! Alleen vooruitbetalen via een betaalverzoek. Op = op!'],
+    ['Sms · je provider', 'Je factuur van deze maand staat klaar. Bekijk hem in de app. (In het bericht staat geen link.)'],
+    ['Chat · tweedehandssite', 'Ik wil je fiets kopen! Maak eerst even 1 cent over via deze link, ter controle. Dan stuur ik het geld: [link]'],
+  ];
+  document.getElementById('berichten').innerHTML = berichten.map(([van, tekst], i) =>
+    `<div class="bericht"><span class="nr">${i + 1}</span><span class="van">${van}</span><span class="tekst">${tekst}</span></div>`).join('');
+</script>
+</body>
+</html>

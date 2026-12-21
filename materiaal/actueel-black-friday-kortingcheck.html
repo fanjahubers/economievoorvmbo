@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkbladen – Black Friday: de kortingcheck</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/materiaal.css">
+<link rel="stylesheet" href="materiaal.css">
+<style>
+  .deal { background: #fff; border: 2px solid var(--navy) !important; text-align: left !important; justify-content: flex-start !important; gap: 5px; }
+  .deal .label { color: var(--accent); }
+  .deal .groot { font: 700 22px/1.2 "Space Grotesk", sans-serif; color: var(--navy); }
+  .deal .klein { font-size: 13px; color: var(--ink); }
+  .deal s { color: var(--muted); }
+  .deal .prijs { color: var(--accent); font: 700 20px "Space Grotesk", sans-serif; }
+  .deal .claim { align-self: flex-start; background: var(--accent); color: #fff; border-radius: 6px; padding: 2px 8px; font: 700 14px "Space Grotesk", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .deal .weken { margin: 4px 0 0; font-size: 12px; }
+  .deal .weken th, .deal .weken td { padding: 2px 4px; text-align: center; }
+  .deal .ster { margin-top: auto; font-size: 10.5px; color: var(--ink); }
+  #deals { grid-template-columns: 1fr 1fr; }
+  #deals > div { position: relative; }
+  #deals .claim { position: absolute; top: 10px; right: 10px; }
+  #deals .ster { margin-top: 2px; }
+  .posters { display: grid; gap: 8mm; }
+  .posters .deal { border-radius: 14px; padding: 8mm 10mm; height: 118mm; display: flex; flex-direction: column; break-inside: avoid; }
+  .posters .label { font-size: 15px; }
+  .posters .groot { font-size: 44px; }
+  .posters .klein { font-size: 24px; }
+  .posters .prijs { font-size: 46px; }
+  .posters .claim { font-size: 28px; padding: 4px 16px; border-radius: 10px; }
+  .posters .weken { font-size: 22px; margin-top: 10px; }
+  .posters .weken th, .posters .weken td { padding: 4px 8px; }
+  .posters .ster { font-size: 15px; }
+  @media screen and (max-width: 860px) { #deals { grid-template-columns: 1fr; } .posters .deal { height: auto; padding: 20px; } .posters .groot { font-size: 30px; } }
+  @media print { #deals > div { min-height: 0; gap: 2px; padding: 5px 8px; break-inside: avoid; } #deals .claim { top: 6px; } #deals .weken { margin-top: 2px; } #deals .weken th, #deals .weken td { padding: 1px 4px; } }
+</style>
+</head>
+<body>
+<div class="balk"><nav class="kruimel" aria-label="Kruimelpad"><a href="../#/">Home</a> › <a href="../#/lessen">Lesideeën</a> › <a href="../#/idee/actueel-black-friday">Black Friday</a> › Werkbladen</nav><button onclick="print()">Afdrukken / opslaan als pdf</button></div>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · knipvel</span><h1>Dealkaartjes</h1></div><img src="../logo.svg" alt=""></div>
+  <p class="knip">Kaartjes om uit te delen. Wil je ze ophangen? Print dan de grote dealkaarten op pagina 3 tot en met 7.</p>
+  <div class="kaartjes" id="deals"></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel deals</span></div>
+</section>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · leerlingenblad</span><h1>Kortingsdetective</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="naam"><span>Namen:</span><span>Klas:</span></div>
+  <div class="kader zacht"><b>Geloof niet meteen wat er op het kaartje staat.</b> Zoek eerst de <b>laagste prijs</b> van de vier weken ervoor. Dat is de prijs waarmee je rekent.<br>Korting = laagste prijs − nieuwe prijs. Percentage = korting : laagste prijs × 100.<br>Voorbeeld: "Van € 80 voor € 40, 50% korting!" Twee weken geleden was de prijs € 50. Echte korting: 50 − 40 = € 10 → 10 : 50 × 100 = <b>20%</b>. Dus nepkorting.<br>Moet je meer dan één kopen? Reken dan met de prijs van alles samen.</div>
+  <table>
+    <tr><th style="width:44px">Deal</th><th class="bedrag" style="width:105px">Laagste prijs</th><th class="bedrag" style="width:105px">Echte korting in €</th><th class="bedrag" style="width:105px">Echte korting in %</th><th>Echt / nep / kleine letters</th><th style="width:60px">Punten</th></tr>
+    <tr><td>1</td><td class="bedrag">€</td><td class="bedrag">€</td><td class="bedrag">%</td><td></td><td></td></tr>
+    <tr><td>2</td><td class="bedrag">€</td><td class="bedrag">€</td><td class="bedrag">%</td><td></td><td></td></tr>
+    <tr><td>3</td><td class="bedrag">€</td><td class="bedrag">€</td><td class="bedrag">%</td><td></td><td></td></tr>
+    <tr><td>4</td><td class="bedrag">€</td><td class="bedrag">€</td><td class="bedrag">%</td><td></td><td></td></tr>
+    <tr><td>5</td><td class="bedrag">€</td><td class="bedrag">€</td><td class="bedrag">%</td><td></td><td></td></tr>
+    <tr><td>6</td><td class="bedrag">€</td><td class="bedrag">€</td><td class="bedrag">%</td><td></td><td></td></tr>
+    <tr><td>7</td><td class="bedrag">€</td><td class="bedrag">€</td><td class="bedrag">%</td><td></td><td></td></tr>
+    <tr><td>8</td><td class="bedrag">€</td><td class="bedrag">€</td><td class="bedrag">%</td><td></td><td></td></tr>
+    <tr><td>9</td><td class="bedrag">€</td><td class="bedrag">€</td><td class="bedrag">%</td><td></td><td></td></tr>
+    <tr><td>10</td><td class="bedrag">€</td><td class="bedrag">€</td><td class="bedrag">%</td><td></td><td></td></tr>
+    <tr class="totaal"><td colspan="5">Totaal punten</td><td></td></tr>
+  </table>
+  <h2>Denk na</h2>
+  <div class="opdracht"><span class="nr">1</span>Welke truc vond je het gemeenst? <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">2</span>Wat ga jij de volgende keer checken voordat je iets met korting koopt? <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Leerlingenblad</span></div>
+</section>
+
+<div id="groot"></div>
+
+<script>
+  // naam, van-prijs, nieuwe prijs, reclametekst, prijzen in de vier weken ervoor, kleine letters
+  const deals = [
+    ['Koptelefoon', 100, 70, '30% korting', [105, 100, 100, 100], ''],
+    ['Sneakers', 120, 90, '25% korting', [120, 100, 120, 120], ''],
+    ['Spelcomputer', 400, 340, '20% korting', [400, 420, 400, 400], ''],
+    ['Hoodie', 40, null, '2e halve prijs*', [40, 40, 45, 40], '* Je krijgt alleen korting als je er 2 koopt.'],
+    ['Telefoonhoesje', 25, 20, '20% korting', [25, 20, 20, 20], ''],
+    ['Parfum', 30, null, '3 halen, 2 betalen*', [30, 35, 30, 30], '* Geldt alleen als je 3 dezelfde flesjes koopt.'],
+    ['Laptop', 800, 600, '25% korting', [850, 800, 820, 800], ''],
+    ['Smartwatch', 250, 225, 'Tot 70% korting*', [250, 260, 250, 250], '* 70% korting geldt alleen voor de bandjes.'],
+    ['Spijkerbroek', 80, 56, '30% korting', [85, 80, 90, 80], ''],
+    ['Oordopjes', 150, 99, '34% korting', [150, 110, 120, 150], ''],
+  ];
+  const kaart = ([n, van, voor, claim, weken, ster], i) =>
+    `<div class="deal"><span class="label">Deal ${i + 1}</span><span class="groot">${n}</span><span class="claim">${claim}</span>` +
+    (voor ? `<span class="klein"><s>€ ${van}</s> nu <b class="prijs">€ ${voor}</b></span>` : `<span class="klein">Prijs per stuk: <b class="prijs">€ ${van}</b></span>`) +
+    `<table class="weken"><tr><th colspan="4">Prijs in de weken vóór Black Friday</th></tr><tr>${[4, 3, 2, 1].map((w) => `<td>${w} ${w > 1 ? 'weken' : 'week'}</td>`).join('')}</tr><tr>${weken.map((w) => `<td><b>€ ${w}</b></td>`).join('')}</tr></table>` +
+    (ster ? `<span class="ster">${ster}</span>` : '') + '</div>';
+  const alle = deals.map(kaart);
+  document.getElementById('deals').innerHTML = alle.join('');
+  document.getElementById('groot').innerHTML = [0, 2, 4, 6, 8].map((n) =>
+    `<section class="vel"><div class="posters">${alle[n]}${alle[n + 1]}</div><div class="voet"><span>economievoorvmbo.nl</span><span>Grote dealkaarten om op te hangen</span></div></section>`).join('');
+</script>
+</body>
+</html>

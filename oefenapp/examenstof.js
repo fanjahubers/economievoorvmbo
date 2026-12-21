@@ -1,0 +1,186 @@
+// Examenstof economie GL/TL in leerlingentaal (pagina economievoorvmbo.nl/examenstof).
+// Bron: syllabus economie vmbo 2027 (CvTE, Examenblad.nl). Eigen woorden, niet overgenomen.
+// Elk jaar in september nakijken of er een nieuwe syllabus is en dan jaar, link en inhoud bijwerken.
+// Zinnen lopen door na "Ik kan …". De id's van de zinnen (onderdeel + nummer) worden bewaard bij het afvinken:
+// bij het toevoegen van zinnen dus achteraan een blok zetten of SLEUTEL in app.js ophogen.
+const EXAMENSTOF = {
+  jaar: 2027,
+  bron: 'https://www.examenblad.nl/2027/vmbo-tl/documenten/syllabus-economie-vmbo-2027',
+  delen: [
+    { slug: 'consumeren', naam: 'Consumeren, geld en banken', code: 'K/4A', kort: 'Kopen, inkomen, sparen, lenen en je budget',
+      blokken: [
+        { naam: 'Kiezen en kopen', punten: [
+          'uitleggen waarom je altijd moet kiezen: je geld en tijd zijn beperkt (schaarste)',
+          'het verschil noemen tussen basisbehoeften en overige behoeften, en uitleggen dat "luxe" niet voor iedereen hetzelfde is',
+          'goederen en diensten herkennen, en gebruiksgoederen en verbruiksgoederen',
+          'voorbeelden geven van zelf iets maken, iets kopen en iets van de overheid gebruiken',
+          'uitleggen wat invloed heeft op wat je koopt, zoals reclame, vrienden, trends, leeftijd en zorg voor het milieu',
+          'de marketingmix herkennen: product, prijs, plaats, promotie, personeel en presentatie',
+          'uitleggen waarom een verkoper vaak sterker staat dan een klant, en hoe informatie je als koper helpt, zoals een test of keurmerk',
+          'bedenken wat een aankoop betekent voor je budget, het milieu en het werk in binnen- en buitenland'] },
+        { naam: 'Inkomen', punten: [
+          'inkomen uit arbeid herkennen (zoals loon en winst), uit bezit (rente, huur, pacht en dividend) en van de overheid (zoals kinderbijslag of bijstand)',
+          'vertellen welke beloning hoort bij natuur, arbeid, kapitaal en ondernemerschap',
+          'een grafiek over inkomensverschillen lezen, zoals een Lorenzcurve'] },
+        { naam: 'Geld en betalen', punten: [
+          'de drie functies van geld noemen: ruilmiddel, rekenmiddel en spaarmiddel',
+          'het verschil uitleggen tussen directe en indirecte ruil, en tussen contant geld (chartaal) en geld op je rekening (giraal)',
+          'uitrekenen wat er op een rekening staat en vertellen wat rood staan is'] },
+        { naam: 'Sparen en lenen', punten: [
+          'redenen noemen om te sparen: voor een doel, voor als er iets misgaat of voor de rente',
+          'redenen noemen om te lenen, en uitleggen wat dat kost',
+          'leenvormen uit elkaar houden: persoonlijke lening, doorlopende lening, hypotheek, huurkoop, koop op afbetaling en leasing',
+          'rente uitrekenen, ook rente over rente tot en met drie jaar',
+          'uitleggen wat een bank doet: geld van spaarders uitlenen aan mensen en bedrijven'] },
+        { naam: 'Je budget', punten: [
+          'een begroting lezen: inkomsten, dagelijkse uitgaven, vaste lasten en incidentele uitgaven',
+          'zien of een tekort tijdelijk is of steeds terugkomt, en een oplossing bedenken',
+          'bedragen omrekenen van week naar maand, kwartaal of jaar, en terug',
+          'uitrekenen hoeveel je per maand opzij moet zetten',
+          'de kosten per kilometer van een fiets, scooter, auto of bus uitrekenen',
+          'vertellen waar je hulp krijgt, zoals bij het Nibud en de Consumentenbond'] },
+      ],
+      reken: [['Kredietkosten', 'alles wat je terugbetaalt − het geleende bedrag'], ['Reserveren per maand', '(aanschafprijs − restwaarde) : aantal maanden'], ['Kosten per kilometer', 'totale kosten : aantal kilometers']],
+      woorden: ['Behoefte', 'Goederen', 'Diensten', 'Keurmerk', 'Marketingmix', 'Ruilmiddel', 'Chartaal geld', 'Giraal geld', 'Rood staan', 'Rente', 'Kredietkosten', 'Hypotheek', 'Huurkoop', 'Koop op afbetaling', 'Vaste lasten', 'Begroting'],
+      oefen: [['#/oefenexamen/consumeren', 'Oefenexamenvragen'], ['#/rekentrainer/budget', 'Reken met je budget'], ['#/rekentrainer/sparen-lenen', 'Reken met sparen en lenen'], ['#/begrippenquiz/geld-schulden', 'Quiz: geld en schulden'], ['#/begrippenquiz/consumeren', 'Quiz: consumeren']] },
+    { slug: 'produceren', naam: 'Werken, produceren en ondernemen', code: 'K/5A', kort: 'Winst, bedrijven, arbeidsmarkt en werkloosheid',
+      blokken: [
+        { naam: 'Omzet, kosten en winst', punten: [
+          'afzet, omzet en marktaandeel uitrekenen',
+          'brutowinst en nettowinst uitrekenen',
+          'vaste en variabele kosten herkennen, en uitleggen waarom de kosten per product dalen als je meer maakt',
+          'bedrijfskosten noemen, zoals huur, loon en afschrijving (een machine wordt elk jaar minder waard)',
+          'de opbouw van een winkelprijs laten zien: inkoopprijs, brutowinst en btw',
+          'een prijs met btw omrekenen naar een prijs zonder btw, en andersom'] },
+        { naam: 'Bedrijven', punten: [
+          'eenmanszaak, vof, bv, nv en stichting uit elkaar houden, en vertellen wie de schulden moet betalen als het misgaat',
+          'uitleggen wat een zzp\'er is',
+          'het verschil uitleggen tussen aandelen en obligaties, en vertellen welk risico je loopt',
+          'een fusie, overname en kartel herkennen'] },
+        { naam: 'Produceren', punten: [
+          'uitleggen wat toegevoegde waarde en investeren is',
+          'het verschil uitleggen tussen productie met vooral mensen (arbeidsintensief) en met vooral machines (kapitaalintensief)',
+          'voor- en nadelen van arbeidsverdeling noemen',
+          'de vier sectoren herkennen: primair, secundair, tertiair en quartair',
+          'de arbeidsproductiviteit uitrekenen en vertellen hoe die kan stijgen, bijvoorbeeld door scholing of betere machines',
+          'het verschil uitleggen tussen welvaart en welzijn, en tussen economische groei, recessie en crisis',
+          'voor- en nadelen van productie noemen voor mensen die er niets mee te maken hebben, zoals vervuiling, en vertellen wat maatschappelijk verantwoord ondernemen is'] },
+        { naam: 'De arbeidsmarkt', punten: [
+          'vertellen wie er op de arbeidsmarkt vraagt naar arbeid (bedrijven en de overheid) en wie arbeid aanbiedt (werkenden en werkzoekenden)',
+          'uitleggen wat een krappe en een ruime arbeidsmarkt doen met het loon',
+          'uitleggen wat een fte is: één volledige werkweek, die ook verdeeld kan zijn over meer mensen',
+          'betaald, onbetaald en zwart werk uit elkaar houden, en vaste en flexibele banen',
+          'uitleggen hoe bedrijven en de overheid zorgen dat werk en zorg samengaan, en dat iedereen gelijke kansen krijgt'] },
+        { naam: 'Werkloosheid', punten: [
+          'soorten werkloosheid herkennen: conjunctureel, structureel, seizoen, frictie en regionaal',
+          'uitleggen waarom niet iedereen zonder werk in de cijfers staat (verborgen werkloosheid)',
+          'gevolgen noemen voor mensen en voor de overheid',
+          'vertellen wat het UWV doet',
+          'maatregelen tegen werkloosheid uitleggen, zoals lagere belastingen, loonkostensubsidie, scholing en loonmatiging'] },
+      ],
+      reken: [['Omzet', 'afzet × verkoopprijs zonder btw'], ['Brutowinst', 'omzet − inkoopwaarde'], ['Nettowinst', 'brutowinst − bedrijfskosten'], ['Marktaandeel', 'afzet van het bedrijf : totale afzet × 100'], ['Prijs met 21% btw', 'prijs zonder btw × 1,21'], ['Prijs zonder 21% btw', 'prijs met btw : 1,21'], ['Arbeidsproductiviteit', 'productie : aantal werkenden (per uur, dag of jaar)']],
+      woorden: ['Afzet', 'Omzet', 'Brutowinst', 'Nettowinst', 'Vaste kosten', 'Kartel', 'Primaire sector', 'Economische groei', 'Recessie', 'Vacature', 'Conjuncturele werkloosheid', 'Structurele werkloosheid', 'Loonkostensubsidie'],
+      oefen: [['#/oefenexamen/produceren', 'Oefenexamenvragen'], ['#/rekentrainer/productie', 'Reken met kosten en productie'], ['#/rekentrainer/winst', 'Reken met omzet, kosten en winst'], ['#/rekentrainer/btw', 'Reken met btw'], ['#/begrippenquiz/ondernemen', 'Quiz: ondernemen']] },
+    { slug: 'overheid', naam: 'De overheid', code: 'K/6', kort: 'Taken, belastingen en sociale zekerheid',
+      blokken: [
+        { naam: 'Wat doet de overheid?', punten: [
+          'voorbeelden geven van wat de overheid regelt, zoals wegen, politie en onderwijs',
+          'het verschil uitleggen tussen collectieve goederen (voor iedereen) en individuele goederen (voor jezelf)',
+          'uitleggen hoe de overheid gedrag stuurt met wetten, subsidies en heffingen',
+          'vertellen dat het parlement de plannen controleert, en wat de rijksbegroting en de miljoenennota zijn',
+          'vertellen wat het CBS, het CPB en de SER doen: cijfers verzamelen, vooruitkijken en advies geven'] },
+        { naam: 'Inkomsten en uitgaven', punten: [
+          'directe en indirecte belastingen uit elkaar houden',
+          'een loonstrook lezen en vertellen wat loonheffing is',
+          'uitleggen waarom de overheid accijns heft, en uitrekenen welk deel van een prijs accijns is',
+          'in een tabel opzoeken hoeveel motorrijtuigenbelasting iemand betaalt',
+          'belastingen van de gemeente noemen, zoals de ozb en de afvalstoffenheffing',
+          'in een overzicht aflezen waar de overheid het meeste geld aan uitgeeft'] },
+        { naam: 'Sociale zekerheid', punten: [
+          'uitleggen waarvoor sociale zekerheid er is: iedereen heeft genoeg om van te leven en inkomens worden eerlijker verdeeld',
+          'het verschil uitleggen tussen volksverzekeringen (AOW), werknemersverzekeringen (WIA) en sociale voorzieningen (bijstand)',
+          'vertellen hoe ze betaald worden: verzekeringen uit premies, voorzieningen uit belastinggeld',
+          'uitleggen waarom vergrijzing de kosten laat stijgen, en hoe de overheid kan bezuinigen'] },
+      ],
+      reken: [['Deel accijns', 'accijns : prijs × 100']],
+      woorden: ['Directe belasting', 'Indirecte belasting', 'Accijns', 'Btw', 'Subsidie', 'Loonstrook', 'Sociale zekerheid', 'Volksverzekering', 'Werknemersverzekering', 'Sociale voorziening', 'Vergrijzing'],
+      oefen: [['#/oefenexamen/overheid', 'Oefenexamenvragen'], ['#/begrippenquiz/overheid', 'Quiz: overheid'], ['#/rekentrainer/loon', 'Reken met loon']] },
+    { slug: 'internationaal', naam: 'Internationale handel en ontwikkeling', code: 'K/7', kort: 'Import, export, de euro en arme en rijke landen',
+      blokken: [
+        { naam: 'Handel met het buitenland', punten: [
+          'uitleggen waarom Nederland een open economie is: we kopen en verkopen veel in het buitenland',
+          'redenen noemen voor import en export, zoals prijs, kwaliteit en klimaat',
+          'uitleggen wat doorvoer en wederuitvoer is',
+          'uitleggen wat een duurdere of goedkopere euro betekent voor import en export',
+          'uitleggen wat vrijhandel en protectionisme zijn, en voorbeelden geven zoals invoerrechten, invoerquota en exportsubsidies',
+          'uitleggen wat handel betekent voor banen in Nederland, en wat globalisering is'] },
+        { naam: 'De Europese Unie en de euro', punten: [
+          'het verschil uitleggen tussen de EU en de eurozone',
+          'vertellen wat vrij verkeer is: goederen, diensten, mensen en geld mogen de grens over',
+          'gevolgen noemen van de EU voor consumenten, bedrijven en banen',
+          'vertellen wat de Europese Centrale Bank doet: de rente vaststellen en de waarde van de euro bewaken',
+          'voorbeelden geven van afspraken in de EU, zoals over eerlijke concurrentie, milieu en begrotingstekorten'] },
+        { naam: 'Arme en rijke landen', punten: [
+          'kenmerken van een ontwikkelingsland noemen, zoals een laag inkomen per hoofd, weinig onderwijs en afhankelijkheid van één product',
+          'oorzaken en gevolgen van armoede noemen',
+          'de vicieuze cirkel van armoede uitleggen: weinig inkomen, weinig sparen, weinig investeren, weinig productie en dus weinig inkomen',
+          'uitleggen waarom het inkomen per hoofd niet alles zegt over hoe goed mensen het hebben',
+          'noodhulp en structurele hulp uit elkaar houden, en gebonden en ongebonden hulp',
+          'maatregelen beoordelen die de verschillen kleiner maken, zoals lagere invoerrechten, schulden kwijtschelden en microkredieten',
+          'vertellen wat de Wereldbank, het IMF en de Wereldhandelsorganisatie doen'] },
+      ],
+      reken: [['Van euro naar vreemd geld', 'bedrag in euro × koers'], ['Van vreemd geld naar euro', 'bedrag : koers'], ['Inkomen per hoofd', 'nationaal inkomen : aantal inwoners'], ['Exportquote', 'exportwaarde : nationaal inkomen × 100'], ['Importquote', 'importwaarde : nationaal inkomen × 100'], ['Dekkingsgraad', 'exportwaarde : importwaarde × 100']],
+      woorden: ['Import', 'Export', 'Doorvoer', 'Wisselkoers', 'Protectionisme', 'Invoerrecht', 'Europese Unie', 'Eurozone', 'Vrij verkeer', 'Europese Centrale Bank', 'Ontwikkelingsland', 'Monocultuur', 'Noodhulp', 'Structurele hulp'],
+      oefen: [['#/oefenexamen/internationaal', 'Oefenexamenvragen'], ['#/rekentrainer/landen', 'Reken met overheid en buitenland'], ['#/rekentrainer/wisselkoersen', 'Reken met wisselkoersen'], ['#/begrippenquiz/internationale-handel', 'Quiz: internationale handel']] },
+    { slug: 'verrijking', naam: 'Verrijkingsstof', code: 'V/1', kort: 'Staatsschuld, inflatie, markten en inkomensverschillen. Alleen voor GL en TL',
+      blokken: [
+        { naam: 'Begrotingstekort en staatsschuld', punten: [
+          'het verschil uitleggen tussen een begrotingstekort (in één jaar te weinig) en de staatsschuld (alle schulden samen)',
+          'uitleggen hoe een tekort de staatsschuld laat groeien en waarom rente en aflossing dan meer geld kosten',
+          'maatregelen noemen om een tekort kleiner te maken',
+          'inkomsten van de overheid indelen: belasting op wat je koopt, op inkomen en winst, op bezit en andere inkomsten zoals boetes'] },
+        { naam: 'Belasting en inkomensverschillen', punten: [
+          'het draagkrachtbeginsel, profijtbeginsel en solidariteitsbeginsel herkennen',
+          'uitleggen wat een progressieve, proportionele en degressieve belasting is (rekenen met schijven hoeft niet)',
+          'uitleggen wat aftrekposten en heffingskortingen doen',
+          'bruto, netto, belastbaar en besteedbaar inkomen uit elkaar houden',
+          'oorzaken noemen van inkomensverschillen, zoals opleiding, verantwoordelijkheid en schaarste',
+          'uitleggen wat nivelleren en denivelleren is, en waarom een loonsverhoging in euro\'s anders uitpakt dan in procenten',
+          'het verschil uitleggen tussen belasting ontduiken (mag niet) en belasting ontwijken (mag wel)'] },
+        { naam: 'Inflatie en koopkracht', punten: [
+          'uitleggen wat inflatie en deflatie zijn en hoe het CBS inflatie meet met de consumentenprijsindex (CPI)',
+          'uitleggen waarom sommige uitgaven zwaarder meetellen dan andere (wegingsfactoren)',
+          'oorzaken van prijsstijging noemen, zoals meer vraag, minder aanbod of hogere kosten',
+          'gevolgen van prijsstijging noemen voor koopkracht, sparen en export',
+          'nominaal en reëel inkomen uit elkaar houden en vertellen wat prijscompensatie is'] },
+        { naam: 'Markten', punten: [
+          'een vraaglijn en aanbodlijn tekenen met gegeven punten, en de evenwichtsprijs en evenwichtshoeveelheid aflezen',
+          'uitleggen waardoor een lijn verschuift en wat er dan met de prijs gebeurt',
+          'marktvormen herkennen: volkomen concurrentie, monopolistische concurrentie, oligopolie en monopolie',
+          'uitleggen hoe de overheid ingrijpt in een markt, bijvoorbeeld met een minimumprijs, maximumprijs of minimumloon',
+          'het verschil uitleggen tussen de Nederlandse economie, een volledig vrije economie en een planeconomie'] },
+      ],
+      reken: [['Indexcijfer', 'nieuw jaar : basisjaar × 100'], ['Ongewogen gemiddeld indexcijfer', 'alle indexcijfers optellen : aantal'], ['Gewogen gemiddeld indexcijfer', '(indexcijfer × gewicht), alles optellen : som van de gewichten'], ['Koopkracht (ongeveer)', 'loonstijging in % − inflatie in %'], ['Staatsschuldquote', 'staatsschuld : bbp × 100']],
+      woorden: ['Bbp', 'Draagkrachtbeginsel', 'Profijtbeginsel', 'Progressieve belasting', 'Nivelleren', 'Inflatie', 'CPI', 'Indexcijfer', 'Vraag', 'Aanbod', 'Evenwichtsprijs', 'Monopolie', 'Oligopolie'],
+      oefen: [['#/oefenexamen/verrijking', 'Oefenexamenvragen'], ['#/rekentrainer/indexcijfers', 'Reken met indexcijfers'], ['#/begrippenquiz/markt-prijs', 'Quiz: markt en prijs']] },
+    { slug: 'vaardigheden', naam: 'Vaardigheden', code: 'K/3 en V/3', kort: 'Rekenen, grafieken en een goed antwoord geven',
+      blokken: [
+        { naam: 'Rekenen en grafieken', punten: [
+          'rekenen met procenten, breuken, decimalen en indexcijfers',
+          'schatten of een antwoord kan kloppen',
+          'afronden zoals het in de vraag staat',
+          'een grafiek of tabel lezen en uitleggen wat je ziet',
+          'een lijngrafiek tekenen met gegeven punten'] },
+        { naam: 'Uitleggen en beoordelen', punten: [
+          'oorzaak, gevolg en oplossing uit elkaar houden',
+          'een redenering stap voor stap opschrijven',
+          'voordelen en nadelen tegen elkaar afwegen, ook als je ze niet in geld kunt uitdrukken',
+          'feiten en meningen uit elkaar houden',
+          'beoordelen of informatie betrouwbaar en bruikbaar is',
+          'vertellen wie er belang heeft bij een besluit, en zelf een mening geven met argumenten'] },
+      ],
+      reken: [['Verandering in procenten', '(nieuw − oud) : oud × 100'], ['Deel in procenten', 'deel : geheel × 100']],
+      woorden: ['Procent', 'Indexcijfer'],
+      oefen: [['#/rekentrainer/alles', 'Oefen alle sommen door elkaar'], ['#/oefenexamen/alles', 'Maak een heel oefenexamen']] },
+  ],
+};

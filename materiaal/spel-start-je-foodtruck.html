@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkbladen – Start je foodtruck</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/materiaal.css">
+<link rel="stylesheet" href="materiaal.css">
+<style>
+  .pech { background: #fdeee8; }
+  .geluk { background: #e7f6ec; }
+  .gewoon { background: #faf8f3; }
+  .kaartjes .groot { font-size: 20px; }
+  .schema td:first-child { width: 34%; }
+</style>
+<style id="pas-op-a4">@media print { .vel { zoom: 0.85; } }</style>
+</head>
+<body>
+<div class="balk"><nav class="kruimel" aria-label="Kruimelpad"><a href="../#/">Home</a> › <a href="../#/lessen">Lesideeën</a> › <a href="../#/idee/spel-start-je-foodtruck">Start je foodtruck</a> › Werkbladen</nav><button onclick="print()">Afdrukken / opslaan als pdf</button></div>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · leerlingenblad</span><h1>Start je foodtruck</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="naam"><span>Namen:</span><span>Klas:</span></div>
+  <p>Jullie verkopen wraps vanuit een foodtruck. Kies elke dag een <b>locatie</b>, een <b>prijs</b> en hoeveel wraps je <b>inkoopt</b>. Eén wrap inkopen kost <b>€ 2</b>. Je koopt in per 10 stuks. Wat je niet verkoopt, gooi je weg.</p>
+  <table>
+    <tr><th>Locatie</th><th class="bedrag">Vaste kosten per dag</th><th class="bedrag">Klanten bij € 3</th><th class="bedrag">bij € 4</th><th class="bedrag">bij € 5</th></tr>
+    <tr><td><b>Schoolplein</b></td><td class="bedrag">€ 50 huur + € 20 standgeld = € 70</td><td class="bedrag">60</td><td class="bedrag">50</td><td class="bedrag">30</td></tr>
+    <tr><td><b>Stadspark</b></td><td class="bedrag">€ 50 huur + € 40 standgeld = € 90</td><td class="bedrag">100</td><td class="bedrag">80</td><td class="bedrag">50</td></tr>
+    <tr><td><b>Centrum</b></td><td class="bedrag">€ 50 huur + € 80 standgeld = € 130</td><td class="bedrag">150</td><td class="bedrag">120</td><td class="bedrag">70</td></tr>
+  </table>
+  <div class="kader zacht"><b>Zo reken je:</b> verkocht = klanten, maar nooit meer dan je hebt ingekocht.<br>
+  <b>Omzet</b> = verkocht × prijs &nbsp;·&nbsp; <b>Inkoopkosten</b> = ingekocht × € 2 &nbsp;·&nbsp; <b>Winst</b> = omzet − inkoopkosten − vaste kosten</div>
+
+  <h2>Rekenschema</h2>
+  <table class="schema">
+    <tr><th></th><th>Proefdag</th><th>Dag 1</th><th>Dag 2</th><th>Dag 3</th></tr>
+    <tr><td>Locatie</td><td>Stadspark</td><td></td><td></td><td></td></tr>
+    <tr><td>Prijs per wrap</td><td>€ 4</td><td></td><td></td><td></td></tr>
+    <tr><td>Ingekocht (wraps)</td><td>80</td><td></td><td></td><td></td></tr>
+    <tr><td>Gebeurteniskaart</td><td>gewone dag</td><td></td><td></td><td></td></tr>
+    <tr><td>Klanten</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Verkocht</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Omzet</td><td>€</td><td>€</td><td>€</td><td>€</td></tr>
+    <tr><td>Inkoopkosten</td><td>€</td><td>€</td><td>€</td><td>€</td></tr>
+    <tr><td>Vaste kosten</td><td>€</td><td>€</td><td>€</td><td>€</td></tr>
+    <tr class="totaal"><td>Winst of verlies</td><td>€</td><td>€</td><td>€</td><td>€</td></tr>
+  </table>
+  <p>Totale winst van dag 1, 2 en 3 samen: € <span class="vak"></span></p>
+
+  <h2>Denk na</h2>
+  <div class="opdracht"><span class="nr">1</span>Wat is het verschil tussen omzet en winst? <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">2</span>Noem een vaste kost van jullie foodtruck. Waarom heet die "vast"? <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">3</span>Welke keuze zou je nu anders maken? Waarom? <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Leerlingenblad</span></div>
+</section>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · knipvel</span><h1>Gebeurteniskaarten</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="kaartjes" id="kaarten"></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel gebeurtenissen</span></div>
+</section>
+
+<script>
+  const kaarten = [
+    ['pech', 1, 'Regen', 'Het regent de hele dag. Niemand heeft zin om buiten te eten.', 'Helft van de klanten', 'alle locaties'],
+    ['geluk', 2, 'Festival', 'Er is een groot festival in het stadspark.', '2 × zoveel klanten', 'alleen Stadspark'],
+    ['pech', 3, 'Concurrent', 'Naast jouw truck staat een andere foodtruck.', '20 klanten minder', 'alle locaties'],
+    ['geluk', 4, 'Zon', 'Het is zonnig en warm. Iedereen is buiten.', '20 klanten extra', 'alle locaties'],
+    ['pech', 5, 'Koelkast kapot', 'Je koelkast doet het niet. 10 wraps zijn bedorven.', '10 wraps weg', 'je hebt 10 wraps minder'],
+    ['geluk', 6, 'Schoolfeest', 'De school heeft vandaag een sportdag met feest.', '2 × zoveel klanten', 'alleen Schoolplein'],
+    ['pech', 7, 'Wegwerkzaamheden', 'De winkelstraat ligt open. Er komen weinig mensen.', '50 klanten minder', 'alleen Centrum'],
+    ['geluk', 8, 'Influencer', 'Een influencer post een filmpje van jouw wraps.', '30 klanten extra', 'alle locaties'],
+    ['pech', 9, 'Voetbal', 'Nederland speelt een belangrijke wedstrijd. Iedereen kijkt tv.', '20 klanten minder', 'alle locaties'],
+    ['gewoon', 10, 'Gewone dag', 'Er gebeurt niets bijzonders.', 'Geen verandering', 'alle locaties'],
+    ['gewoon', 11, 'Gewone dag', 'Een rustige, normale werkdag.', 'Geen verandering', 'alle locaties'],
+    ['gewoon', 12, 'Gewone dag', 'Alles gaat zoals gepland.', 'Geen verandering', 'alle locaties'],
+  ];
+  document.getElementById('kaarten').innerHTML = kaarten.map(([k, nr, kop, tekst, effect, waar]) =>
+    `<div class="${k}"><span class="label">Kaart ${nr} · ${kop}</span><span class="klein">${tekst}</span><span class="groot">${effect}</span><span class="klein">${waar}</span></div>`).join('');
+</script>
+</body>
+</html>

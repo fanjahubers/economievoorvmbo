@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkbladen – Pech of verzekerd?</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/materiaal.css">
+<link rel="stylesheet" href="materiaal.css">
+<style>
+  .pech { background: #fdeee8; }
+  .geluk { background: #e7f6ec; }
+  .kaartjes .klein b { color: var(--navy); }
+</style>
+<style id="pas-op-a4">@media print { .vel { zoom: var(--pas, 1); } }</style>
+</head>
+<body>
+<div class="balk"><nav class="kruimel" aria-label="Kruimelpad"><a href="../#/">Home</a> › <a href="../#/lessen">Lesideeën</a> › <a href="../#/idee/spel-pech-of-verzekerd">Pech of verzekerd?</a> › Werkbladen</nav><button onclick="print()">Afdrukken / opslaan als pdf</button></div>
+
+<section class="vel" style="--pas:0.73">
+  <div class="vel-kop"><div><span class="label">Spel · leerlingenblad</span><h1>Pech of verzekerd?</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="naam"><span>Namen:</span><span>Klas:</span></div>
+  <p>Je woont net op jezelf en hebt <b>€ 2.000</b> spaargeld. Kies welke verzekeringen je neemt. De premie betaal je meteen, voor een heel jaar.</p>
+  <table>
+    <tr><th>Verzekering</th><th>Wat dekt hij?</th><th class="bedrag">Premie per jaar</th><th>Nemen? (✓)</th></tr>
+    <tr><td><b>Aansprakelijkheid</b></td><td>Schade die jij per ongeluk bij <i>anderen</i> maakt</td><td class="bedrag">€ 60</td><td></td></tr>
+    <tr><td><b>Inboedel</b></td><td>Jouw spullen thuis, bij brand, inbraak of lekkage</td><td class="bedrag">€ 120</td><td></td></tr>
+    <tr><td><b>Reis</b></td><td>Bagage en extra kosten op vakantie</td><td class="bedrag">€ 50</td><td></td></tr>
+    <tr><td><b>Telefoon</b></td><td>Schade aan of diefstal van je telefoon. Eigen risico € 50</td><td class="bedrag">€ 100</td><td></td></tr>
+    <tr><td><b>Fiets</b></td><td>Diefstal van je fiets</td><td class="bedrag">€ 80</td><td></td></tr>
+  </table>
+  <p>Totaal aan premie: € <span class="vak"></span> &nbsp;&nbsp; Je houdt over: € 2.000 − premie = € <span class="vak"></span></p>
+
+  <h2>Scorekaart</h2>
+  <div class="twee">
+    <table>
+      <tr><th colspan="3">Ronde 1</th></tr>
+      <tr><th>Kaart</th><th class="bedrag">Zelf betalen</th><th class="bedrag">Over</th></tr>
+      <tr><td>1</td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+      <tr><td>2</td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+      <tr><td>3</td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+      <tr><td>4</td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+      <tr><td>5</td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+      <tr><td>6</td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    </table>
+    <table>
+      <tr><th colspan="3">Ronde 2</th></tr>
+      <tr><th>Kaart</th><th class="bedrag">Zelf betalen</th><th class="bedrag">Over</th></tr>
+      <tr><td>1</td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+      <tr><td>2</td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+      <tr><td>3</td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+      <tr><td>4</td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+      <tr><td>5</td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+      <tr><td>6</td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    </table>
+  </div>
+
+  <h2>Denk na</h2>
+  <div class="opdracht"><span class="nr">1</span>Wat is een premie? <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">2</span>Wat betekent eigen risico? <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">3</span>Welke verzekering zou jij écht nemen als je op jezelf woont? Waarom? <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Leerlingenblad</span></div>
+</section>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · knipvel</span><h1>Gebeurteniskaarten</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="kaartjes" id="kaarten"></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel gebeurtenissen</span></div>
+</section>
+
+<script>
+  const kaarten = [
+    ['pech', 1, 'Oeps!', 'Je stoot bij een vriend thuis zijn tv van de kast.', 800],
+    ['pech', 2, 'Gestolen', 'Je fiets staat niet meer bij het station.', 600],
+    ['pech', 3, 'Plons', 'Je telefoon valt in de gracht.', 500],
+    ['pech', 4, 'Lekkage', 'De buren boven hebben lekkage. Je bed en kleren zijn nat.', 1200],
+    ['pech', 5, 'Kwijt', 'Je koffer komt niet aan op je vakantieadres.', 400],
+    ['pech', 6, 'Inbraak', 'Er is ingebroken. Je laptop is weg.', 900],
+    ['pech', 7, 'Rinkel', 'Je bal gaat dwars door de ruit van de buren.', 350],
+    ['pech', 8, 'Au', 'Je moet op vakantie naar de dokter. Extra kosten.', 300],
+    ['pech', 9, 'Pfff', 'Je bent je dure oordopjes verloren in de bus.', 150],
+    ['geluk', 10, 'Pfieuw', 'Er gebeurt niets. Een rustige maand!', 0],
+    ['geluk', 11, 'Lekker rustig', 'Niets aan de hand.', 0],
+    ['geluk', 12, 'Geluk gehad', 'Je laat je telefoon vallen, maar hij is heel.', 0],
+  ];
+  document.getElementById('kaarten').innerHTML = kaarten.map(([k, nr, kop, tekst, bedrag]) =>
+    `<div class="${k}"><span class="label">Kaart ${nr} · ${kop}</span><span class="klein">${tekst}</span><span class="groot">€ ${bedrag.toLocaleString('nl-NL')}</span><span class="klein">${bedrag ? 'schade' : 'geen schade'}</span></div>`).join('');
+</script>
+</body>
+</html>

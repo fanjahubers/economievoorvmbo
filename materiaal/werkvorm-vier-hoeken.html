@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borden – Vier hoeken</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/materiaal.css">
+<link rel="stylesheet" href="materiaal.css">
+<style>
+  .bord { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 250mm; }
+  .bord img { position: absolute; top: 0; right: 0; width: 44px; height: 44px; }
+  .bord .letter { font: 700 300px/1 "Space Grotesk", sans-serif; color: var(--kleur); }
+  .bord .mening { font: 700 34px "Space Grotesk", sans-serif; color: var(--navy); margin-top: 10px; }
+  .vraag { break-inside: avoid; margin-bottom: 12px; }
+  .vraag ol { list-style: upper-alpha; }
+  @media print { .bord { min-height: 240mm; } }
+</style>
+</head>
+<body>
+<div class="balk"><nav class="kruimel" aria-label="Kruimelpad"><a href="../#/">Home</a> › <a href="../#/lessen">Lesideeën</a> › <a href="../#/idee/werkvorm-vier-hoeken">Vier hoeken</a> › Borden</nav><button onclick="print()">Afdrukken / opslaan als pdf</button></div>
+
+<section class="vel"><div class="bord" style="--kleur:#1F4FD1"><img src="../logo.svg" alt=""><span class="label">Vier hoeken</span><div class="letter">A</div><div class="mening">Helemaal eens</div></div></section>
+
+<section class="vel"><div class="bord" style="--kleur:#E4572E"><img src="../logo.svg" alt=""><span class="label">Vier hoeken</span><div class="letter">B</div><div class="mening">Eens</div></div></section>
+
+<section class="vel"><div class="bord" style="--kleur:#1F7A45"><img src="../logo.svg" alt=""><span class="label">Vier hoeken</span><div class="letter">C</div><div class="mening">Oneens</div></div></section>
+
+<section class="vel"><div class="bord" style="--kleur:#6C4CF1"><img src="../logo.svg" alt=""><span class="label">Vier hoeken</span><div class="letter">D</div><div class="mening">Helemaal oneens</div></div></section>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nummerkaartjes – Genummerde hoofden</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/materiaal.css">
+<link rel="stylesheet" href="materiaal.css">
+<style>
+  .nummers { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .nummers > div { border: 1px dashed #9a9384; height: 29mm; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .nummers b { font: 700 44px "Space Grotesk", sans-serif; }
+  .nummers small { font-size: 11px; color: var(--muted); }
+  .vraag { break-inside: avoid; margin-bottom: 12px; }
+</style>
+<style id="pas-op-a4">@media print { .vel { zoom: 0.97; } }</style>
+</head>
+<body>
+<div class="balk"><nav class="kruimel" aria-label="Kruimelpad"><a href="../#/">Home</a> › <a href="../#/lessen">Lesideeën</a> › <a href="../#/idee/werkvorm-genummerde-hoofden">Genummerde hoofden</a> › Nummerkaartjes</nav><button onclick="print()">Afdrukken / opslaan als pdf</button></div>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Werkvorm · knipvel</span><h1>Nummerkaartjes</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="nummers" id="nummers"></div>
+  <p class="knip">Acht sets van 1 tot 4: genoeg voor acht groepjes.</p>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel</span></div>
+</section>
+<script>
+  const kleuren = ['#1F4FD1', '#E4572E', '#1F7A45', '#6C4CF1'];
+  let html = '';
+  for (let g = 1; g <= 8; g++) for (let n = 1; n <= 4; n++) html += `<div><b style="color:${kleuren[n - 1]}">${n}</b><small>groep ${g}</small></div>`;
+  document.getElementById('nummers').innerHTML = html;
+</script>
+</body>
+</html>

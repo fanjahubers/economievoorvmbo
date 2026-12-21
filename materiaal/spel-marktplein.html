@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaartjes en prijzenlijst – Marktplein: vraag en aanbod live</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/materiaal.css">
+<link rel="stylesheet" href="materiaal.css">
+<style>
+  .koper { background: #eaf4fc; }
+  .verkoper { background: #fdeee8; }
+  .extra { background: #fff6d1; }
+</style>
+<style id="pas-op-a4">@media print { .vel { zoom: 0.91; } }</style>
+</head>
+<body>
+<div class="balk"><nav class="kruimel" aria-label="Kruimelpad"><a href="../#/">Home</a> › <a href="../#/lessen">Lesideeën</a> › <a href="../#/idee/spel-marktplein">Marktplein: vraag en aanbod live</a> › Kaartjes en prijzenlijst</nav><button onclick="print()">Afdrukken / opslaan als pdf</button></div>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · knipvel 1</span><h1>Kaartjes kopers</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="kaartjes" id="kopers"></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel kopers</span></div>
+</section>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · knipvel 2</span><h1>Kaartjes verkopers</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="kaartjes" id="verkopers"></div>
+  <h2>Extra verkopers (alleen ronde 3)</h2>
+  <div class="kaartjes" id="extra"></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel verkopers</span></div>
+</section>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · marktmeester</span><h1>Prijzenlijst</h1></div><img src="../logo.svg" alt=""></div>
+  <p>Noteer elke verkoop. Schrijf daarna de gemiddelde prijs per ronde op.</p>
+  <table>
+    <tr><th>Verkoop</th><th>Ronde 1</th><th>Ronde 2</th><th>Ronde 3</th></tr>
+    <tbody id="prijzen"></tbody>
+    <tr class="totaal"><td>Gemiddeld</td><td>€</td><td>€</td><td>€</td></tr>
+  </table>
+  <h2>Na afloop</h2>
+  <ol>
+    <li>Waarom steeg de prijs in ronde 2?</li>
+    <li>Waarom daalde de prijs in ronde 3?</li>
+    <li>Bedenk zelf een voorbeeld uit het echt: wanneer wordt iets duurder omdat veel mensen het willen hebben?</li>
+  </ol>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Prijzenlijst</span></div>
+</section>
+
+<script>
+  const kaart = (soort, klasse, bedrag, tekst) =>
+    `<div class="${klasse}"><span class="label">${soort}</span><span class="groot">€ ${bedrag}</span><span class="klein">${tekst}</span></div>`;
+  const kopers = [75, 70, 65, 60, 55, 50, 45, 40, 35, 30, 25, 20];
+  const verkopers = [20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75];
+  document.getElementById('kopers').innerHTML = kopers.map((b) =>
+    kaart('Koper', 'koper', b, 'Je wilt een concertkaartje.<br>Je betaalt <b>maximaal</b> dit bedrag.')).join('');
+  document.getElementById('verkopers').innerHTML = verkopers.map((b) =>
+    kaart('Verkoper', 'verkoper', b, 'Je hebt een concertkaartje.<br>Je verkoopt voor <b>minimaal</b> dit bedrag.')).join('');
+  document.getElementById('extra').innerHTML = [20, 25, 30, 35].map((b) =>
+    kaart('Extra verkoper', 'extra', b, 'Alleen in ronde 3.<br>Je verkoopt voor <b>minimaal</b> dit bedrag.')).join('');
+  document.getElementById('prijzen').innerHTML = Array.from({ length: 12 }, (_, i) =>
+    `<tr><td>${i + 1}</td><td>€</td><td>€</td><td>€</td></tr>`).join('');
+</script>
+</body>
+</html>

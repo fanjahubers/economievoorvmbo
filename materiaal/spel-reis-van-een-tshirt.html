@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkbladen – De reis van een T-shirt</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/materiaal.css">
+<link rel="stylesheet" href="materiaal.css">
+<style>
+  .schakel { background: #eaf4fc; }
+  .schakel .emoji { font-size: 28px; }
+</style>
+</head>
+<body>
+<div class="balk"><nav class="kruimel" aria-label="Kruimelpad"><a href="../#/">Home</a> › <a href="../#/lessen">Lesideeën</a> › <a href="../#/idee/spel-reis-van-een-tshirt">De reis van een T-shirt</a> › Werkbladen</nav><button onclick="print()">Afdrukken / opslaan als pdf</button></div>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · knipvel</span><h1>Schakelkaartjes</h1></div><img src="../logo.svg" alt=""></div>
+  <p class="knip">✂ Knip de kaartjes los. Eén set per groepje. De volgorde is hier al door elkaar gezet.</p>
+  <div class="kaartjes" id="schakels"></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel schakels</span></div>
+</section>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · leerlingenblad</span><h1>De reis van een T-shirt</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="naam"><span>Namen:</span><span>Klas:</span></div>
+  <h2>1. Leg de keten op volgorde</h2>
+  <p>Schrijf de schakels op in de goede volgorde, van katoen tot kassa. Verdeel daarna de <b>€ 20</b>. Samen moet het precies € 20 zijn.</p>
+  <table>
+    <tr><th style="width:44px">Stap</th><th>Schakel</th><th class="bedrag" style="width:130px">Onze schatting</th><th class="bedrag" style="width:130px">Echt</th></tr>
+    <tr><td>1</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr><td>2</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr><td>3</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr><td>4</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr><td>5</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr><td>6</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr><td>7</td><td></td><td class="bedrag">€</td><td class="bedrag">€</td></tr>
+    <tr class="totaal"><td></td><td>Totaal</td><td class="bedrag">€ 20,00</td><td class="bedrag">€ 20,00</td></tr>
+  </table>
+  <h2>2. Denk na</h2>
+  <div class="opdracht"><span class="nr">1</span>Wat verraste je het meest? <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">2</span>Waarom worden kleren vooral in Azië gemaakt? <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">3</span>Het shirt kost € 20 inclusief 21% btw. Bereken hoeveel btw erin zit. <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">4</span>Zou jij € 1 meer betalen als de naaister daardoor meer verdient? Waarom wel of niet? <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Leerlingenblad</span></div>
+</section>
+
+<script>
+  const schakels = [
+    ['🏬', 'Winkel', 'Het shirt hangt in een winkel in de stad. Er werkt personeel en de huur is hoog.'],
+    ['🌱', 'Katoenboer en stof', 'Katoen groeit op het land. Het wordt gesponnen, geweven en geverfd tot stof.'],
+    ['🚢', 'Transport en invoer', 'Een containerschip brengt de shirts naar Europa. Een vrachtwagen brengt ze naar de winkel.'],
+    ['🧵', 'Naaister', 'Een naaister naait de stukken stof aan elkaar. Ze maakt honderden shirts per dag.'],
+    ['🏛️', 'Overheid', 'Bij elke verkoop gaat er 21% btw naar de overheid.'],
+    ['🏭', 'Fabriek', 'De fabriek betaalt machines, stroom en huur, en wil ook winst maken.'],
+    ['✏️', 'Merk', 'Het merk ontwerpt het shirt en maakt reclame. Het merk wil ook winst maken.'],
+  ];
+  document.getElementById('schakels').innerHTML = schakels.map(([e, kop, tekst]) =>
+    `<div class="schakel"><span class="emoji">${e}</span><span class="groot" style="font-size:20px">${kop}</span><span class="klein">${tekst}</span></div>`).join('');
+</script>
+</body>
+</html>

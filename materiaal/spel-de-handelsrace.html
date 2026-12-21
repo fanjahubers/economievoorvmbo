@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkbladen – De handelsrace</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/materiaal.css">
+<link rel="stylesheet" href="materiaal.css">
+<style>
+  .kaartjes.vijf { grid-template-columns: repeat(5, 1fr); margin-bottom: 14px; }
+  .kaartjes.vijf > div { min-height: 22mm; padding: 6px; }
+  .kaartjes.vijf .groot { font-size: 17px; }
+  .metaal { background: #eceff3; }
+  .plastic { background: #fdeee8; }
+  .chip { background: #e7f6ec; }
+  .accu { background: #fff6d1; }
+</style>
+</head>
+<body>
+<div class="balk"><nav class="kruimel" aria-label="Kruimelpad"><a href="../#/">Home</a> › <a href="../#/lessen">Lesideeën</a> › <a href="../#/idee/spel-de-handelsrace">De handelsrace</a> › Werkbladen</nav><button onclick="print()">Afdrukken / opslaan als pdf</button></div>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · leerlingenblad</span><h1>De handelsrace</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="naam"><span>Namen:</span><span>Klas:</span></div>
+  <p>Jullie land heet: <span class="vak"></span> &nbsp;&nbsp; Jullie hebben veel van: <span class="vak"></span></p>
+  <div class="kader zacht"><b>1 telefoon</b> = 1 metaal + 1 plastic + 1 chip + 1 accu.<br>
+  <b>Ronde 1:</b> niet handelen. Je mist iets? Lever 3 eigen kaartjes in en krijg er 1 van de soort die je mist.<br>
+  <b>Ronde 2:</b> je mag ruilen met andere landen. Maak samen zoveel mogelijk telefoons.</div>
+
+  <h2>Uitkomst</h2>
+  <table>
+    <tr><th></th><th>Telefoons van ons land</th><th>Telefoons van de hele klas</th></tr>
+    <tr><td>Ronde 1, alles zelf</td><td></td><td></td></tr>
+    <tr><td>Ronde 2, handel</td><td></td><td></td></tr>
+  </table>
+
+  <h2>Denk na</h2>
+  <div class="opdracht"><span class="nr">1</span>Welke grondstof heeft jullie land aan andere landen gegeven? Dat noem je <b>export</b>. <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">2</span>Welke grondstoffen kreeg jullie land van andere landen? Dat noem je <b>import</b>. <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">3</span>In welke ronde maakte de klas de meeste telefoons? Leg uit waarom. <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">4</span><b>Specialisatie</b> betekent: je doet vooral waar je goed in bent. Waarom is dat slim? <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">5</span>Wat gebeurde er toen de haven van Chipia dicht was? Wat leer je daarvan? <div class="lijn"></div><div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">6</span>Noem één product dat Nederland aan andere landen verkoopt. <div class="lijn"></div></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Leerlingenblad</span></div>
+</section>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · knipvel</span><h1>Grondstofkaartjes (1)</h1></div><img src="../logo.svg" alt=""></div>
+  <p class="knip">✂ Knip de kaartjes los. Eén set van 15 per land. Print voor ronde 2 niets extra: de kaartjes gaan na ronde 1 gewoon terug naar het eigen land.</p>
+  <div id="set0"></div><div id="set1"></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel Ertsland en Oliedam</span></div>
+</section>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · knipvel</span><h1>Grondstofkaartjes (2)</h1></div><img src="../logo.svg" alt=""></div>
+  <p class="knip">✂ Knip de kaartjes los. Eén set van 15 per land. De stormkaart is voor de docent.</p>
+  <div id="set2"></div><div id="set3"></div>
+  <div class="kaartjes"><div class="plastic"><span class="label">Stormkaart</span><span class="groot">Storm!</span><span class="klein">De haven van Chipia is 3 minuten dicht. Chipia mag niets kopen of verkopen.</span></div></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel Chipia en Stroomeiland</span></div>
+</section>
+
+<script>
+  const soorten = [['metaal', 'Metaal'], ['plastic', 'Plastic'], ['chip', 'Chip'], ['accu', 'Accu']];
+  const landen = ['Ertsland', 'Oliedam', 'Chipia', 'Stroomeiland'];
+  landen.forEach((land, i) => {
+    const set = [];
+    soorten.forEach(([k, naam], j) => { for (let n = 0; n < (i === j ? 12 : 1); n++) set.push([k, naam]); });
+    document.getElementById('set' + i).innerHTML = `<h3>${land}</h3><div class="kaartjes vijf">` +
+      set.map(([k, naam]) => `<div class="${k}"><span class="groot">${naam}</span><span class="klein">set ${land}</span></div>`).join('') + '</div>';
+  });
+</script>
+</body>
+</html>

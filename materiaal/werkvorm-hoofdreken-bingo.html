@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingokaarten – Hoofdreken-bingo</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/materiaal.css">
+<link rel="stylesheet" href="materiaal.css">
+<style>
+  .kaarten { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .bingo { border: 1px dashed #9a9384; padding: 10px 12px 12px; break-inside: avoid; }
+  .bingo h3 { margin: 0 0 4px; font-size: 18px; text-align: center; letter-spacing: .3em; }
+  .bingo .getallen { font-size: 11px; color: var(--muted); text-align: center; margin-bottom: 6px; }
+  .rooster { display: grid; grid-template-columns: repeat(4, 1fr); border: 2px solid var(--navy); }
+  .rooster span { aspect-ratio: 1; border: 1px solid var(--line); }
+  .bingo .naamregel { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  td.nr { width: 32px; text-align: center; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="balk"><nav class="kruimel" aria-label="Kruimelpad"><a href="../#/">Home</a> › <a href="../#/lessen">Lesideeën</a> › <a href="../#/idee/werkvorm-hoofdreken-bingo">Hoofdreken-bingo</a> › Bingokaarten</nav><button onclick="print()">Afdrukken / opslaan als pdf</button></div>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Werkvorm · knipvel</span><h1>Bingokaarten</h1></div><img src="../logo.svg" alt=""></div>
+  <div class="kaarten" id="kaarten"></div>
+  <p class="knip">Knip langs de stippellijnen. Print dit vel zo vaak als nodig: 4 kaarten per vel.</p>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel</span></div>
+</section>
+
+<script>
+  const getallen = [4, 5, 6, 8, 10, 12, 14, 15, 18, 20, 25, 27, 30, 36, 42, 49, 56, 60, 65, 72].join(' · ');
+  const kaart = `<div class="bingo"><h3>BINGO</h3><div class="getallen">Kies 16 van: ${getallen}</div><div class="rooster">${'<span></span>'.repeat(16)}</div><div class="naamregel">Naam: ______________________</div></div>`;
+  document.getElementById('kaarten').innerHTML = kaart.repeat(4);
+</script>
+</body>
+</html>
