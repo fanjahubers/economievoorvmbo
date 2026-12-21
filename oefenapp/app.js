@@ -1936,7 +1936,6 @@
         <p>Meer over mijn werk lees je op <a href="https://www.onderwijsontwikkelaar.nl">onderwijsontwikkelaar.nl</a>.</p>
       </section>
       ${bijdrage()}`;
-    app.insertAdjacentHTML('beforeend', '<p class="teller-regel">Bezoekers worden anoniem geteld, zonder cookies.</p>');
   }
 
   // Wie vanuit de examenroute of de examenstof gaat oefenen, kan via het kruimelpad met één klik terug.
