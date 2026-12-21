@@ -139,8 +139,22 @@
   const NIEUW_VANAF = '2026-12-17';
   const isNieuw = (i) => !!i.datum && i.datum >= NIEUW_VANAF && (Date.now() - new Date(i.datum + 'T12:00:00')) / 864e5 < 7;
   const ideeen = [...IDEEEN].sort((a, b) => b.datum.localeCompare(a.datum));
-  // Op de homepagina: de ideeën met uitgelicht: true, anders de drie nieuwste.
-  const UITGELICHT = (ideeen.some((i) => i.uitgelicht) ? ideeen.filter((i) => i.uitgelicht) : ideeen.filter((i) => i.type !== 'Lesopening')).slice(0, 3);
+  // Op de homepagina: drie uitgelichte lessen die elke week (op maandag) wisselen.
+  // Ideeën met uitgelicht: true staan er altijd; de rest van de plekken rouleert over alle lessen
+  // (geen lesopeningen, werkvormen en Actueel-lessen, die laatste zijn seizoensgebonden). Bij voorkeur drie verschillende types.
+  const UITGELICHT = (() => {
+    const vast = ideeen.filter((i) => i.uitgelicht).slice(0, 3);
+    const pool = ideeen.filter((i) => !i.uitgelicht && i.type !== 'Lesopening' && i.type !== 'Actueel' && i.type !== 'Werkvorm');
+    const maandag = new Date(); maandag.setHours(12, 0, 0, 0); maandag.setDate(maandag.getDate() - (maandag.getDay() + 6) % 7);
+    let seed = Math.floor(maandag.getTime() / 6048e5) + 1;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+    const geschud = [...pool].sort((a, b) => a.id.localeCompare(b.id));
+    for (let k = geschud.length - 1; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); [geschud[k], geschud[j]] = [geschud[j], geschud[k]]; }
+    const keuze = [...vast];
+    for (const i of geschud) if (keuze.length < 3 && !keuze.some((x) => x.type === i.type)) keuze.push(i);
+    for (const i of geschud) if (keuze.length < 3 && !keuze.includes(i)) keuze.push(i);
+    return keuze;
+  })();
   const DO = (typeof DAGOPENINGEN !== 'undefined' ? [...DAGOPENINGEN] : []).sort((a, b) => a.datum.localeCompare(b.datum));
   const vandaagISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const dagNL = (d) => new Date(d + 'T12:00:00').toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
