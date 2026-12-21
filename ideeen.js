@@ -1,14 +1,14 @@
 // ============================================================
 // LESIDEEËN – voeg een nieuw idee toe door een blok { ... } te kopiëren.
 // type: Escaperoom | Lesopening | Actueel | Spel | Rekenles | Theorieles | Praktische opdracht | Werkvorm
-// datum: JJJJ-MM-DD (nieuwste staat bovenaan, toegevoegd vanaf 17-12-2026 en < 3 weken oud = "Nieuw"; zet bij een nieuwe les de datum van toevoegen)
+// datum: JJJJ-MM-DD (nieuwste staat bovenaan, toegevoegd vanaf 17-12-2026 en < 1 week oud = "Nieuw"; zet bij een nieuwe les de datum van toevoegen)
 // id: korte naam zonder spaties, wordt het webadres: #/idee/<id>
 // onderwerp: Consumeren, geld en banken | Werken, produceren en ondernemen | De overheid | Internationale handel en ontwikkeling (de vier van de eindtermen) | Rekenen | Werkvormen
 // lessonup: deellink naar de LessonUp-les ('' = geen les)
 // leerjaar: niveau + leerjaren, bv. 'vmbo GT 3-4' of 'vmbo BKGT 2-4' (BK = basis/kader, GT = gemengd/theoretisch)
 //           op de site wordt dat: vmbo-bk · vmbo-gt · leerjaar 2-4
 // doelen: codes van de eindtermen (leerjaar 3-4) en kerndoelen (leerjaar 2) die bij de les horen; de teksten staan in DOELEN in app.js
-// uitgelicht: true = staat op de homepagina (max. 3; zonder = de 3 nieuwste)
+// uitgelicht: true = staat altijd op de homepagina (max. 3); de overige plekken wisselen elke maandag vanzelf
 // ============================================================
 const IDEEEN = [
   {
@@ -840,7 +840,6 @@ const IDEEEN = [
   },
   {
     id: 'escaperoom-ontsnap-uit-de-schuld', doelen: ['EC/K/4A'],
-    uitgelicht: true,
     type: 'Escaperoom',
     titel: 'Ontsnap uit de schuld',
     onderwerp: 'Consumeren, geld en banken',
@@ -865,7 +864,6 @@ const IDEEEN = [
   },
   {
     id: 'spel-marktplein', doelen: ['EC/V/1'],
-    uitgelicht: true,
     type: 'Spel',
     titel: 'Marktplein: vraag en aanbod live',
     onderwerp: 'Werken, produceren en ondernemen',
@@ -909,7 +907,6 @@ const IDEEEN = [
   },
   {
     id: 'lesidee-bijbaantje-loonstrook', doelen: ['EC/K/6'],
-    uitgelicht: true,
     type: 'Theorieles',
     titel: 'Je eerste loonstrook ontcijferd',
     onderwerp: 'Werken, produceren en ondernemen',
