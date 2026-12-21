@@ -276,7 +276,7 @@
           <h1>Economie die <em>blijft hangen</em></h1>
           <p>Escaperooms, lesopeningen over het nieuws, spellen en rekenlessen. Kant-en-klaar voor je volgende les, vaak met een LessonUp-les erbij.</p>
           <a class="knop wit" href="https://www.lessonup.com/nl/channel/economievoorvmbo" target="_blank" rel="noopener">Alle lessen op LessonUp ↗</a>
-          <a class="knop hero-licht" href="#/eindtermen">Zoek een les op eindterm →</a>
+          <a class="knop hero-licht" href="#/eindtermen">Zoek op kerndoel of eindterm →</a>
         </div>
       </section>
 
@@ -318,7 +318,7 @@
           ${perType.map(([t, n]) => `<a class="chip" href="#/lessen/${encodeURIComponent(t)}" style="--kleur:${kleur({ type: t })}">${esc(t)} <span>${n}</span></a>`).join('')}
         </div>
         <a class="knop" href="#/lessen">Bekijk alle ${ideeen.length} lesideeën →</a>
-        <a class="knop licht" href="#/eindtermen">Zoek op eindterm →</a>
+        <a class="knop licht" href="#/eindtermen">Zoek op kerndoel of eindterm →</a>
       </section>
 
       ${BG.length ? `
@@ -353,7 +353,7 @@
       ${kruimel('Lesideeën')}
       <section>
         <div class="lijst-kop"><h1 class="lijst-titel">Alle lesideeën</h1><span class="aantal" id="aantal"></span></div>
-        <p class="ek-link">Zoek je lessen bij een kerndoel of eindterm? <a href="#/eindtermen">Open de eindtermenkaart →</a><span id="wb-link" hidden><br>Rekensommen op papier? <a href="#/werkblad">Maak een rekenwerkblad →</a></span></p>
+        <p class="ek-link">Zoek je lessen bij een kerndoel of eindterm? <a href="#/eindtermen">Bekijk het overzicht →</a><span id="wb-link" hidden><br>Rekensommen op papier? <a href="#/werkblad">Maak een rekenwerkblad →</a></span></p>
         <div class="filters">
           ${['Alle', ...Object.keys(TYPES)].map((t) => `<button class="chip" data-type="${t}"${TYPES[t] ? ` style="--kleur:${TYPES[t]}"` : ''} aria-pressed="${filter.type === t}"${UITLEG[t] ? ` title="${esc(UITLEG[t])}"` : ''}>${t}</button>`).join('')}
         </div>
@@ -419,12 +419,12 @@
     const K = EINDTERMENKAART;
     const code = Object.keys(DOELEN).find((c) => ekSlug(c) === doel);
     const onderbouw = doel === 'leerjaar-2' || (!!code && !code.startsWith('EC'));
-    document.title = 'Eindtermenkaart – Economie voor vmbo';
+    document.title = 'Kerndoelen en eindtermen – Economie voor vmbo';
     app.innerHTML = `
-      ${kruimel(['Lesideeën', '#/lessen'], 'Eindtermenkaart')}
+      ${kruimel(['Lesideeën', '#/lessen'], 'Kerndoelen en eindtermen')}
       <section class="pagina-kop ek-kop">
         <span class="label">Voor je planning</span>
-        <h1>Eindtermenkaart</h1>
+        <h1>Kerndoelen en eindtermen</h1>
         <p>Zoek je lessen bij een kerndoel of eindterm? Hier staat alles bij elkaar: lessen, spellen, escaperooms en oefenstof voor je leerlingen.</p>
       </section>
       <div class="filters ek-filters">
