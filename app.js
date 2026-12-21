@@ -135,9 +135,9 @@
   // Label: het hoofdtype in de kaartkleur, extra types elk in hun eigen kleur.
   const typeLabel = (i) => [esc(i.type), ...(i.ookType || []).map((t) => `<span style="color:${TYPES[t] || 'inherit'}">${esc(t)}</span>`)].join(' · ');
   const datumNL = (d) => !d ? '' : new Date(d + 'T12:00:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
-  // "Nieuw" alleen voor lessen die na de startcollectie (t/m 16-12-2026) zijn toegevoegd, en maximaal 3 weken.
+  // "Nieuw" alleen voor lessen die na de startcollectie (t/m 16-12-2026) zijn toegevoegd, en maximaal 1 week.
   const NIEUW_VANAF = '2026-12-17';
-  const isNieuw = (i) => !!i.datum && i.datum >= NIEUW_VANAF && (Date.now() - new Date(i.datum + 'T12:00:00')) / 864e5 < 21;
+  const isNieuw = (i) => !!i.datum && i.datum >= NIEUW_VANAF && (Date.now() - new Date(i.datum + 'T12:00:00')) / 864e5 < 7;
   const ideeen = [...IDEEEN].sort((a, b) => b.datum.localeCompare(a.datum));
   // Op de homepagina: de ideeën met uitgelicht: true, anders de drie nieuwste.
   const UITGELICHT = (ideeen.some((i) => i.uitgelicht) ? ideeen.filter((i) => i.uitgelicht) : ideeen.filter((i) => i.type !== 'Lesopening')).slice(0, 3);

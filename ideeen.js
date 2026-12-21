@@ -1,7 +1,7 @@
 // ============================================================
 // LESIDEEËN – voeg een nieuw idee toe door een blok { ... } te kopiëren.
 // type: Escaperoom | Lesopening | Actueel | Spel | Rekenles | Theorieles | Praktische opdracht | Werkvorm
-// datum: JJJJ-MM-DD (nieuwste staat bovenaan, toegevoegd vanaf 17-12-2026 en < 3 weken oud = "Nieuw"; zet bij een nieuwe les de datum van toevoegen)
+// datum: JJJJ-MM-DD (nieuwste staat bovenaan, toegevoegd vanaf 17-12-2026 en < 1 week oud = "Nieuw"; zet bij een nieuwe les de datum van toevoegen)
 // id: korte naam zonder spaties, wordt het webadres: #/idee/<id>
 // onderwerp: Consumeren, geld en banken | Werken, produceren en ondernemen | De overheid | Internationale handel en ontwikkeling (de vier van de eindtermen) | Rekenen | Werkvormen
 // lessonup: deellink naar de LessonUp-les ('' = geen les)
