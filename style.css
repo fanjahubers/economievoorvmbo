@@ -1031,6 +1031,20 @@ button.fc-kaart { cursor: pointer; }
 .ll-niveau[aria-current] { background: var(--navy); border-color: var(--navy); color: #fff; }
 .ll-tussen { font-size: 24px; color: var(--navy); margin: 0 0 14px; }
 .ll-groep .ll-kaarten { margin-bottom: 40px; }
+/* Games: kleinere tegels, drie naast elkaar. Op een telefoon alleen het plaatje en de naam. */
+.ll-games .ll-kaarten { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ll-games .ll-kaart { padding: 20px 22px; border-radius: 22px; }
+.ll-games .ll-kaart:last-child:nth-child(odd) { grid-column: auto; }
+.ll-games .ll-kaart svg { width: 40px; height: 40px; }
+.ll-games .ll-kaart h2 { font-size: 21px; margin: 10px 0 4px; }
+.ll-games .ll-kaart p { font-size: 16px; line-height: 1.45; margin-bottom: 12px; }
+@media (max-width: 720px) {
+  .ll-games .ll-kaarten { gap: 8px; }
+  .ll-games .ll-kaart { display: flex; align-items: center; text-align: center; padding: 14px 4px; border-radius: 18px; }
+  .ll-games .ll-kaart h2 { font-size: 15px; line-height: 1.25; margin: 8px 0 0; }
+  .ll-games .ll-kaart p, .ll-games .ll-start { display: none; }
+}
+@media (max-width: 350px) { .ll-games .ll-kaarten { grid-template-columns: 1fr 1fr; } }
 .ll-installeer { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 18px 24px; }
 .ll-installeer summary { cursor: pointer; font-weight: 600; color: var(--navy); }
 .ll-installeer p { margin: 12px 0 0; }

@@ -1269,7 +1269,10 @@
     const apps = [
       ...(APP_STORE ? [[APP_STORE, 'economievoorvmbo', 'Oefen begrippen en rekenen op je iPhone of iPad, ook zonder internet.', 'Download in de App Store', 'var(--theorie)', '<rect x="13" y="5" width="22" height="38" rx="5"/><path d="M24 13v14M18 22l6 6 6-6M21 36h6"/>']] : []),
       ['mijn-kraam/', 'Mijn kraam', 'Hoeveel winst maak jij in 10 dagen met je eigen kraam?', 'Speel de game', 'var(--spel)', '<path d="M8 8h32l3 11H5zM16 8l-2 11M32 8l2 11M24 8v11M9 19v22h30V19M9 30h30"/>'],
-      ...(NIV === '2' ? [] : [
+      ...(NIV === '2' ? [
+        ['trap-jij-erin/', 'Trap jij erin?', 'Eerlijk, een trucje of oplichting? Help Sam om geld over te houden.', 'Speel de game', 'var(--spel)', '<rect x="13" y="5" width="22" height="38" rx="5"/><path d="M24 14v12M24 33v.1"/>'],
+        ['mijn-klassenfeest/', 'Mijn klassenfeest', 'Geef het leukste feest voor € 250.', 'Speel de game', 'var(--spel)', '<path d="M5 10c12 7 26 7 38 0M10 13l3 11 6-8M20 15l4 11 4-11M29 16l6 8 3-11M10 41h28"/>'],
+      ] : [
         ['mijn-toekomst/', 'Mijn toekomst', 'Kies een droom en probeer die te halen voor je 26e.', 'Speel de game', 'var(--spel)', '<path d="M6 23L24 8l18 15M11 19v22h26V19M20 41V29h8v12"/>'],
         ['mijn-gemeente/', 'Mijn gemeente', 'Jij bent de baas van de gemeente. Maak je belofte waar in vier jaar.', 'Speel de game', 'var(--spel)', '<path d="M6 18L24 7l18 11zM11 18v19M20 18v19M28 18v19M37 18v19M6 41h36"/>'],
         ['mijn-webshop/', 'Mijn webshop', 'Koop slim in over de hele wereld en haal je doel.', 'Speel de game', 'var(--spel)', '<path d="M7 16l17-9 17 9v18l-17 9-17-9zM7 16l17 9 17-9M24 25v18"/>'],
@@ -1291,7 +1294,7 @@
           <span class="ll-start">${knop} →</span>
         </a>`;
     const keuze = [['2', 'Klas 2', 'De basis van economie'], ['bk', 'Klas 3 en 4 bk', 'Basis en kader'], ['gt', 'Klas 3 en 4 gt', 'Gemengd en theoretisch (mavo)']];
-    const groep = (titel, lijst) => `<section class="ll-groep"><h2 class="ll-tussen">${titel}</h2><div class="ll-kaarten">${lijst.map(kaart).join('')}</div></section>`;
+    const groep = (titel, lijst, soort = '') => `<section class="ll-groep ${soort}"><h2 class="ll-tussen">${titel}</h2><div class="ll-kaarten">${lijst.map(kaart).join('')}</div></section>`;
     const isApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     app.innerHTML = `
       <section class="ll-kop">
@@ -1305,7 +1308,7 @@
       ${groep('Begrippen', woorden)}
       ${groep('Rekenen', rekenen)}
       ${groep('Meer', meer)}
-      ${groep(APP_STORE ? 'Apps en games' : NIV === '2' ? 'Game' : 'Games', apps)}
+      ${groep(APP_STORE ? 'Apps en games' : 'Games', apps, 'll-games')}
       ${NIV === 'gt' ? `<section class="ll-examen">
         <div class="ll-examen-kop"><svg class="hoed" viewBox="0 0 48 48" aria-hidden="true">${HOED}</svg><div><h2>Examentraining</h2><p>Voor leerjaar 4, GL en TL.</p></div></div>
         <div class="ll-kaarten">${examen.map(kaart).join('')}</div>
