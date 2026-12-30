@@ -51,3 +51,5 @@ form { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
 .klassen [data-p] { position: relative; padding: 8px 13px; }
 .nieuw { position: absolute; top: -9px; right: -3px; padding: 1px 7px; border-radius: 99px; background: var(--roze); color: #fff; font-size: 12px; }
 .klassen button:disabled { opacity: .4; }
+#krap { font-size: 15px; font-weight: 600; color: var(--roze); }
+#krap:empty { display: none; }

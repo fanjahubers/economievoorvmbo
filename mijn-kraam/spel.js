@@ -26,7 +26,7 @@ function start() {
     ${r ? `<p class="kop"><b>Jouw record: ${euro(r)}</b></p>` : ''}<button id="ga">Start</button>`);
   vak.querySelectorAll('[data-k]').forEach((k) => { k.onclick = () => { klas = k.dataset.k; zet(KLAS, klas); start(); $(`[data-k="${klas}"]`).focus(); }; });
   $('#ga').onclick = () => {
-    s = { n, dag: 0, kas: n.start, dagen: maakDagen(Math.random, klas), extras: [], product: 'limonade', bekers: 30, prijs: n.markt ? 2.5 : 2, verslag: [], fouten: new Set(), ineens: 0, geleend: false };
+    s = { n, dag: 0, kas: n.start, dagen: maakDagen(Math.random, klas), extras: [], product: 'limonade', bekers: 30, wens: 30, prijs: n.markt ? 2.5 : 2, verslag: [], fouten: new Set(), ineens: 0, geleend: false };
     kies();
   };
 }
@@ -50,6 +50,7 @@ function kies() {
     ${keus.length > 1 ? `<div class="klassen" role="group" aria-label="Wat verkoop je vandaag?">${keus.map((k) => `<button data-p="${k}">${PRODUCTEN[k].naam}${PRODUCTEN[k].vanaf === s.dag ? '<span class="nieuw">nieuw</span>' : ''}</button>`).join('')}</div>` : ''}
     <div class="kaart">
       <div class="kiezer"><span><b id="soort"></b><br><span class="zacht" id="per"></span></span><button id="bmin" aria-label="Minder inkopen">−</button><output id="b"></output><button id="bplus" aria-label="Meer inkopen">+</button></div>
+      <p id="krap" role="status"></p>
       <div class="kiezer"><span><b>Prijs</b>${s.n.btw ? `<br><span class="zacht">met ${REGELS.btw}% btw</span>` : ''}</span><button id="pmin" aria-label="Lagere prijs">−</button><output id="p"></output><button id="pplus" aria-label="Hogere prijs">+</button></div>
     </div>
     ${s.n.markt ? knop('hulp', 'Hulp voor vandaag', `Alleen verkoop je er hooguit ${REGELS.alleen}`, euro(REGELS.loon)) : ''}
@@ -59,7 +60,9 @@ function kies() {
     <button id="open">Open je kraam</button>`);
   const teken = () => {
     const ex = [...s.extras, ...nieuw], n = verwacht(dag, ex);
-    s.bekers = Math.max(REGELS.stap, Math.min(s.bekers, max()));
+    /* wens = wat de leerling koos. Is er te weinig geld, dan zakt het aantal tijdelijk en staat erbij waarom. */
+    s.bekers = Math.max(REGELS.stap, Math.min(s.wens, max()));
+    $('#krap').textContent = s.bekers >= max() && max() < REGELS.maxBekers ? `Je hebt geld voor hooguit ${max()} ${wat().meer}.` : '';
     $('#beeld').innerHTML = wereld(dag.weer, ex, '', false, hulp, s.product);
     $('#soort').textContent = hoofd(wat().meer); $('#per').textContent = `Inkoop ${euro(wat().inkoop)}`;
     if (dag.ander) $('#ander').textContent = euro(wat().inkoop + dag.ander);
@@ -77,8 +80,8 @@ function kies() {
     });
   };
   vak.querySelectorAll('[data-p]').forEach((k) => { k.onclick = () => { wissel(k.dataset.p); teken(); }; });
-  $('#bmin').onclick = () => { s.bekers -= REGELS.stap; teken(); };
-  $('#bplus').onclick = () => { s.bekers += REGELS.stap; teken(); };
+  $('#bmin').onclick = () => { s.wens = s.bekers - REGELS.stap; teken(); };
+  $('#bplus').onclick = () => { s.wens = s.bekers + REGELS.stap; teken(); };
   $('#pmin').onclick = () => { s.prijs -= 0.5; teken(); };
   $('#pplus').onclick = () => { s.prijs += 0.5; teken(); };
   vak.querySelectorAll('.extra').forEach((k) => { k.onclick = () => { const x = k.dataset.x; if (x === 'hulp') hulp = !hulp; else if (x === 'lening') lening = !lening; else nieuw = nieuw.includes(x) ? nieuw.filter((y) => y !== x) : [...nieuw, x]; teken(); }; });
