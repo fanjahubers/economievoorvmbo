@@ -1,7 +1,7 @@
 /* Mijn kraam: de schermen. De regels staan in regels.js, de tekeningen in tekening.js. */
 const vak = document.getElementById('scherm');
 const RECORD = 'mijn-kraam-record', KLAS = 'mijn-kraam-klas';
-let s, klas = '2';
+let s, klas = '2', klok = [];
 
 const haal = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const zet = (k, w) => { try { localStorage.setItem(k, w); } catch {} };
@@ -16,19 +16,59 @@ function toon(html) {
   const h = $('h1');
   if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
 }
-const balk = () => `<div class="balk"><span>Dag ${s.dag + 1} van ${REGELS.dagen}</span><span class="kas">In kas: ${euro(s.kas)}</span></div>`;
+const balk = () => `<div class="balk"><span>Dag ${s.dag + 1} van ${REGELS.dagen}</span><span class="kas">In kas: ${euro(s.kas)}</span>${OPNIEUW}</div>`;
+
+/* Alleen in de app met meerdere games: terug naar het startscherm. */
+const GAMES = window.webkit?.messageHandlers?.deel ? '../index.html' : '';
+const TERUG = GAMES ? `<a class="terug" href="${GAMES}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>Alle games</a>` : '';
+
+/* Halverwege opnieuw beginnen, met een controlevraag. */
+const OPNIEUW = `<button type="button" class="opnieuw" aria-label="Opnieuw beginnen" title="Opnieuw beginnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.5 10a7.5 7.5 0 1 1 -1 4.5"/></svg></button>`;
+vak.addEventListener('click', (e) => {
+  if (!e.target.closest('.opnieuw')) return;
+  const d = document.createElement('dialog');
+  d.innerHTML = `<h2>Opnieuw beginnen?</h2><p>Dit spel stopt dan.</p><button data-ja>Opnieuw beginnen</button><button class="wit">Verder spelen</button>${GAMES ? '<button class="tekstknop" data-games>Naar alle games</button>' : ''}`;
+  document.body.append(d);
+  d.onclick = (k) => { if (k.target.tagName !== 'BUTTON') return; d.close(); if (k.target.dataset.games !== undefined) location.href = GAMES; if (k.target.dataset.ja !== undefined) start(); };
+  d.onclose = () => d.remove();
+  d.showModal();
+});
+
+/* Korte rondleiding: de eerste keer vanzelf, daarna via 'Hoe werkt het?'. */
+function rondleiding(klaar) {
+  const n = NIVEAUS[klas], winst = n.markt ? 'nettowinst' : 'winst';
+  const stap = [
+    { beeld: wereld('zon', [], '', false, false, 'limonade'), kop: 'Kijk naar het weer', tekst: 'Elke dag zie je het weer en hoeveel mensen je verwacht. Bij zon wil iedereen limonade, bij regen iets warms.' },
+    { beeld: '<div class="kaart"><div class="kiezer"><b>Limonade</b><span></span><output>30</output><span></span></div><div class="kiezer"><b>Prijs</b><span></span><output>€\u00a02</output><span></span></div></div>', kop: 'Kies hoeveel en welke prijs', tekst: 'Wat je niet verkoopt, gooi je weg. Is je prijs te hoog? Dan lopen mensen door.' },
+    { beeld: wereld('wolk', ['bord'], '', false, false, 'tosti'), kop: 'Reken je dag uit', tekst: `Na elke dag maak je één som. In één keer goed: ${euro(REGELS.bonus)} bonus. Je mag de rekenmachine gebruiken.` },
+    { beeld: wereld('zon', ['bord', 'parasol'], '', false, false, 'limonade'), kop: `Maak zoveel mogelijk ${winst}`, tekst: `Je hebt ${REGELS.dagen} dagen. Met een reclamebord of parasol trek je meer klanten.` },
+  ];
+  let i = 0;
+  const einde = () => { zet('mijn-kraam-uitleg', '1'); klaar(); };
+  const laat = () => {
+    const x = stap[i], laatste = i === stap.length - 1;
+    toon(`${x.beeld}<h1>${x.kop}</h1><p>${x.tekst}</p><div class="stippen" role="img" aria-label="Stap ${i + 1} van ${stap.length}">${stap.map((_, j) => `<i class="${j === i ? 'nu' : ''}"></i>`).join('')}</div>
+      <button id="ga">${laatste ? 'Begrepen' : 'Volgende'}</button>${laatste ? '' : '<button id="over" class="tekstknop">Sla over</button>'}`);
+    $('#ga').onclick = () => { if (laatste) return einde(); i++; laat(); };
+    if (!laatste) $('#over').onclick = einde;
+  };
+  laat();
+}
 
 function start() {
+  klok.forEach(clearTimeout);
   const r = lees(), n = NIVEAUS[klas];
-  toon(`${wereld('zon', [])}<h1>Mijn kraam</h1>
+  toon(`${TERUG}${wereld('zon', [])}<h1>Mijn kraam</h1>
     <div class="klassen" role="group" aria-label="Kies je klas">${['2', 'bk', 'gt'].map((k) => `<button data-k="${k}" aria-pressed="${k === klas}">${NIVEAUS[k].naam}</button>`).join('')}</div>
     <p>Je hebt ${euro(n.start)} en een limonadekraam. Hoeveel ${n.markt ? 'nettowinst' : 'winst'} maak jij in ${REGELS.dagen} dagen?</p>
-    ${r ? `<p class="kop"><b>Jouw record: ${euro(r)}</b></p>` : ''}<button id="ga">Start</button>`);
+    ${r ? `<p class="kop"><b>Jouw record: ${euro(r)}</b></p>` : ''}<button id="ga">Start</button><button id="uitleg" class="tekstknop">Hoe werkt het?</button>`);
   vak.querySelectorAll('[data-k]').forEach((k) => { k.onclick = () => { klas = k.dataset.k; zet(KLAS, klas); start(); $(`[data-k="${klas}"]`).focus(); }; });
-  $('#ga').onclick = () => {
+  $('#uitleg').onclick = () => rondleiding(start);
+  const begin = () => {
     s = { n, dag: 0, kas: n.start, dagen: maakDagen(Math.random, klas), sommen: maakSommen(Math.random, klas), extras: [], product: 'limonade', bekers: 30, wens: 30, prijs: n.markt ? 2.5 : 2, verslag: [], fouten: new Set(), ineens: 0, geleend: false };
     kies();
   };
+  $('#ga').onclick = () => { if (haal('mijn-kraam-uitleg')) begin(); else rondleiding(begin); };
 }
 
 function kies() {
@@ -108,7 +148,7 @@ function markt(u) {
   };
   toon(`${balk()}${wereld(dag.weer, s.extras, rij.map((x, i) => loper(i + s.dag, x, zin(x, i), i * tussen, duur, u.product)).join(''), false, u.loon > 0, u.product)}
     <h1>De kraam is open</h1><p class="groot" aria-live="off"><span id="tel">0</span> verkocht</p><button id="over" class="wit">Sla over</button>`);
-  let gedaan = 0; const klok = [];
+  let gedaan = 0; klok = [];
   const klaar = () => { klok.forEach(clearTimeout); reken(u); };
   rij.forEach((x, i) => { if (x === 'koopt') klok.push(setTimeout(() => { gedaan++; $('#tel').textContent = Math.round(u.verkocht * gedaan / kopers); }, (i * tussen + duur * 0.45) * 1000)); });
   klok.push(setTimeout(klaar, (aantal * tussen + duur * 0.8) * 1000));

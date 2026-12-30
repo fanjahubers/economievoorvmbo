@@ -1269,6 +1269,11 @@
     const apps = [
       ...(APP_STORE ? [[APP_STORE, 'economievoorvmbo', 'Oefen begrippen en rekenen op je iPhone of iPad, ook zonder internet.', 'Download in de App Store', 'var(--theorie)', '<rect x="13" y="5" width="22" height="38" rx="5"/><path d="M24 13v14M18 22l6 6 6-6M21 36h6"/>']] : []),
       ['mijn-kraam/', 'Mijn kraam', 'Hoeveel winst maak jij in 10 dagen met je eigen kraam?', 'Speel de game', 'var(--spel)', '<path d="M8 8h32l3 11H5zM16 8l-2 11M32 8l2 11M24 8v11M9 19v22h30V19M9 30h30"/>'],
+      ...(NIV === '2' ? [] : [
+        ['mijn-toekomst/', 'Mijn toekomst', 'Kies een droom en probeer die te halen voor je 26e.', 'Speel de game', 'var(--spel)', '<path d="M6 23L24 8l18 15M11 19v22h26V19M20 41V29h8v12"/>'],
+        ['mijn-gemeente/', 'Mijn gemeente', 'Jij bent de baas van de gemeente. Maak je belofte waar in vier jaar.', 'Speel de game', 'var(--spel)', '<path d="M6 18L24 7l18 11zM11 18v19M20 18v19M28 18v19M37 18v19M6 41h36"/>'],
+        ['mijn-webshop/', 'Mijn webshop', 'Koop slim in over de hele wereld en haal je doel.', 'Speel de game', 'var(--spel)', '<path d="M7 16l17-9 17 9v18l-17 9-17-9zM7 16l17 9 17-9M24 25v18"/>'],
+      ]),
     ];
     // Examentraining heeft een eigen kleur (zwart) en het afstudeerhoedje.
     const examen = [
@@ -1300,7 +1305,7 @@
       ${groep('Begrippen', woorden)}
       ${groep('Rekenen', rekenen)}
       ${groep('Meer', meer)}
-      ${groep(APP_STORE ? 'Apps' : 'Game', apps)}
+      ${groep(APP_STORE ? 'Apps en games' : NIV === '2' ? 'Game' : 'Games', apps)}
       ${NIV === 'gt' ? `<section class="ll-examen">
         <div class="ll-examen-kop"><svg class="hoed" viewBox="0 0 48 48" aria-hidden="true">${HOED}</svg><div><h2>Examentraining</h2><p>Voor leerjaar 4, GL en TL.</p></div></div>
         <div class="ll-kaarten">${examen.map(kaart).join('')}</div>

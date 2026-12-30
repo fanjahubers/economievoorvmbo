@@ -69,3 +69,15 @@ form { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
 .reken #toetsen :is([data-t='C'], [data-t='⌫'], [data-t=':'], [data-t='×'], [data-t='−'], [data-t='+']) { background: #E8F3EC; border-color: #E8F3EC; }
 #toetsen :is([data-t='C'], [data-t='0']) { grid-column: span 2; }
 .reken #toetsen [data-t='='] { background: var(--groen); border-color: var(--groen); color: #fff; }
+/* Opnieuw beginnen. */
+.opnieuw { width: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; background: none; }
+.opnieuw svg { width: 22px; height: 22px; fill: none; stroke: var(--grijs); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+dialog { margin: auto; width: min(340px, calc(100% - 32px)); border: 0; border-radius: 20px; padding: 20px; color: var(--tekst); } dialog[open] { display: grid; gap: 12px; } dialog::backdrop { background: #0F1B3D99; }
+.kas { margin-left: auto; }
+.balk { gap: 6px; }
+/* Rondleiding. */
+.stippen { display: flex; gap: 7px; justify-content: center; } .stippen i { width: 9px; height: 9px; border-radius: 9px; background: var(--lijn); } .stippen .nu { background: var(--roze); }
+.tekstknop { background: none; min-height: 44px; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
+/* Terug naar alle games (alleen in de app). */
+.terug { display: flex; align-items: center; gap: 4px; min-height: 44px; margin: -6px 0; justify-self: start; padding-right: 12px; font: 700 17px 'Space Grotesk', sans-serif; color: var(--navy); text-decoration: none; }
+.terug svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }

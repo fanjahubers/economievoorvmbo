@@ -1,5 +1,5 @@
 /* Tekeningen in de vaste tekenstijl: vlak, geen omlijning, stipogen, dikke wenkbrauwen, één grondlijn. */
-const HUID = ['#F2C9A1', '#8D5A3B', '#D99E73', '#5F3B28', '#F6D7B8'], HAAR = ['#1E1A4A', '#7A3E1D', '#E0A02E', '#2B2B2F', '#B5532A'], TRUI = ['#FF6F4E', '#13A899', '#6C8CFF', '#8E86D6', '#1E1A4A'];
+const HUID = ['#F2C9A1', '#8D5A3B', '#D99E73', '#5F3B28', '#F6D7B8'], HAAR = ['#4A2C1A', '#7A3E1D', '#E0A02E', '#2B2B2F', '#B5532A'], TRUI = ['#FF6F4E', '#13A899', '#6C8CFF', '#8E86D6', '#1E1A4A'];
 
 function gezicht(x, y, blij = true) {
   return `<circle cx="${x - 5}" cy="${y}" r="1.9" fill="#1E1A4A"/><circle cx="${x + 5}" cy="${y}" r="1.9" fill="#1E1A4A"/>
@@ -9,6 +9,13 @@ function gezicht(x, y, blij = true) {
 function ballon(x, y, tekst, wacht) {
   const b = tekst.length * 6.6 + 18;
   return `<g class="ballon" style="animation-delay:${wacht}s"><rect x="${x - b / 2}" y="${y - 24}" width="${b}" height="24" rx="12" fill="#fff"/><path d="M${x - 5} ${y - 2}h10l-5 8z" fill="#fff"/><text x="${x}" y="${y - 8}" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="11.5" fill="#1E1A4A">${tekst}</text></g>`;
+}
+/* Achter de kraam staat het eigen figuurtje uit de app met games, anders het vaste maatje. */
+function verkoper(blij) {
+  let eigen = null;
+  try { eigen = JSON.parse(localStorage.getItem('mijn-figuurtje')); } catch {}
+  if (eigen?.blij) return `<g transform="translate(279 58) scale(.68)">${blij ? eigen.blij : eigen.sip}</g>`;
+  return `<circle cx="279" cy="112" r="15" fill="#D99E73"/><path d="M264 111a15 15 0 0 1 30 0q-6 -8 -15 -8t-15 8z" fill="#2B2B2F"/>${gezicht(279, 113, blij)}<rect x="264" y="128" width="30" height="30" rx="12" fill="#13A899"/>`;
 }
 /* Wat er op de kraam staat en wat klanten meenemen. */
 const WAAR = {
@@ -45,8 +52,7 @@ function wereld(weer, extras, lopers = '', leeg = false, hulp = false, product =
   const strepen = [0, 1, 2, 3, 4, 5].map((i) => `<path d="M${222 + i * 19} 66h19v22a9.5 9.5 0 0 1 -19 0z" fill="${i % 2 ? '#fff' : '#FF6F4E'}"/>`).join('');
   return `<svg class="beeld wereld" viewBox="0 0 400 210" role="img" aria-label="Je kraam met ${PRODUCTEN[product].zin}. ${REGELS.weer[weer].naam}."><rect width="400" height="210" fill="${lucht}"/>${boven}
     <rect y="190" width="400" height="20" fill="#E9DFC9"/><path d="M0 190h400" stroke="#1E1A4A" stroke-width="2"/>${parasol}
-    <path d="M228 80v110M330 80v110" stroke="#7A3E1D" stroke-width="6"/><circle cx="279" cy="112" r="15" fill="#D99E73"/><path d="M264 111a15 15 0 0 1 30 0q-6 -8 -15 -8t-15 8z" fill="#1E1A4A"/>${gezicht(279, 113, !leeg)}
-    <rect x="264" y="128" width="30" height="30" rx="12" fill="#13A899"/>${helper}${strepen}<rect x="220" y="60" width="118" height="9" rx="4.5" fill="#1E1A4A"/>
+    <path d="M228 80v110M330 80v110" stroke="#7A3E1D" stroke-width="6"/>${verkoper(!leeg)}${helper}${strepen}<rect x="220" y="60" width="118" height="9" rx="4.5" fill="#1E1A4A"/>
     <rect x="218" y="148" width="122" height="42" rx="6" fill="#F0B429"/><rect x="214" y="143" width="130" height="9" rx="4.5" fill="#7A3E1D"/><text x="279" y="174" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="14" fill="#1E1A4A">${waar.bord}</text>
     ${leeg ? '' : waar.toonbank}${bord}${lopers}</svg>`;
 }
