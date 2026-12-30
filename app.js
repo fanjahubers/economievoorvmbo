@@ -1243,6 +1243,9 @@
     start();
   }
 
+  // Link naar de app in de App Store. Leeg = de app staat er nog niet in en de kaart blijft weg.
+  const APP_STORE = '';
+
   // Startpagina voor leerlingen (economievoorvmbo.nl/leerling).
   function leerlingHome() {
     document.title = 'Oefenen – Economie voor vmbo';
@@ -1262,6 +1265,10 @@
       ['#/leertips', 'Leertips', 'Zeven tips om slim te leren voor je toets.', 'Bekijk de tips', 'var(--leertips)', '<path d="M17 33a13 13 0 1 1 14 0v4H17zM19 43h10M24 33v-8"/>'],
       ['#/leg-uit', 'Leg uit!', 'Samen spelen: leg een begrip uit zonder het woord te noemen. Je groepje raadt.', 'Speel samen', 'var(--werkvorm)', '<path d="M6 8h26v18H18l-7 6v-6H6zM37 16h5v18h-5v6l-7-6H20"/>'],
       ...(z ? [['#/puzzels', 'Puzzels', `${PZ.filter((x) => x.week <= PZ_GRENS).length + PZX.length} puzzels, ${PZX.length ? 'ook voor in de vakantie' : 'elke week een nieuwe'}.`, 'Kies een puzzel', 'var(--puzzel)', '<path d="M8 14h10a5 5 0 1 1 10 0h10v10a5 5 0 1 0 0 8v9H8z"/>']] : []),
+    ];
+    const apps = [
+      ...(APP_STORE ? [[APP_STORE, 'economievoorvmbo', 'Oefen begrippen en rekenen op je iPhone of iPad, ook zonder internet.', 'Download in de App Store', 'var(--theorie)', '<rect x="13" y="5" width="22" height="38" rx="5"/><path d="M24 13v14M18 22l6 6 6-6M21 36h6"/>']] : []),
+      ['mijn-kraam/', 'Mijn kraam', 'Hoeveel winst maak jij in 10 dagen met je eigen kraam?', 'Speel de game', 'var(--spel)', '<path d="M8 8h32l3 11H5zM16 8l-2 11M32 8l2 11M24 8v11M9 19v22h30V19M9 30h30"/>'],
     ];
     // Examentraining heeft een eigen kleur (zwart) en het afstudeerhoedje.
     const examen = [
@@ -1293,6 +1300,7 @@
       ${groep('Begrippen', woorden)}
       ${groep('Rekenen', rekenen)}
       ${groep('Meer', meer)}
+      ${groep(APP_STORE ? 'Apps' : 'Game', apps)}
       ${NIV === 'gt' ? `<section class="ll-examen">
         <div class="ll-examen-kop"><svg class="hoed" viewBox="0 0 48 48" aria-hidden="true">${HOED}</svg><div><h2>Examentraining</h2><p>Voor leerjaar 4, GL en TL.</p></div></div>
         <div class="ll-kaarten">${examen.map(kaart).join('')}</div>
