@@ -156,7 +156,8 @@ function reken(u) {
   toon(`${balk()}<h1>${u.uitverkocht ? 'Uitverkocht!' : u.gemist ? 'Wat een drukte!' : 'De dag is voorbij'}</h1><p>${verloop(u)}</p>
     <div class="kaart reken"><h2>${v.vraag}</h2><table>${v.regels.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
     <form><label class="invoer">${v.procent ? '' : '€'}<input inputmode="decimal" autocomplete="off" aria-label="${v.vraag}">${v.procent ? '%' : ''}</label><button>Klaar</button></form>
-    <p id="hulp" role="status">${v.procent ? 'Rond af op een heel getal.' : v.rond ? 'Rond af op twee cijfers achter de komma.' : ''}</p></div><p class="zacht">In één keer goed: ${euro(REGELS.bonus)} bonus.</p>`);
+    <p id="hulp" role="status">${v.procent ? 'Rond af op een heel getal.' : v.rond ? 'Rond af op twee cijfers achter de komma.' : ''}</p>
+    <button id="machine" type="button" aria-label="Rekenmachine" title="Rekenmachine" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12v.1M12 12v.1M16 12v.1M8 17v.1M12 17v.1M16 17v.1"/></svg></button><div id="toetsen" hidden></div></div><p class="zacht">In één keer goed: ${euro(REGELS.bonus)} bonus.</p>`);
   $('form').onsubmit = (e) => {
     e.preventDefault();
     const x = leesBedrag($('input').value.replace('%', ''));
@@ -169,6 +170,39 @@ function reken(u) {
     $('#hulp').innerHTML = `<b class="fout">Nog niet goed.</b> ${v.hulp}`;
     $('input').select();
   };
+  rekenmachine();
+}
+
+/* Rekenmachine onder de opgave. De leerling typt het antwoord zelf over. */
+function rekenmachine() {
+  let rij = [], klaar = false;
+  const knop = $('#machine'), vak = $('#toetsen'), namen = { C: 'Alles wissen', '⌫': 'Laatste wissen', ':': 'Delen', '×': 'Keer', '−': 'Min', '+': 'Plus', ',': 'Komma', '=': 'Is' };
+  vak.innerHTML = `<output></output>${[...'C⌫:789×456−123+0,='].map((t) => `<button type="button" data-t="${t}"${namen[t] ? ` aria-label="${namen[t]}"` : ''}>${t}</button>`).join('')}`;
+  const laat = () => { const tekst = rij.map(getal).join(' '); vak.querySelector('output').innerHTML = klaar ? `<small>${tekst} =</small>${getal(rekenUit(rij))}` : tekst || '0'; };
+  const isGetal = (x) => typeof x === 'number' || /^\d/.test(x || '');
+  vak.onclick = (e) => {
+    const t = e.target.dataset.t, i = rij.length - 1;
+    if (!t) return;
+    if (t === 'C') { rij = []; klaar = false; }
+    else if (t === '⌫') { if (klaar) klaar = false; else if (typeof rij[i] === 'string' && rij[i].length > 1) rij[i] = rij[i].slice(0, -1); else rij.pop(); }
+    else if (t === '=') { if (rij.length > 2 && isGetal(rij[i])) klaar = true; }
+    else if (/[\d,]/.test(t)) {
+      if (klaar) { rij = []; klaar = false; }
+      const j = rij.length - 1;
+      if (typeof rij[j] === 'number') rij.pop();
+      if (!isGetal(rij[rij.length - 1])) rij.push(t === ',' ? '0,' : t);
+      else if (rij[j].length < 9 && !(t === ',' && rij[j].includes(','))) rij[j] = rij[j] === '0' && t !== ',' ? t : rij[j] + t;
+    } else if (rij.length) {
+      if (klaar) { const u = rekenUit(rij); klaar = false; if (!Number.isFinite(u)) { rij = []; return laat(); } rij = [u]; }
+      if (isGetal(rij[rij.length - 1])) rij.push(t); else rij[rij.length - 1] = t;
+    }
+    laat();
+  };
+  knop.onclick = () => {
+    vak.hidden = !vak.hidden; knop.setAttribute('aria-expanded', String(!vak.hidden));
+    if (!vak.hidden) { $('input').blur(); vak.scrollIntoView({ block: 'nearest' }); }
+  };
+  laat();
 }
 
 function bon(u, v, ineens, fout) {

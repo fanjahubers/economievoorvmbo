@@ -56,3 +56,16 @@ form { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
 /* iPad rechtop: alles groter, zodat het scherm gevuld is. */
 @media (min-width: 760px) and (min-height: 1100px) { main { zoom: 1.1; } }
 @media (min-width: 900px) and (min-height: 1300px) { main { zoom: 1.3; } }
+/* Rekenmachine onder de opgave. */
+#hulp:empty { display: none; }
+.reken #machine { justify-self: start; display: grid; place-items: center; width: 48px; min-height: 48px; padding: 0; background: #fff; border: 1.5px solid var(--lijn); }
+#machine svg { width: 26px; height: 26px; fill: none; stroke: var(--groen); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.reken #machine[aria-expanded=true] { border-color: var(--groen); }
+#toetsen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; user-select: none; -webkit-user-select: none; scroll-margin-bottom: 16px; }
+#toetsen[hidden] { display: none; }
+#toetsen output { grid-column: 1 / -1; min-height: 64px; padding: 8px 14px; border-radius: 14px; background: var(--bg); display: flex; flex-direction: column; justify-content: center; text-align: right; font: 700 22px/1.25 'Space Grotesk', sans-serif; color: var(--navy); overflow-wrap: anywhere; }
+#toetsen small { font: 400 14px/1.3 Inter, sans-serif; color: var(--grijs); }
+.reken #toetsen button { min-height: 46px; padding: 0; border-radius: 14px; font-size: 20px; background: #fff; color: var(--navy); border: 1.5px solid var(--lijn); }
+.reken #toetsen :is([data-t='C'], [data-t='⌫'], [data-t=':'], [data-t='×'], [data-t='−'], [data-t='+']) { background: #E8F3EC; border-color: #E8F3EC; }
+#toetsen :is([data-t='C'], [data-t='0']) { grid-column: span 2; }
+.reken #toetsen [data-t='='] { background: var(--groen); border-color: var(--groen); color: #fff; }

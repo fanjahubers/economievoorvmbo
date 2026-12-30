@@ -95,6 +95,16 @@ function speelDag(dag, { bekers, prijs, extras, nieuw, niveau = '2', hulp = fals
   return { product, klanten, wil, verkocht, over: bekers - verkocht, gemist: wil - verkocht, bekers, prijs, inkoop, nieuw, ontvangen, omzet, btw: cent(ontvangen - omzet), loon, inkoopwaarde, weg, bedrijfskosten, brutowinst: cent(omzet - inkoopwaarde), ander, aandeel: verkocht / Math.max(1, verkocht + ander) * 100, uitverkocht: wil > verkocht && verkocht === bekers, kosten, winst: cent(omzet - kosten) };
 }
 
+/* Rekenmachine: ['3', '×', '2,50', '+', '10'] wordt 17,5. Keer en delen gaan voor plus en min. Een losse bewerking aan het eind telt niet mee. */
+function rekenUit(rij) {
+  const r = rij.map((x) => typeof x === 'string' && /^\d/.test(x) ? Number(x.replace(',', '.')) : x);
+  if (typeof r[r.length - 1] === 'string') r.pop();
+  const doe = { '×': (a, b) => a * b, ':': (a, b) => a / b, '+': (a, b) => a + b, '−': (a, b) => a - b };
+  for (const groep of ['×:', '+−']) for (let i = 1; i < r.length;) { if (groep.includes(r[i])) r.splice(i - 1, 3, doe[r[i]](r[i - 1], r[i + 1])); else i += 2; }
+  return r[0];
+}
+const getal = (n) => typeof n === 'string' ? n : Number.isFinite(n) ? String(Number(n.toFixed(6))).replace('.', ',').replace('-', '−') : 'Kan niet';
+
 /* '€ 82,50', '82.5' en '82,50' zijn allemaal goed. */
 function leesBedrag(tekst) {
   const t = String(tekst).replace(/[€\s]/g, '').replace(/,-$/, '').replace(',', '.');
