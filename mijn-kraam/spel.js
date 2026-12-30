@@ -1,0 +1,218 @@
+/* Mijn kraam: de schermen. De regels staan in regels.js, de tekeningen in tekening.js. */
+const vak = document.getElementById('scherm');
+const RECORD = 'mijn-kraam-record', KLAS = 'mijn-kraam-klas';
+let s, klas = '2';
+
+const haal = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const zet = (k, w) => { try { localStorage.setItem(k, w); } catch {} };
+const lees = () => Number(haal(`${RECORD}-${klas}`)) || 0, bewaar = (n) => zet(`${RECORD}-${klas}`, n);
+if (NIVEAUS[haal(KLAS)]) klas = haal(KLAS);
+const waarvan = (u) => PRODUCTEN[u.product], hoofd = (w) => w[0].toUpperCase() + w.slice(1);
+const $ = (q) => vak.querySelector(q);
+
+function toon(html) {
+  vak.innerHTML = html;
+  window.scrollTo(0, 0);
+  const h = $('h1');
+  if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+const balk = () => `<div class="balk"><span>Dag ${s.dag + 1} van ${REGELS.dagen}</span><span class="kas">In kas: ${euro(s.kas)}</span></div>`;
+
+function start() {
+  const r = lees(), n = NIVEAUS[klas];
+  toon(`${wereld('zon', [])}<h1>Mijn kraam</h1>
+    <div class="klassen" role="group" aria-label="Kies je klas">${['2', 'bk', 'gt'].map((k) => `<button data-k="${k}" aria-pressed="${k === klas}">${NIVEAUS[k].naam}</button>`).join('')}</div>
+    <p>Je hebt ${euro(n.start)} en een limonadekraam. Hoeveel ${n.markt ? 'nettowinst' : 'winst'} maak jij in ${REGELS.dagen} dagen?</p>
+    ${r ? `<p class="kop"><b>Jouw record: ${euro(r)}</b></p>` : ''}<button id="ga">Start</button>`);
+  vak.querySelectorAll('[data-k]').forEach((k) => { k.onclick = () => { klas = k.dataset.k; zet(KLAS, klas); start(); $(`[data-k="${klas}"]`).focus(); }; });
+  $('#ga').onclick = () => {
+    s = { n, dag: 0, kas: n.start, dagen: maakDagen(Math.random, klas), extras: [], product: 'limonade', bekers: 30, prijs: n.markt ? 2.5 : 2, verslag: [], fouten: new Set(), ineens: 0, geleend: false };
+    kies();
+  };
+}
+
+function kies() {
+  const dag = s.dagen[s.dag], g = s.verslag.at(-1);
+  const keus = Object.keys(PRODUCTEN).filter((k) => s.dag >= PRODUCTEN[k].vanaf), wat = () => PRODUCTEN[s.product];
+  let nieuw = [], hulp = false, lening = false;
+  const kas = () => s.kas + (lening ? REGELS.lening : 0);
+  const vast = () => REGELS.huur + (hulp ? REGELS.loon : 0) + nieuw.reduce((n, x) => n + REGELS.extra[x].prijs, 0);
+  const max = (k = s.product) => Math.min(REGELS.maxBekers, Math.floor((kas() - vast()) / PRODUCTEN[k].inkoop / REGELS.stap) * REGELS.stap);
+  /* Bij wisselen blijft het verschil tussen inkoopprijs en prijs gelijk. */
+  const wissel = (k) => { s.prijs += PRODUCTEN[k].inkoop - wat().inkoop; s.product = k; };
+  if (max() < REGELS.stap) wissel('limonade');
+  const teKoop = s.dag || s.n.btw ? Object.keys(REGELS.extra).filter((x) => !s.extras.includes(x)) : [];
+  const knop = (x, naam, tekst, prijs) => `<button class="extra" data-x="${x}" aria-pressed="false"><span><b>${naam}</b>${tekst}</span><b>${prijs}</b></button>`;
+  toon(`${balk()}<div id="beeld"></div>
+    <div><h1>${REGELS.weer[dag.weer].naam}</h1><p>${dag.nieuws ? dag.nieuws.tekst + ' ' : ''}<b id="drukte"></b></p>
+    ${dag.ander ? '<p>De andere kraam verkoopt hetzelfde voor <b id="ander"></b>.</p>' : ''}
+    ${g ? `<p class="zacht">Gisteren: ${g.verkocht} ${g.verkocht === 1 ? waarvan(g).een : waarvan(g).wat} voor ${euro(g.prijs)}${g.gemist ? ', uitverkocht' : g.over ? `, ${g.over} over` : ''}.</p>` : ''}</div>
+    ${keus.length > 1 ? `<div class="klassen" role="group" aria-label="Wat verkoop je vandaag?">${keus.map((k) => `<button data-p="${k}">${PRODUCTEN[k].naam}${PRODUCTEN[k].vanaf === s.dag ? '<span class="nieuw">nieuw</span>' : ''}</button>`).join('')}</div>` : ''}
+    <div class="kaart">
+      <div class="kiezer"><span><b id="soort"></b><br><span class="zacht" id="per"></span></span><button id="bmin" aria-label="Minder inkopen">−</button><output id="b"></output><button id="bplus" aria-label="Meer inkopen">+</button></div>
+      <div class="kiezer"><span><b>Prijs</b>${s.n.btw ? `<br><span class="zacht">met ${REGELS.btw}% btw</span>` : ''}</span><button id="pmin" aria-label="Lagere prijs">−</button><output id="p"></output><button id="pplus" aria-label="Hogere prijs">+</button></div>
+    </div>
+    ${s.n.markt ? knop('hulp', 'Hulp voor vandaag', `Alleen verkoop je er hooguit ${REGELS.alleen}`, euro(REGELS.loon)) : ''}
+    ${teKoop.map((x) => knop(x, REGELS.extra[x].naam, REGELS.extra[x].tekst, euro(REGELS.extra[x].prijs))).join('')}
+    ${s.n.btw && !s.dag ? knop('lening', `${euro(REGELS.lening)} lenen`, `Na dag ${REGELS.dagen} betaal je ${euro(REGELS.terug)} terug`, `+ ${euro(REGELS.lening)}`) : ''}
+    <p class="zacht">De huur van je plek is ${euro(REGELS.huur)} per dag. Wat overblijft, gooi je weg.</p>
+    <button id="open">Open je kraam</button>`);
+  const teken = () => {
+    const ex = [...s.extras, ...nieuw], n = verwacht(dag, ex);
+    s.bekers = Math.max(REGELS.stap, Math.min(s.bekers, max()));
+    $('#beeld').innerHTML = wereld(dag.weer, ex, '', false, hulp, s.product);
+    $('#soort').textContent = hoofd(wat().meer); $('#per').textContent = `Inkoop ${euro(wat().inkoop)}`;
+    if (dag.ander) $('#ander').textContent = euro(wat().inkoop + dag.ander);
+    $('.kas').textContent = `In kas: ${euro(kas())}`;
+    $('#drukte').textContent = `Verwacht: ${n - 5} tot ${n + 5} mensen.`;
+    $('#b').textContent = s.bekers; $('#p').textContent = euro(s.prijs);
+    $('#bmin').disabled = s.bekers <= REGELS.stap; $('#bplus').disabled = s.bekers >= max();
+    $('#pmin').disabled = s.prijs <= wat().inkoop; $('#pplus').disabled = s.prijs >= wat().inkoop + (REGELS.koopt.length - 1) / 2;
+    vak.querySelectorAll('[data-p]').forEach((k) => { k.setAttribute('aria-pressed', k.dataset.p === s.product); k.disabled = max(k.dataset.p) < REGELS.stap; });
+    vak.querySelectorAll('.extra').forEach((k) => {
+      const x = k.dataset.x, aan = x === 'hulp' ? hulp : x === 'lening' ? lening : nieuw.includes(x), rest = kas() - vast() - REGELS.stap * wat().inkoop;
+      k.setAttribute('aria-pressed', aan);
+      /* De lening kan niet meer uit als je het geleende geld al nodig hebt. */
+      k.disabled = x === 'lening' ? aan && rest < REGELS.lening : !aan && rest < (x === 'hulp' ? REGELS.loon : REGELS.extra[x].prijs);
+    });
+  };
+  vak.querySelectorAll('[data-p]').forEach((k) => { k.onclick = () => { wissel(k.dataset.p); teken(); }; });
+  $('#bmin').onclick = () => { s.bekers -= REGELS.stap; teken(); };
+  $('#bplus').onclick = () => { s.bekers += REGELS.stap; teken(); };
+  $('#pmin').onclick = () => { s.prijs -= 0.5; teken(); };
+  $('#pplus').onclick = () => { s.prijs += 0.5; teken(); };
+  vak.querySelectorAll('.extra').forEach((k) => { k.onclick = () => { const x = k.dataset.x; if (x === 'hulp') hulp = !hulp; else if (x === 'lening') lening = !lening; else nieuw = nieuw.includes(x) ? nieuw.filter((y) => y !== x) : [...nieuw, x]; teken(); }; });
+  $('#open').onclick = () => {
+    s.extras.push(...nieuw);
+    s.kas = kas();
+    if (lening) s.geleend = true;
+    markt(speelDag(dag, { bekers: s.bekers, prijs: s.prijs, extras: s.extras, nieuw, niveau: klas, hulp, product: s.product }));
+  };
+  teken();
+}
+
+function markt(u) {
+  const dag = s.dagen[s.dag], aantal = 10, duur = 4.2, tussen = 0.75;
+  const kopers = u.verkocht ? Math.max(1, Math.round(aantal * u.verkocht / u.klanten)) : 0;
+  const mis = u.gemist ? Math.min(aantal - kopers, Math.max(1, Math.round(aantal * u.gemist / u.klanten))) : 0;
+  const rij = [...schud([...Array(kopers).fill('koopt'), ...Array(aantal - kopers - mis).fill('door')], Math.random), ...Array(mis).fill('op')];
+  /* Tekstballonnen: nooit bij twee mensen vlak na elkaar, anders vallen ze over elkaar. */
+  let vorige = -3;
+  const zin = (x, i) => {
+    const tekst = i - vorige < 3 ? '' : x === 'op' ? (u.uitverkocht ? 'Al op? Jammer!' : 'Wat een rij!') : x === 'door' ? (u.prijs - waarvan(u).inkoop >= (u.ander ? dag.ander + 0.5 : 1.5) ? 'Te duur!' : '') : i % 2 ? 'Lekker!' : '';
+    if (tekst) vorige = i;
+    return tekst;
+  };
+  toon(`${balk()}${wereld(dag.weer, s.extras, rij.map((x, i) => loper(i + s.dag, x, zin(x, i), i * tussen, duur, u.product)).join(''), false, u.loon > 0, u.product)}
+    <h1>De kraam is open</h1><p class="groot" aria-live="off"><span id="tel">0</span> verkocht</p><button id="over" class="wit">Sla over</button>`);
+  let gedaan = 0; const klok = [];
+  const klaar = () => { klok.forEach(clearTimeout); reken(u); };
+  rij.forEach((x, i) => { if (x === 'koopt') klok.push(setTimeout(() => { gedaan++; $('#tel').textContent = Math.round(u.verkocht * gedaan / kopers); }, (i * tussen + duur * 0.45) * 1000)); });
+  klok.push(setTimeout(klaar, (aantal * tussen + duur * 0.8) * 1000));
+  $('#over').onclick = klaar;
+}
+
+const verloop = (u) => `Je verkocht ${u.verkocht} van de ${u.bekers} ${waarvan(u).wat} voor ${euro(u.prijs)}. ` +
+  (u.gemist && u.uitverkocht ? `Daarna was je uitverkocht: ${u.gemist} ${u.gemist === 1 ? 'klant wilde' : 'klanten wilden'} nog ${waarvan(u).wil}. ` :
+    u.gemist ? `Alleen kon je de drukte niet aan: ${u.gemist} ${u.gemist === 1 ? 'klant liep' : 'klanten liepen'} weg. ` : '') +
+  (u.over ? `Er ${u.over === 1 ? `is 1 ${waarvan(u).een}` : `zijn ${u.over} ${waarvan(u).meer}`} over. Die gooi je weg.` : u.gemist ? '' : 'Precies genoeg!');
+
+/* De bedrijfskosten van een dag: huur, loon, weggegooide producten en wat je extra kocht. */
+const lasten = (u) => [['Huur', REGELS.huur], ...(u.loon ? [['Loon hulp', u.loon]] : []), ...(u.weg ? [[`Weggegooide ${waarvan(u).meer}`, u.weg]] : []), ...u.nieuw.map((x) => [REGELS.extra[x].naam, REGELS.extra[x].prijs])];
+const plus = (lijst) => lijst.map((x) => euro(x[1])).join(' + ');
+
+function som(u) {
+  const w = waarvan(u);
+  let soort = s.n.sommen[s.dag];
+  const winst = s.n.markt ? 'nettowinst' : 'winst', verlies = s.n.markt ? 'nettoverlies' : 'verlies';
+  if (soort === 'winst' && u.winst === 0) soort = 'kosten';
+  if (/^brutowinst/.test(soort) && u.brutowinst <= 0) soort = 'inkoopwaarde';
+  const v = u.winst < 0, uitkomst = v ? verlies : winst, Uitkomst = uitkomst[0].toUpperCase() + uitkomst.slice(1);
+  const verkocht = [s.n.markt ? 'Afzet' : 'Verkocht', `${u.verkocht} ${w.meer}`], prijs = ['Verkoopprijs', euro(u.prijs)], inkoop = ['Inkoopprijs', `${euro(w.inkoop)} per ${w.een}`];
+  const omzet = ['Omzet', euro(u.omzet)], uit = lasten(u).map(([a, b]) => [a, euro(b)]);
+  switch (soort) {
+    case 'omzet': return s.n.btw
+      ? { soort: 'btw', vraag: 'Hoeveel omzet heb je, zonder btw?', regels: [verkocht, ['Prijs met 9% btw', euro(u.prijs)]], antwoord: u.omzet, rond: true, hulp: 'Bereken eerst wat je ontvangt: afzet × prijs met btw. Dan : 109 × 100.', uitleg: `${u.verkocht} × ${euro(u.prijs)} = ${euro(u.ontvangen)}. ${euro(u.ontvangen)} : 109 × 100 = ${euro(u.omzet)}` }
+      : { soort, vraag: 'Hoeveel omzet heb je?', regels: [verkocht, prijs], antwoord: u.omzet, hulp: s.n.markt ? 'Omzet = afzet × verkoopprijs' : 'Omzet = aantal verkocht × verkoopprijs', uitleg: `${u.verkocht} × ${euro(u.prijs)} = ${euro(u.omzet)}` };
+    case 'btw': return { soort, vraag: 'Hoeveel btw moet je betalen?', regels: [['Ontvangen, met 9% btw', euro(u.ontvangen)]], antwoord: u.btw, rond: true, hulp: 'Met btw is het bedrag 109%. De btw is 9%.', uitleg: `${euro(u.ontvangen)} : 109 × 9 = ${euro(u.btw)}` };
+    case 'kosten': return { soort, vraag: 'Hoeveel kosten heb je?', regels: [['Ingekocht', `${u.bekers} ${w.meer} van ${euro(w.inkoop)}`], ['Huur', euro(REGELS.huur)], ...u.nieuw.map((x) => [REGELS.extra[x].naam, euro(REGELS.extra[x].prijs)])], antwoord: u.kosten, hulp: 'Kosten = alles wat je moet betalen', uitleg: `${[u.inkoop, REGELS.huur, ...u.nieuw.map((x) => REGELS.extra[x].prijs)].map(euro).join(' + ')} = ${euro(u.kosten)}` };
+    case 'inkoopwaarde': return { soort, vraag: 'Wat is de inkoopwaarde?', regels: [verkocht, inkoop], antwoord: u.inkoopwaarde, hulp: 'Inkoopwaarde = afzet × inkoopprijs', uitleg: `${u.verkocht} × ${euro(w.inkoop)} = ${euro(u.inkoopwaarde)}` };
+    case 'brutowinst': return { soort, vraag: 'Hoeveel brutowinst maak je?', regels: [omzet, ['Inkoopwaarde', euro(u.inkoopwaarde)]], antwoord: u.brutowinst, hulp: 'Brutowinst = omzet − inkoopwaarde', uitleg: `${euro(u.omzet)} − ${euro(u.inkoopwaarde)} = ${euro(u.brutowinst)}` };
+    case 'brutowinst2': return { soort: 'brutowinst', vraag: 'Hoeveel brutowinst maak je?', regels: [omzet, verkocht, inkoop], antwoord: u.brutowinst, hulp: 'Bereken eerst de inkoopwaarde: afzet × inkoopprijs.', uitleg: `Inkoopwaarde: ${u.verkocht} × ${euro(w.inkoop)} = ${euro(u.inkoopwaarde)}. Brutowinst: ${euro(u.omzet)} − ${euro(u.inkoopwaarde)} = ${euro(u.brutowinst)}` };
+    case 'bedrijfskosten': return { soort, vraag: 'Hoeveel bedrijfskosten heb je?', regels: [['Inkoopwaarde', euro(u.inkoopwaarde)], ...uit], antwoord: u.bedrijfskosten, hulp: 'Bedrijfskosten = alle kosten behalve de inkoopwaarde', uitleg: `${plus(lasten(u))} = ${euro(u.bedrijfskosten)}` };
+    case 'marktaandeel': return { soort, procent: true, vraag: 'Hoe groot is je marktaandeel?', regels: [['Jouw afzet', `${u.verkocht} ${w.meer}`], ['Afzet van de andere kraam', `${u.ander} ${w.meer}`]], antwoord: Math.round(u.aandeel), hulp: 'Tel eerst de totale afzet op. Marktaandeel = jouw afzet : totale afzet × 100', uitleg: `${u.verkocht} : ${u.verkocht + u.ander} × 100 = ${Math.round(u.aandeel)}%${Number.isInteger(u.aandeel) ? '' : ' (afgerond)'}` };
+    case 'nettowinst2': return { soort: 'nettowinst', vraag: `Hoeveel ${uitkomst} maak je?`, regels: [omzet, ['Inkoopwaarde', euro(u.inkoopwaarde)], ...uit], antwoord: Math.abs(u.winst), hulp: 'Bereken eerst de brutowinst. Haal daar alle bedrijfskosten van af.', uitleg: `Brutowinst: ${euro(u.brutowinst)}. Bedrijfskosten: ${euro(u.bedrijfskosten)}. ${Uitkomst}: ${euro(Math.abs(u.winst))}` };
+    case 'nettowinst': return { soort, vraag: `Hoeveel ${uitkomst} maak je?`, regels: [['Brutowinst', euro(u.brutowinst)], ['Bedrijfskosten', euro(u.bedrijfskosten)]], antwoord: Math.abs(u.winst), hulp: v ? 'Nettoverlies = bedrijfskosten − brutowinst' : 'Nettowinst = brutowinst − bedrijfskosten', uitleg: `${euro(v ? u.bedrijfskosten : u.brutowinst)} − ${euro(v ? u.brutowinst : u.bedrijfskosten)} = ${euro(Math.abs(u.winst))}` };
+    default: return { soort, vraag: `Hoeveel ${uitkomst} maak je?`, regels: [omzet, ['Kosten', euro(u.kosten)]], antwoord: Math.abs(u.winst), hulp: v ? 'Verlies = kosten − omzet' : 'Winst = omzet − kosten', uitleg: `${euro(v ? u.kosten : u.omzet)} − ${euro(v ? u.omzet : u.kosten)} = ${euro(Math.abs(u.winst))}` };
+  }
+}
+
+function reken(u) {
+  const v = som(u);
+  let poging = 0;
+  toon(`${balk()}<h1>${u.uitverkocht ? 'Uitverkocht!' : u.gemist ? 'Wat een drukte!' : 'De dag is voorbij'}</h1><p>${verloop(u)}</p>
+    <div class="kaart reken"><h2>${v.vraag}</h2><table>${v.regels.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
+    <form><label class="invoer">${v.procent ? '' : '€'}<input inputmode="decimal" autocomplete="off" aria-label="${v.vraag}">${v.procent ? '%' : ''}</label><button>Klaar</button></form>
+    <p id="hulp" role="status">${v.procent ? 'Rond af op een heel getal.' : v.rond ? 'Rond af op twee cijfers achter de komma.' : ''}</p></div><p class="zacht">In één keer goed: ${euro(REGELS.bonus)} bonus.</p>`);
+  $('form').onsubmit = (e) => {
+    e.preventDefault();
+    const x = leesBedrag($('input').value.replace('%', ''));
+    if (x === null) { $('#hulp').textContent = v.procent ? 'Vul een getal in, bijvoorbeeld 45.' : 'Vul een bedrag in, bijvoorbeeld 12,50.'; return; }
+    const goed = Math.abs(Math.abs(x) - v.antwoord) < (v.procent ? 0.51 : v.rond ? 0.011 : 0.001);
+    poging++;
+    if (goed) return bon(u, v, poging === 1);
+    s.fouten.add(v.soort);
+    if (poging === 2) return bon(u, v, false, true);
+    $('#hulp').innerHTML = `<b class="fout">Nog niet goed.</b> ${v.hulp}`;
+    $('input').select();
+  };
+}
+
+function bon(u, v, ineens, fout) {
+  const bonus = ineens ? REGELS.bonus : 0;
+  if (ineens) s.ineens++;
+  s.kas = cent(s.kas + u.winst + bonus);
+  s.verslag.push(u);
+  toon(`${balk()}<h1 class="${fout ? 'fout' : 'goed'}">${fout ? 'Helaas, dit was de som' : 'Goed gerekend!'}</h1><p>${v.uitleg}</p>
+    <div class="kaart"><table>
+      ${(s.n.markt
+        ? [...(s.n.btw ? [['Ontvangen', u.ontvangen], ['Btw', -u.btw]] : []), ['Omzet', u.omzet, s.n.btw], ['Inkoopwaarde', -u.inkoopwaarde], ['Brutowinst', u.brutowinst, true], ...lasten(u).map(([a, b]) => [a, -b])]
+        : [['Omzet', u.omzet], ['Inkoop', -u.inkoop], ['Huur', -REGELS.huur], ...u.nieuw.map((x) => [REGELS.extra[x].naam, -REGELS.extra[x].prijs])]
+      ).map(([a, b, dik]) => `<tr${dik ? ' class="totaal"' : ''}><td>${a}</td><td>${euro(b)}</td></tr>`).join('')}
+      <tr class="totaal"><td>${s.n.markt ? (u.winst < 0 ? 'Nettoverlies' : 'Nettowinst') : u.winst < 0 ? 'Verlies' : 'Winst'}</td><td class="${u.winst < 0 ? 'fout' : 'goed'}">${euro(Math.abs(u.winst))}</td></tr>
+      ${bonus ? `<tr><td>Bonus voor je som</td><td>${euro(bonus)}</td></tr>` : ''}</table></div>
+    <button id="verder"></button>`);
+  const platzak = s.kas < REGELS.huur + REGELS.stap * PRODUCTEN.limonade.inkoop, laatste = s.dag === REGELS.dagen - 1;
+  $('#verder').textContent = laatste || platzak ? 'Bekijk je resultaat' : 'Naar de volgende dag';
+  $('#verder').onclick = () => { if (laatste || platzak) return einde(platzak && !laatste); s.dag++; kies(); };
+}
+
+function tip() {
+  const som = (f) => s.verslag.reduce((n, u) => n + f(u), 0), over = som((u) => u.over), op = s.verslag.filter((u) => u.uitverkocht).length;
+  const nat = s.verslag.filter((u, i) => s.dagen[i].weer === 'regen' && i >= PRODUCTEN.choco.vanaf && u.product === 'limonade').length;
+  if (nat >= 2) return 'Je verkocht limonade in de regen. Wat zouden mensen dan liever willen?';
+  if (over >= 40) return `Je gooide ${over} ${s.verslag.some((u) => u.over && u.product === 'tosti') ? 'producten' : 'bekers'} weg. Dat kostte ${euro(som((u) => u.weg))}. Koop op rustige dagen minder in.`;
+  const wegloop = s.verslag.filter((u) => u.gemist && !u.uitverkocht).length;
+  if (wegloop >= 3) return `Op ${wegloop} dagen kon je de drukte niet aan. Reken uit of een hulp dan meer oplevert dan het loon.`;
+  if (op >= 4) return `Je was ${op} dagen uitverkocht. Koop dan meer in of vraag een hogere prijs.`;
+  if (!s.extras.includes('bord')) return 'Probeer eens vroeg een reclamebord te kopen. Verdien je het terug?';
+  return 'Goed ingekocht! Probeer eens een andere prijs. Wat gebeurt er met je ' + (s.n.markt ? 'nettowinst?' : 'winst?');
+}
+
+function einde(platzak) {
+  const krediet = s.geleend ? REGELS.terug - REGELS.lening : 0, winst = cent(s.verslag.reduce((n, u) => n + u.winst, 0) - krediet), oud = lees(), record = winst > oud;
+  if (record) bewaar(winst);
+  /* Winst en verlies op dezelfde schaal: 80 pixels omhoog, 40 omlaag. */
+  const top = Math.max(1, ...s.verslag.map((u) => Math.max(u.winst, -u.winst * 2)));
+  const f = [...s.fouten];
+  toon(`${wereld(platzak ? 'regen' : 'zon', s.extras, '', platzak, false, s.product)}
+    <h1>${platzak ? 'Je geld is op' : record ? 'Nieuw record!' : 'Klaar!'}</h1>
+    <p class="groot ${winst < 0 ? 'fout' : 'goed'}">${euro(Math.abs(winst))} ${winst < 0 ? 'verlies' : s.n.markt ? 'nettowinst' : 'winst'}</p>
+    ${krediet ? `<p>Je lening kostte je ${euro(krediet)} aan kredietkosten. Die zijn er al af.</p>` : ''}<p>${oud && !record ? `Jouw record is ${euro(oud)}. ` : ''}Je rekende ${s.ineens} van de ${s.verslag.length} ${s.verslag.length === 1 ? 'som' : 'sommen'} in één keer goed.</p>
+    <div class="kaart"><h2>${s.n.markt ? 'Nettowinst' : 'Winst'} per dag</h2><div class="staven">${s.verslag.map((u, i) => `<div class="staaf" role="img" aria-label="Dag ${i + 1}: ${euro(Math.abs(u.winst))} ${u.winst < 0 ? 'verlies' : 'winst'}">${u.winst < 0 ? `<span></span><i class="min" style="height:${Math.max(3, -u.winst / top * 80)}px"></i>` : `<i style="height:${Math.max(3, u.winst / top * 80)}px"></i><span></span>`}<span>${i + 1}</span></div>`).join('')}</div><p>${tip()}</p></div>
+    ${f.length ? `<p>Nog lastig: ${f.join(' en ').replace(/ en (?=.* en )/, ', ')}. <a href="https://economievoorvmbo.nl/?leerling&niveau=${klas}#/rekentrainer/${s.fouten.size > 1 || !{ btw: 1, marktaandeel: 1 }[f[0]] ? 'winst' : f[0] === 'btw' ? 'btw' : 'productie'}" target="_blank" rel="noopener">Oefen dit in de economietrainer</a></p>` : ''}
+    <button id="weer">Speel opnieuw</button>`);
+  $('#weer').onclick = start;
+}
+
+start();
