@@ -1051,3 +1051,23 @@ button.fc-kaart { cursor: pointer; }
 .legkleur .label { color: #C75A00; }
 .legkleur .qz-thema:hover, .legkleur .qz-thema:focus-visible, .legkleur .qz-alles { border-color: var(--werkvorm); }
 .lu-over { margin-top: 24px; }
+
+/* ===== Nakijkhulp bij de echte examens ===== */
+.nk { margin: 0 0 72px; }
+.nk h2 { color: var(--examen); font-size: 26px; margin: 0 0 16px; }
+.nk-lijst { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 10px 14px; }
+.nk-vraag { display: flex; align-items: center; justify-content: space-between; min-width: 0; margin: 0; padding: 8px 10px 8px 18px; background: #fff; border: 2px solid var(--line); border-radius: 18px; }
+.nk-vraag legend { float: left; padding: 0; font-weight: 600; font-size: 17px; }
+.nk-vraag div { display: flex; gap: 6px; margin-left: auto; }
+.nk-vraag label { position: relative; cursor: pointer; }
+.nk-vraag input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.nk-vraag span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #eeedea; color: var(--examen); font-weight: 600; font-size: 17px; }
+.nk-vraag input:checked + span { background: var(--examen); color: #fff; }
+.nk-vraag input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.nk-vraag.leeg { border-color: #B23A2A; }
+.nk-tel { font-weight: 600; font-size: 17px; margin: 22px 0 14px; }
+.nk .knop { cursor: pointer; }
+.nk-mis { list-style: none; margin: 0 0 8px; padding: 0; font-size: 16px; line-height: 1.45; color: #d9d9de; }
+.nk-mis li { padding: 2px 0; }
+.qz-eind .nk-bron { margin: 20px 0 0; } .nk-bron a { color: inherit; }
+.ox-rij b { white-space: nowrap; }

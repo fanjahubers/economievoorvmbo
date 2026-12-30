@@ -21,7 +21,7 @@
     const l = q.get('l');
     if (l !== null) {
       const [soort, rest] = l.split('/');
-      const paden = { leerling: '#/', quiz: '#/begrippenquiz/', flashcards: '#/flashcards/', rekentrainer: '#/rekentrainer/', begrippen: '#/begrippen/', puzzel: '#/puzzel/', leertips: '#/leertips/', examen: '#/leertips/examen', oefenexamen: '#/oefenexamen/', examenstof: '#/examenstof/', examenroute: '#/examenroute/' };
+      const paden = { leerling: '#/', quiz: '#/begrippenquiz/', flashcards: '#/flashcards/', rekentrainer: '#/rekentrainer/', begrippen: '#/begrippen/', puzzel: '#/puzzel/', leertips: '#/leertips/', examen: '#/leertips/examen', oefenexamen: '#/oefenexamen/', examenstof: '#/examenstof/', examenroute: '#/examenroute/', nakijkhulp: '#/nakijkhulp/' };
       const hash = (paden[soort] || '#/') + (soort === 'leerling' ? '' : rest || '');
       history.replaceState(null, '', location.pathname + '?leerling' + hash);
     }
@@ -97,7 +97,7 @@
         <div class="deel-kaart">
           <button type="button" class="deel-sluit" aria-label="Sluiten">×</button>
           <span class="label">Deel met leerlingen</span>
-          <p>Laat leerlingen de QR-code scannen of dit adres intypen op hun telefoon, tablet of laptop. ${pad === 'leerling' ? 'Ze komen op hun eigen pagina met de quiz, de rekentrainer, de begrippenlijst, examentraining, puzzels en leertips. Een account is niet nodig.' : pad === 'flashcards' ? 'Ze kiezen een onderwerp en leren de begrippen met kaartjes. Een account is niet nodig.' : pad === 'oefenexamen' ? 'Ze kiezen een examenonderwerp, krijgen uitleg bij elke vraag en zien aan het eind hun score.' : pad === 'examenstof' ? 'Ze zien alle examenstof in gewone taal en vinken af wat ze al kunnen.' : pad === 'leertips' ? 'Ze vinden er tips om slim te leren en informatie over het examen economie.' : pad.startsWith('puzzel') ? 'Ze zien de puzzel zonder de oplossing.' : 'Ze oefenen in hun eigen tempo en hebben geen account nodig.'}</p>
+          <p>Laat leerlingen de QR-code scannen of dit adres intypen op hun telefoon, tablet of laptop. ${pad === 'leerling' ? 'Ze komen op hun eigen pagina met de quiz, de rekentrainer, de begrippenlijst, examentraining, puzzels en leertips. Een account is niet nodig.' : pad === 'flashcards' ? 'Ze kiezen een onderwerp en leren de begrippen met kaartjes. Een account is niet nodig.' : pad === 'oefenexamen' ? 'Ze kiezen een examenonderwerp, krijgen uitleg bij elke vraag en zien aan het eind hun score.' : pad === 'examenstof' ? 'Ze zien alle examenstof in gewone taal en vinken af wat ze al kunnen.' : pad === 'nakijkhulp' ? 'Ze vullen in hoeveel punten ze hadden bij een oud examen en zien hun cijfer en wat ze nog moeten oefenen.' : pad === 'leertips' ? 'Ze vinden er tips om slim te leren en informatie over het examen economie.' : pad.startsWith('puzzel') ? 'Ze zien de puzzel zonder de oplossing.' : 'Ze oefenen in hun eigen tempo en hebben geen account nodig.'}</p>
           <div class="deel-qr">${qrSvg(url)}</div>
           <p class="deel-url">${esc(kort)}</p>
           <div class="knoppen"><button type="button" class="knop" id="deel-kopieer">Kopieer de link</button></div>
@@ -1268,6 +1268,7 @@
       ['#/examenroute', 'Examenroute', 'Maak een korte starttoets en zie wat je nog moet oefenen.', erStand ? 'Verder met je route' : 'Start de toets', 'var(--examen)', '<circle cx="11" cy="37" r="5"/><circle cx="37" cy="11" r="5"/><path d="M16 37h14a7 7 0 0 0 0-14H18a6 6 0 0 1 0-12h14"/>'],
       ['#/oefenexamen', 'Oefenexamenvragen', 'Kies een examenonderwerp. Met uitleg bij elke vraag en een score.', 'Kies een onderwerp', 'var(--examen)', HOED],
       ['#/examenstof', 'Wat moet je kennen?', 'Alle examenstof in gewone taal. Vink af wat je al kunt.', 'Bekijk de examenstof', 'var(--examen)', '<path d="M11 7h26v34H11zM17 16l2 2 4-4M27 16h5M17 25l2 2 4-4M27 25h5M17 34l2 2 4-4M27 34h5"/>'],
+      ['#/nakijkhulp', 'Nakijkhulp', 'Oud examen gemaakt? Vul je punten in en zie je cijfer en je zwakke onderwerpen.', 'Kies je examen', 'var(--examen)', '<path d="M11 7h26v34H11zM17 25l5 5 10-12"/>'],
       ['#/leertips/examen', 'Examentips', 'Negen tips, informatie over de examendag en echte oude examens.', 'Bekijk de examentips', 'var(--examen)', '<circle cx="24" cy="26" r="16"/><path d="M24 17v9l6 4M19 5h10"/>'],
     ];
     const kaart = ([href, naam, tekst, knop, kl, pad]) => `
@@ -1510,7 +1511,7 @@
         <ol class="lt-lijst">${LEERTIPS.examen.map((t, i) => tip(t, i, BRON[t.bron])).join('')}</ol>
         <div class="lt-oefen">
           <h3>Oefen met echte examens</h3>
-          <p>Maak een oud examen in twee uur, zonder hulp. Kijk het daarna na met het correctievoorschrift: daarin staat waar je punten voor krijgt. Deze examens zijn voor GL en TL. Doe je basis of kader, kies dan daar je eigen niveau.</p>
+          <p>Maak een oud examen in twee uur, zonder hulp. Kijk het daarna na met het correctievoorschrift: daarin staat waar je punten voor krijgt. Vul je punten in bij de <a class="lt-wit" href="#/nakijkhulp">nakijkhulp</a>, dan zie je je cijfer. Deze examens zijn voor GL en TL. Doe je basis of kader, kies dan daar je eigen niveau.</p>
           <p>Liever eerst rustig beginnen? <a class="lt-wit" href="#/oefenexamen">Maak de oefenexamenvragen per onderwerp →</a><br>Daar krijg je na elke vraag uitleg.</p>
           <div class="knoppen">${[2026, 2025, 2024].map((j) => `<a class="knop" href="${BLAD(j)}" target="_blank" rel="noopener">Examen ${j} ↗</a>`).join('')}</div>
           <span class="lt-bron">De examens staan op Examenblad.nl, de officiële website van het College voor Toetsen en Examens.</span>
@@ -1940,6 +1941,116 @@
     toon();
   }
 
+  // Nakijkhulp: de leerling vult per vraag van een echt examen de punten in en ziet het cijfer en de zwakke onderwerpen (nakijkhulp.js).
+  // deel = leeg (kies je examen), een jaar (punten invullen) of jaar/uitslag. De punten blijven op het eigen apparaat.
+  function nakijkhulp(deel) {
+    document.title = 'Nakijkhulp – Economie voor vmbo';
+    const [jaar, stap] = deel.split('/');
+    const ex = NAKIJKHULP.find((x) => String(x.jaar) === jaar);
+    const uit = (href, tekst, kl) => `<a${kl ? ` class="${kl}"` : ''} href="${href}" target="_blank" rel="noopener">${tekst} ↗</a>`;
+    const map = (x) => `https://www.examenblad.nl/${x.jaar}/vmbo-tl/documenten/cse-1/`;
+    const stuk = (x, s) => `${map(x)}gt-0233-a-${x.code}-1-${s}`;
+    const max = (x) => x.vragen.reduce((a, [p]) => a + p, 0);
+    const som = (l) => l.reduce((a, b) => a + b, 0);
+    const sleutel = (x) => 'evv-nakijkhulp-' + x.jaar;
+    const haal = (x) => {
+      try {
+        const p = JSON.parse(localStorage.getItem(sleutel(x)));
+        if (Array.isArray(p) && p.length === x.vragen.length) return p.map((v, i) => Number.isInteger(v) && v >= 0 && v <= x.vragen[i][0] ? v : null);
+      } catch (e) { /* zonder opslag werkt het ook */ }
+      return nkStand[x.jaar] || x.vragen.map(() => null);
+    };
+    const bewaar = (x, p) => { nkStand[x.jaar] = p; try { localStorage.setItem(sleutel(x), JSON.stringify(p)); } catch (e) { /* niet bewaard */ } };
+    const cijfer = (x, p) => { const c = nakijkCijfer(som(p), max(x), x.n); return `${Math.floor(c / 10)},${c % 10}`; };
+
+    if (!ex) {
+      app.innerHTML = `
+        ${kruimel('Nakijkhulp')}
+        <section class="bg-kop examenkleur">
+          ${hoedje}
+          <span class="label">Examentraining · GL en TL</span>
+          <h1>Nakijkhulp</h1>
+          <p>Maak een oud examen en kijk het na. Vul hier je punten in. Je ziet dan je cijfer en wat je nog moet oefenen.</p>
+          <div class="ox-keuzes">${NAKIJKHULP.map((x) => {
+            const p = haal(x), n = p.filter((v) => v !== null).length;
+            return `<a class="ox-keus" href="#/nakijkhulp/${x.jaar}${n === p.length ? '/uitslag' : ''}"><b>Examen ${x.jaar}</b><span>Eerste tijdvak · ${x.vragen.length} vragen · ${max(x)} punten</span><span class="ox-stand">${n === p.length ? `Je cijfer: ${cijfer(x, p)}` : n ? 'Verder invullen' : 'Kies dit examen'} →</span></a>`;
+          }).join('')}</div>
+          <div class="knoppen ox-start">${deelKnop('nakijkhulp')}</div>
+        </section>`;
+      deelPaneel();
+      return;
+    }
+
+    let p = haal(ex);
+    if (stap === 'uitslag' && !p.includes(null)) {
+      const per = EXAMENSTOF.delen.map((d) => {
+        const v = ex.vragen.map(([m, slug, naam, reken], i) => ({ nr: i + 1, m, slug, naam, reken, s: p[i] })).filter((q) => q.slug === d.slug);
+        const s = som(v.map((q) => q.s)), m = som(v.map((q) => q.m)), mis = v.filter((q) => q.s < q.m);
+        const reken = [...new Set(mis.map((q) => q.reken).filter(Boolean))].map((id) => ['#/rekentrainer/' + id, 'Reken: ' + REKENEN.ONDERWERPEN.find((o) => o.id === id).naam.toLowerCase()]);
+        return { naam: (LEERTIPS.stof.find(([, , code]) => code === d.code) || [d.naam])[0], s, m, mis, p: m ? Math.round((s / m) * 100) : 100, links: [['#/examenstof/' + d.slug, 'Wat moet je hiervoor kennen?'], ...reken, ...d.oefen.filter(([h]) => !h.startsWith('#/rekentrainer') || (d.slug === 'vaardigheden' && !reken.length))] };
+      }).filter((x) => x.m).sort((a, b) => a.p - b.p || (b.m - b.s) - (a.m - a.s));
+      const oordeel = (x) => x >= 80 ? 'Dit gaat goed' : x >= 55 ? 'Bijna, nog even oefenen' : 'Hier kun je veel winnen';
+      app.innerHTML = `
+        ${kruimel(['Nakijkhulp', '#/nakijkhulp'], 'Examen ' + ex.jaar)}
+        <section class="qz qz-eind ox-eind examenkleur">
+          ${hoedje}
+          <span class="label">Examen ${ex.jaar} · eerste tijdvak</span>
+          <h1>Je cijfer: ${cijfer(ex, p)}</h1>
+          <p>Je hebt ${som(p)} van de ${max(ex)} punten.${per[0].p < 80 ? ` Begin met <b>${esc(per[0].naam.toLowerCase())}</b>.` : ''}</p>
+          <div class="ox-per">${per.map((x) => `
+            <div class="ox-ond"><div class="ox-rij"><h2>${esc(x.naam)}</h2><b>${x.s} / ${x.m}</b></div>
+              <div class="ox-balk"><span style="width:${x.p}%"></span></div>
+              <p>${oordeel(x.p)}</p>
+              ${x.mis.length ? `<ul class="nk-mis">${x.mis.map((q) => `<li>Vraag ${q.nr} · ${esc(q.naam)}</li>`).join('')}</ul>` : ''}
+              ${x.p < 80 ? x.links.map(([h, n]) => `<a href="${h}">${esc(n)} →</a>`).join('') : ''}
+            </div>`).join('')}</div>
+          <div class="knoppen"><a class="knop" href="#/nakijkhulp/${ex.jaar}">Punten aanpassen</a><a class="knop licht" href="#/nakijkhulp">Ander examen</a></div>
+          <p class="ox-klein nk-bron">Berekend met de ${uit(map(ex) + 'economie-vmbo-gl-tl-omzettingstabel-normering', `officiële omzettingstabel van ${ex.jaar}`)}</p>
+        </section>`;
+      return;
+    }
+
+    app.innerHTML = `
+      ${kruimel(['Nakijkhulp', '#/nakijkhulp'], 'Examen ' + ex.jaar)}
+      <section class="ll-kop examenkleur">
+        ${hoedje}
+        <span class="label sectie-label">Eerste tijdvak · GL en TL</span>
+        <h1>Examen ${ex.jaar}</h1>
+        <div class="knoppen">${[['o', 'Opgaven'], ['b', 'Bijlage'], ['c', 'Correctievoorschrift']].map(([s, n]) => uit(stuk(ex, s), n, 'knop licht')).join('')}</div>
+      </section>
+      <form class="nk examenkleur" id="nk" novalidate>
+        <h2>Hoeveel punten had je?</h2>
+        <div class="nk-lijst">${ex.vragen.map(([m], i) => `
+          <fieldset class="nk-vraag" data-i="${i}"><legend>Vraag ${i + 1}</legend><div>${Array.from({ length: m + 1 }, (_, k) => `<label><input type="radio" name="v${i}" value="${k}"${p[i] === k ? ' checked' : ''}><span>${k}</span></label>`).join('')}</div></fieldset>`).join('')}</div>
+        <p class="nk-tel" id="nk-tel" aria-live="polite"></p>
+        <div class="knoppen"><button type="submit" class="knop">Bekijk je cijfer →</button></div>
+        <p class="er-voet"><button type="button" class="er-wis" id="nk-wis">Alles wissen</button></p>
+      </form>`;
+    const vorm = document.getElementById('nk'), telRegel = document.getElementById('nk-tel');
+    const stand = () => { telRegel.textContent = `${p.filter((v) => v !== null).length} van de ${p.length} vragen ingevuld · ${som(p.map((v) => v || 0))} punten`; };
+    stand();
+    vorm.addEventListener('change', (e) => {
+      const f = e.target.closest('.nk-vraag');
+      p[+f.dataset.i] = +e.target.value; f.classList.remove('leeg'); bewaar(ex, p); stand();
+    });
+    vorm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!p.includes(null)) { location.hash = `#/nakijkhulp/${ex.jaar}/uitslag`; return; }
+      const leeg = p.map((v, i) => v === null ? i : -1).filter((i) => i >= 0);
+      vorm.querySelectorAll('.nk-vraag').forEach((f) => f.classList.toggle('leeg', leeg.includes(+f.dataset.i)));
+      telRegel.textContent = leeg.length === 1 ? `Vul vraag ${leeg[0] + 1} nog in.` : `Vul nog ${leeg.length} vragen in. Niets opgeschreven? Kies dan 0.`;
+      const eerste = vorm.querySelector('.nk-vraag.leeg');
+      eerste.scrollIntoView({ block: 'center' }); eerste.querySelector('input').focus({ preventScroll: true });
+    });
+    const wis = document.getElementById('nk-wis');
+    wis.addEventListener('click', () => {
+      if (!wis.dataset.zeker) { wis.dataset.zeker = 1; wis.textContent = 'Zeker weten? Al je punten worden gewist'; return; }
+      delete nkStand[ex.jaar]; try { localStorage.removeItem(sleutel(ex)); } catch (e) { /* niets bewaard */ }
+      nakijkhulp(jaar); window.scrollTo(0, 0);
+    });
+  }
+  const nkStand = {}; // punten van dit bezoek, voor als de browser niets bewaart
+
   function over() {
     app.innerHTML = `
       ${kruimel('Over')}
@@ -1956,7 +2067,7 @@
 
   // Wie vanuit de examenroute of de examenstof gaat oefenen, kan via het kruimelpad met één klik terug.
   // herkomst = stapel van pagina's waar je vandaan kwam; blijft in dit tabblad bewaard, ook na verversen.
-  const TB_NAMEN = { examenroute: 'Examenroute', examenstof: 'Wat moet je kennen' };
+  const TB_NAMEN = { nakijkhulp: 'Nakijkhulp', examenroute: 'Examenroute', examenstof: 'Wat moet je kennen' };
   let herkomst = [];
   try { herkomst = JSON.parse(sessionStorage.getItem('evv-herkomst')) || []; } catch (e) { /* geen opslag */ }
   const tbSoort = (hash) => hash.replace(/^#\/?/, '').split('/')[0];
@@ -1966,7 +2077,7 @@
     let y = null;
     const k = herkomst.findIndex((x) => tbSoort(x.hash) === nu);
     if (k >= 0) { y = herkomst[k].y; herkomst = herkomst.slice(0, k); }
-    else if (!/^(begrippenquiz|flashcards|leg-uit|begrippen|rekentrainer|leertips|oefenexamen|examenstof|examenroute)$/.test(nu)) herkomst = [];
+    else if (!/^(begrippenquiz|flashcards|leg-uit|begrippen|rekentrainer|leertips|oefenexamen|examenstof|examenroute|nakijkhulp)$/.test(nu)) herkomst = [];
     else if (TB_NAMEN[oud] && oud !== nu) herkomst.push({ hash: oud === 'examenroute' ? '#/examenroute' : van, y: scrollY });
     try { sessionStorage.setItem('evv-herkomst', JSON.stringify(herkomst)); } catch (e) { /* niet bewaard */ }
     return y;
@@ -1975,7 +2086,7 @@
     const h = location.hash.replace(/^#\/?/, '');
     document.title = TITEL;
     // Leerlingen: alleen de oefenpagina's, al het andere gaat naar hun startpagina.
-    if (LEERLING && !/^(puzzels|puzzel|begrippenquiz|flashcards|leg-uit|begrippen|rekentrainer|leertips|oefenexamen|examenstof|examenroute)(\/|$)/.test(h)) leerlingHome();
+    if (LEERLING && !/^(puzzels|puzzel|begrippenquiz|flashcards|leg-uit|begrippen|rekentrainer|leertips|oefenexamen|examenstof|examenroute|nakijkhulp)(\/|$)/.test(h)) leerlingHome();
     else if (h.startsWith('idee/')) detail(decodeURIComponent(h.slice(5)));
     else if (h === 'lesopening' || h.startsWith('lesopening/')) dagopening(h.slice(11));
     else if (h === 'dagopening' || h.startsWith('dagopening/')) dagopening(h.slice(11));
@@ -1994,6 +2105,7 @@
     else if (h === 'eindtermen' || h.startsWith('eindtermen/')) eindtermen(h.slice(11));
     else if (h === 'werkblad' || h.startsWith('werkblad/')) werkblad(h.slice(9));
     else if (h === 'examenroute' || h.startsWith('examenroute/')) examenroute(h.slice(12));
+    else if (h === 'nakijkhulp' || h.startsWith('nakijkhulp/')) nakijkhulp(h.slice(11));
     else if (h === 'over') over();
     else home();
     window.scrollTo(0, 0);
