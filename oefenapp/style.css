@@ -767,6 +767,7 @@ body.presenteert .naar-boven { display: none; }
 .es-in { padding: 0 26px 24px; }
 .es-in h3 { color: var(--examen); font-size: 19px; margin: 22px 0 8px; }
 .es-ik { font: 700 24px "Space Grotesk", sans-serif; color: var(--examen); margin: 0; }
+.es-ken { margin-top: 28px; }
 .es-in ul { list-style: none; margin: 0; padding: 0; }
 .es-in label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 8px 10px; border-radius: 12px; cursor: pointer; font-size: 17px; line-height: 1.5; max-width: 56em; }
 .es-in label:hover { background: #f5f4f1; }

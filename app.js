@@ -1531,7 +1531,8 @@
     const SLEUTEL = 'evv-examenstof-' + EXAMENSTOF.jaar;
     let af = {};
     try { af = JSON.parse(localStorage.getItem(SLEUTEL)) || {}; } catch (e) { /* zonder opslag werkt het ook */ }
-    const D = EXAMENSTOF.delen.map((d) => { let n = 0; const b = d.blokken.map((x) => ({ naam: x.naam, punten: x.punten.map((p) => [`${d.slug}-${++n}`, p]) })); return { ...d, b, ids: b.flatMap((x) => x.punten.map(([id]) => id)) }; });
+    const D = EXAMENSTOF.delen.map((d) => { let n = 0; const b = d.blokken.map((x) => ({ naam: x.naam, punten: x.punten.map((p) => [`${d.slug}-${++n}`, p]) })); return { ...d, b, ids: [...b.flatMap((x) => x.punten.map(([id]) => id)), ...d.reken.map(([n]) => `${d.slug}-f-${n}`), ...d.woorden.map((w) => `${d.slug}-w-${w}`)] }; });
+    const vink = (id, tekst) => `<li><label><input type="checkbox" data-id="${esc(id)}"${af[id] ? ' checked' : ''}><span>${tekst}</span></label></li>`;
     const klaar = (d) => d.ids.filter((id) => af[id]).length;
     const alle = D.reduce((s, d) => s + d.ids.length, 0);
     const bron = `<a href="${EXAMENSTOF.bron}" target="_blank" rel="noopener">syllabus economie vmbo ${EXAMENSTOF.jaar} ↗</a>`;
@@ -1552,9 +1553,10 @@
           <div class="es-in">
             <p class="es-ik">Ik kan …</p>
             ${d.b.map((x) => `<h3>${esc(x.naam)}</h3><ul>${x.punten.map(([id, p]) => `<li><label><input type="checkbox" data-id="${id}"${af[id] ? ' checked' : ''}><span>${esc(p)}</span></label></li>`).join('')}</ul>`).join('')}
-            <div class="es-reken"><h3>Zo reken je het uit</h3><dl>${d.reken.map(([n, f]) => `<div><dt>${esc(n)}</dt><dd>${esc(f)}</dd></div>`).join('')}</dl></div>
-            <h3>Belangrijke woorden</h3>
-            <p class="es-woorden">${d.woorden.map((w) => `<a class="tag" href="#/begrippen/${bgSlug(w)}">${esc(w)}</a>`).join('')}</p>
+            <p class="es-ik es-ken">Ik ken …</p>
+            <div class="es-reken"><h3>Formules</h3><ul>${d.reken.map(([n, f]) => vink(`${d.slug}-f-${n}`, `<b>${esc(n)}</b><br>${esc(f)}`)).join('')}</ul></div>
+            <h3>Begrippen</h3>
+            <ul>${d.woorden.map((w) => vink(`${d.slug}-w-${w}`, `<b>${esc(w)}</b><br>${esc((BEGRIPPEN.find((b) => b.woord === w) || { uitleg: '' }).uitleg)}`)).join('')}</ul>
             <p class="es-oefen"><a href="#/flashcards/examen-${d.slug}">Leer deze woorden met flashcards →</a></p>
             <h3>Oefenen</h3>
             <p class="es-oefen">${d.oefen.map(([h, n]) => `<a href="${h}">${esc(n)} →</a>`).join('')}</p>

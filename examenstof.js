@@ -41,7 +41,7 @@ const EXAMENSTOF = {
           'vertellen waar je hulp krijgt, zoals bij het Nibud en de Consumentenbond'] },
       ],
       reken: [['Kredietkosten', 'alles wat je terugbetaalt − het geleende bedrag'], ['Reserveren per maand', '(aanschafprijs − restwaarde) : aantal maanden'], ['Kosten per kilometer', 'totale kosten : aantal kilometers']],
-      woorden: ['Behoefte', 'Goederen', 'Diensten', 'Keurmerk', 'Marketingmix', 'Ruilmiddel', 'Chartaal geld', 'Giraal geld', 'Rood staan', 'Rente', 'Kredietkosten', 'Hypotheek', 'Huurkoop', 'Koop op afbetaling', 'Vaste lasten', 'Begroting'],
+      woorden: ['Behoefte', 'Goederen', 'Diensten', 'Keurmerk', 'Marketingmix', 'Ruilmiddel', 'Chartaal geld', 'Giraal geld', 'Rood staan', 'Rente', 'Kredietkosten', 'Hypotheek', 'Huurkoop', 'Koop op afbetaling', 'Vaste lasten', 'Begroting', 'Persoonlijke lening', 'Doorlopend krediet', 'Leasen', 'Reserveren', 'Incidentele uitgaven', 'Samengestelde rente', 'Gebruiksgoed', 'Nibud'],
       oefen: [['#/oefenexamen/consumeren', 'Oefenexamenvragen'], ['#/rekentrainer/budget', 'Reken met je budget'], ['#/rekentrainer/sparen-lenen', 'Reken met sparen en lenen'], ['#/begrippenquiz/geld-schulden', 'Quiz: geld en schulden'], ['#/begrippenquiz/consumeren', 'Quiz: consumeren']] },
     { slug: 'produceren', naam: 'Werken, produceren en ondernemen', code: 'K/5A', kort: 'Winst, bedrijven, arbeidsmarkt en werkloosheid',
       blokken: [
@@ -79,7 +79,7 @@ const EXAMENSTOF = {
           'maatregelen tegen werkloosheid uitleggen, zoals lagere belastingen, loonkostensubsidie, scholing en loonmatiging'] },
       ],
       reken: [['Omzet', 'afzet × verkoopprijs zonder btw'], ['Brutowinst', 'omzet − inkoopwaarde'], ['Nettowinst', 'brutowinst − bedrijfskosten'], ['Marktaandeel', 'afzet van het bedrijf : totale afzet × 100'], ['Prijs met 21% btw', 'prijs zonder btw × 1,21'], ['Prijs zonder 21% btw', 'prijs met btw : 1,21'], ['Arbeidsproductiviteit', 'productie : aantal werkenden (per uur, dag of jaar)']],
-      woorden: ['Afzet', 'Omzet', 'Brutowinst', 'Nettowinst', 'Vaste kosten', 'Kartel', 'Primaire sector', 'Economische groei', 'Recessie', 'Vacature', 'Conjuncturele werkloosheid', 'Structurele werkloosheid', 'Loonkostensubsidie'],
+      woorden: ['Afzet', 'Omzet', 'Brutowinst', 'Nettowinst', 'Vaste kosten', 'Kartel', 'Primaire sector', 'Economische groei', 'Recessie', 'Vacature', 'Conjuncturele werkloosheid', 'Structurele werkloosheid', 'Loonkostensubsidie', 'Variabele kosten', 'Marktaandeel', 'Afschrijving', 'Arbeidsproductiviteit', 'Eenmanszaak', 'Bv', 'Krappe arbeidsmarkt', 'Seizoenwerkloosheid', 'Frictiewerkloosheid', 'Welzijn'],
       oefen: [['#/oefenexamen/produceren', 'Oefenexamenvragen'], ['#/rekentrainer/productie', 'Reken met kosten en productie'], ['#/rekentrainer/winst', 'Reken met omzet, kosten en winst'], ['#/rekentrainer/btw', 'Reken met btw'], ['#/begrippenquiz/ondernemen', 'Quiz: ondernemen']] },
     { slug: 'overheid', naam: 'De overheid', code: 'K/6', kort: 'Taken, belastingen en sociale zekerheid',
       blokken: [
@@ -103,7 +103,7 @@ const EXAMENSTOF = {
           'uitleggen waarom vergrijzing de kosten laat stijgen, en hoe de overheid kan bezuinigen'] },
       ],
       reken: [['Deel accijns', 'accijns : prijs × 100']],
-      woorden: ['Directe belasting', 'Indirecte belasting', 'Accijns', 'Btw', 'Subsidie', 'Loonstrook', 'Sociale zekerheid', 'Volksverzekering', 'Werknemersverzekering', 'Sociale voorziening', 'Vergrijzing'],
+      woorden: ['Directe belasting', 'Indirecte belasting', 'Accijns', 'Btw', 'Subsidie', 'Loonstrook', 'Sociale zekerheid', 'Volksverzekering', 'Werknemersverzekering', 'Sociale voorziening', 'Vergrijzing', 'Collectief goed', 'Loonheffing', 'Miljoenennota', 'Motorrijtuigenbelasting', 'Onroerendezaakbelasting', 'CBS', 'CPB', 'AOW', 'Bijstand'],
       oefen: [['#/oefenexamen/overheid', 'Oefenexamenvragen'], ['#/begrippenquiz/overheid', 'Quiz: overheid'], ['#/rekentrainer/loon', 'Reken met loon']] },
     { slug: 'internationaal', naam: 'Internationale handel en ontwikkeling', code: 'K/7', kort: 'Import, export, de euro en arme en rijke landen',
       blokken: [
@@ -130,7 +130,7 @@ const EXAMENSTOF = {
           'vertellen wat de Wereldbank, het IMF en de Wereldhandelsorganisatie doen'] },
       ],
       reken: [['Van euro naar vreemd geld', 'bedrag in euro × koers'], ['Van vreemd geld naar euro', 'bedrag : koers'], ['Inkomen per hoofd', 'nationaal inkomen : aantal inwoners'], ['Exportquote', 'exportwaarde : nationaal inkomen × 100'], ['Importquote', 'importwaarde : nationaal inkomen × 100'], ['Dekkingsgraad', 'exportwaarde : importwaarde × 100']],
-      woorden: ['Import', 'Export', 'Doorvoer', 'Wisselkoers', 'Protectionisme', 'Invoerrecht', 'Europese Unie', 'Eurozone', 'Vrij verkeer', 'Europese Centrale Bank', 'Ontwikkelingsland', 'Monocultuur', 'Noodhulp', 'Structurele hulp'],
+      woorden: ['Import', 'Export', 'Doorvoer', 'Wisselkoers', 'Protectionisme', 'Invoerrecht', 'Europese Unie', 'Eurozone', 'Vrij verkeer', 'Europese Centrale Bank', 'Ontwikkelingsland', 'Monocultuur', 'Noodhulp', 'Structurele hulp', 'Vrijhandel', 'Invoerquotum', 'Wederuitvoer', 'Globalisering', 'Exportquote', 'Vicieuze cirkel', 'Microkrediet', 'Gebonden hulp', 'IMF'],
       oefen: [['#/oefenexamen/internationaal', 'Oefenexamenvragen'], ['#/rekentrainer/landen', 'Reken met overheid en buitenland'], ['#/rekentrainer/wisselkoersen', 'Reken met wisselkoersen'], ['#/begrippenquiz/internationale-handel', 'Quiz: internationale handel']] },
     { slug: 'verrijking', naam: 'Verrijkingsstof', code: 'V/1', kort: 'Staatsschuld, inflatie, markten en inkomensverschillen. Alleen voor GL en TL',
       blokken: [
@@ -161,7 +161,7 @@ const EXAMENSTOF = {
           'het verschil uitleggen tussen de Nederlandse economie, een volledig vrije economie en een planeconomie'] },
       ],
       reken: [['Indexcijfer', 'nieuw jaar : basisjaar × 100'], ['Ongewogen gemiddeld indexcijfer', 'alle indexcijfers optellen : aantal'], ['Gewogen gemiddeld indexcijfer', '(indexcijfer × gewicht), alles optellen : som van de gewichten'], ['Koopkracht (ongeveer)', 'loonstijging in % − inflatie in %'], ['Staatsschuldquote', 'staatsschuld : bbp × 100']],
-      woorden: ['Bbp', 'Draagkrachtbeginsel', 'Profijtbeginsel', 'Progressieve belasting', 'Nivelleren', 'Inflatie', 'CPI', 'Indexcijfer', 'Vraag', 'Aanbod', 'Evenwichtsprijs', 'Monopolie', 'Oligopolie'],
+      woorden: ['Bbp', 'Draagkrachtbeginsel', 'Profijtbeginsel', 'Progressieve belasting', 'Nivelleren', 'Inflatie', 'CPI', 'Indexcijfer', 'Vraag', 'Aanbod', 'Evenwichtsprijs', 'Monopolie', 'Oligopolie', 'Begrotingstekort', 'Staatsschuld', 'Proportionele belasting', 'Denivelleren', 'Heffingskorting', 'Belastingontduiking', 'Koopkracht', 'Maximumprijs', 'Volkomen concurrentie', 'Monopolistische concurrentie'],
       oefen: [['#/oefenexamen/verrijking', 'Oefenexamenvragen'], ['#/rekentrainer/indexcijfers', 'Reken met indexcijfers'], ['#/begrippenquiz/markt-prijs', 'Quiz: markt en prijs']] },
     { slug: 'vaardigheden', naam: 'Vaardigheden', code: 'K/3 en V/3', kort: 'Rekenen, grafieken en een goed antwoord geven',
       blokken: [
