@@ -30,7 +30,7 @@ const PRODUCTEN = {
   tosti: { naam: "Tosti's", zin: "tosti's", wil: 'een tosti', een: 'tosti', meer: "tosti's", wat: "tosti's", inkoop: 2, vanaf: 4, weer: { zon: 0.25, wolk: 0.25, regen: 0.25 } },
 };
 
-/* Per klas: startgeld, wat er meedoet en welke som op welke dag komt. */
+/* Per klas: startgeld, wat er meedoet en welke sommen er komen: de eerste vijf op dag 1-5, de rest op dag 6-10. De volgorde daarbinnen wisselt per spel. */
 const NIVEAUS = {
   2: { naam: 'Klas 2', start: 100, sommen: ['omzet', 'kosten', 'winst', 'omzet', 'winst', 'kosten', 'winst', 'omzet', 'winst', 'winst'] },
   bk: { naam: 'Klas 3-4 bk', start: 100, markt: true, sommen: ['omzet', 'inkoopwaarde', 'brutowinst', 'bedrijfskosten', 'nettowinst', 'marktaandeel', 'brutowinst', 'nettowinst', 'marktaandeel', 'nettowinst'] },
@@ -42,6 +42,15 @@ function schud(lijst, kans) {
   const a = lijst.slice();
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(kans() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
+}
+
+/* Schudt de eerste en de tweede helft apart, zonder twee dagen achter elkaar dezelfde soort som. */
+function maakSommen(kans = Math.random, niveau = '2') {
+  const alle = NIVEAUS[niveau].sommen, soort = (x) => x.replace('2', '');
+  for (;;) {
+    const a = [...schud(alle.slice(0, 5), kans), ...schud(alle.slice(5), kans)];
+    if (a.every((x, i) => !i || soort(x) !== soort(a[i - 1]))) return a;
+  }
 }
 
 /* Tien dagen: dag 1 bewolkt en dag 2 zonnig zonder nieuws, daarna wisselend. Altijd 3 keer zon, 4 keer bewolkt en 3 keer regen. */

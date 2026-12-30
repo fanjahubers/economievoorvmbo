@@ -26,7 +26,7 @@ function start() {
     ${r ? `<p class="kop"><b>Jouw record: ${euro(r)}</b></p>` : ''}<button id="ga">Start</button>`);
   vak.querySelectorAll('[data-k]').forEach((k) => { k.onclick = () => { klas = k.dataset.k; zet(KLAS, klas); start(); $(`[data-k="${klas}"]`).focus(); }; });
   $('#ga').onclick = () => {
-    s = { n, dag: 0, kas: n.start, dagen: maakDagen(Math.random, klas), extras: [], product: 'limonade', bekers: 30, wens: 30, prijs: n.markt ? 2.5 : 2, verslag: [], fouten: new Set(), ineens: 0, geleend: false };
+    s = { n, dag: 0, kas: n.start, dagen: maakDagen(Math.random, klas), sommen: maakSommen(Math.random, klas), extras: [], product: 'limonade', bekers: 30, wens: 30, prijs: n.markt ? 2.5 : 2, verslag: [], fouten: new Set(), ineens: 0, geleend: false };
     kies();
   };
 }
@@ -126,7 +126,7 @@ const plus = (lijst) => lijst.map((x) => euro(x[1])).join(' + ');
 
 function som(u) {
   const w = waarvan(u);
-  let soort = s.n.sommen[s.dag];
+  let soort = s.sommen[s.dag];
   const winst = s.n.markt ? 'nettowinst' : 'winst', verlies = s.n.markt ? 'nettoverlies' : 'verlies';
   if (soort === 'winst' && u.winst === 0) soort = 'kosten';
   if (/^brutowinst/.test(soort) && u.brutowinst <= 0) soort = 'inkoopwaarde';
