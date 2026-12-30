@@ -194,7 +194,7 @@ function tip() {
   const som = (f) => s.verslag.reduce((n, u) => n + f(u), 0), over = som((u) => u.over), op = s.verslag.filter((u) => u.uitverkocht).length;
   const nat = s.verslag.filter((u, i) => s.dagen[i].weer === 'regen' && i >= PRODUCTEN.choco.vanaf && u.product === 'limonade').length;
   if (nat >= 2) return 'Je verkocht limonade in de regen. Wat zouden mensen dan liever willen?';
-  if (over >= 40) return `Je gooide ${over} ${s.verslag.some((u) => u.over && u.product === 'tosti') ? 'producten' : 'bekers'} weg. Dat kostte ${euro(som((u) => u.weg))}. Koop op rustige dagen minder in.`;
+  if (over >= 4 * s.verslag.length) return `Je gooide ${over} ${s.verslag.some((u) => u.over && u.product === 'tosti') ? 'producten' : 'bekers'} weg. Dat kostte ${euro(som((u) => u.weg))}. Koop op rustige dagen minder in.`;
   const wegloop = s.verslag.filter((u) => u.gemist && !u.uitverkocht).length;
   if (wegloop >= 3) return `Op ${wegloop} dagen kon je de drukte niet aan. Reken uit of een hulp dan meer oplevert dan het loon.`;
   if (op >= 4) return `Je was ${op} dagen uitverkocht. Koop dan meer in of vraag een hogere prijs.`;
@@ -207,15 +207,27 @@ function einde(platzak) {
   if (record) bewaar(winst);
   /* Winst en verlies op dezelfde schaal: 80 pixels omhoog, 40 omlaag. */
   const top = Math.max(1, ...s.verslag.map((u) => Math.max(u.winst, -u.winst * 2)));
-  const f = [...s.fouten];
+  const f = [...s.fouten], lastig = f.join(' en ').replace(/ en (?=.* en )/g, ', '), dagen = s.verslag.length, soort = winst < 0 ? 'verlies' : s.n.markt ? 'nettowinst' : 'winst';
+  /* Geen naam erin: de docent ziet aan de afzender van wie het is. */
+  const uitslag = [`Mijn kraam, ${s.n.naam}`, `${euro(Math.abs(winst))} ${soort} in ${dagen} ${dagen === 1 ? 'dag' : 'dagen'}${platzak ? ' (geld op)' : ''}`, `Sommen in één keer goed: ${s.ineens} van de ${dagen}`, ...(f.length ? [`Nog lastig: ${lastig}`] : []), 'https://economievoorvmbo.nl/mijn-kraam/'].join('\n').replace(/\u00a0/g, ' ');
   toon(`${wereld(platzak ? 'regen' : 'zon', s.extras, '', platzak, false, s.product)}
     <h1>${platzak ? 'Je geld is op' : record ? 'Nieuw record!' : 'Klaar!'}</h1>
-    <p class="groot ${winst < 0 ? 'fout' : 'goed'}">${euro(Math.abs(winst))} ${winst < 0 ? 'verlies' : s.n.markt ? 'nettowinst' : 'winst'}</p>
+    <p class="groot ${winst < 0 ? 'fout' : 'goed'}">${euro(Math.abs(winst))} ${soort}</p>
     ${krediet ? `<p>Je lening kostte je ${euro(krediet)} aan kredietkosten. Die zijn er al af.</p>` : ''}<p>${oud && !record ? `Jouw record is ${euro(oud)}. ` : ''}Je rekende ${s.ineens} van de ${s.verslag.length} ${s.verslag.length === 1 ? 'som' : 'sommen'} in één keer goed.</p>
     <div class="kaart"><h2>${s.n.markt ? 'Nettowinst' : 'Winst'} per dag</h2><div class="staven">${s.verslag.map((u, i) => `<div class="staaf" role="img" aria-label="Dag ${i + 1}: ${euro(Math.abs(u.winst))} ${u.winst < 0 ? 'verlies' : 'winst'}">${u.winst < 0 ? `<span></span><i class="min" style="height:${Math.max(3, -u.winst / top * 80)}px"></i>` : `<i style="height:${Math.max(3, u.winst / top * 80)}px"></i><span></span>`}<span>${i + 1}</span></div>`).join('')}</div><p>${tip()}</p></div>
-    ${f.length ? `<p>Nog lastig: ${f.join(' en ').replace(/ en (?=.* en )/, ', ')}. <a href="https://economievoorvmbo.nl/?leerling&niveau=${klas}#/rekentrainer/${s.fouten.size > 1 || !{ btw: 1, marktaandeel: 1 }[f[0]] ? 'winst' : f[0] === 'btw' ? 'btw' : 'productie'}" target="_blank" rel="noopener">Oefen dit in de economietrainer</a></p>` : ''}
-    <button id="weer">Speel opnieuw</button>`);
+    ${f.length ? `<p>Nog lastig: ${lastig}. <a href="https://economievoorvmbo.nl/?leerling&niveau=${klas}#/rekentrainer/${s.fouten.size > 1 || !{ btw: 1, marktaandeel: 1 }[f[0]] ? 'winst' : f[0] === 'btw' ? 'btw' : 'productie'}" target="_blank" rel="noopener">Oefen dit in de economietrainer</a></p>` : ''}
+    <button id="weer">Speel opnieuw</button><button id="deel" class="wit">Deel je uitslag</button>`);
   $('#weer').onclick = start;
+  $('#deel').onclick = () => deel(uitslag);
+}
+
+/* In de app opent de app het deelmenu, op de website de browser. Kan dat niet, dan wordt de tekst gekopieerd. */
+async function deel(tekst) {
+  const app = window.webkit?.messageHandlers?.deel;
+  if (app) return app.postMessage(tekst);
+  if (navigator.share) return navigator.share({ text: tekst }).catch(() => {});
+  try { await navigator.clipboard.writeText(tekst); $('#deel').textContent = 'Gekopieerd. Plak het in je bericht.'; }
+  catch { $('#deel').textContent = 'Delen lukt niet. Maak een schermafdruk.'; }
 }
 
 start();

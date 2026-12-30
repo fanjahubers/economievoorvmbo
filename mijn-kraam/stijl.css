@@ -53,3 +53,6 @@ form { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
 .klassen button:disabled { opacity: .4; }
 #krap { font-size: 15px; font-weight: 600; color: var(--roze); }
 #krap:empty { display: none; }
+/* iPad rechtop: alles groter, zodat het scherm gevuld is. */
+@media (min-width: 760px) and (min-height: 1100px) { main { zoom: 1.1; } }
+@media (min-width: 900px) and (min-height: 1300px) { main { zoom: 1.3; } }
