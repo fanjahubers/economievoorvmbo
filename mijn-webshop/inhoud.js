@@ -71,14 +71,14 @@ const GEBEURTENISSEN = [
       { k: 'Je prijs iets verhogen', u: 'Klanten betalen meer. Niet iedereen is blij.', g: 50, s: -2 },
       { k: 'Je prijs gelijk houden', u: 'Je verdient minder, maar klanten merken niets.', g: -50, s: 1 }],
     zit: 'Een land of de EU beschermt zo de eigen bedrijven. Dat heet protectionisme.',
-    bk: { v: 'Waarom vraagt een land invoerrecht op buitenlandse schoenen?', a: 'Om eigen bedrijven te beschermen', o: ['Om schoenen goedkoper te maken', 'Om meer te kunnen exporteren'], u: 'Buitenlandse schoenen worden duurder. Eigen bedrijven verkopen dan makkelijker.' },
+    bk: { v: 'Het invoerrecht op schoenen gaat omhoog. Wat merk je daar meestal van in de winkel?', a: 'De schoenen worden duurder', o: ['De schoenen worden goedkoper', 'Er is geen btw meer'], u: 'De winkel betaalt meer voor de schoenen en rekent dat vaak door in de prijs.' },
     gt: { v: 'Met 10% invoerrecht kost een bestelling € 660. Met 20% is dat € 720. Hoeveel procent duurder is de bestelling?', a: 9.1, n: 1, e: '%', u: '€ 60 : € 660 × 100 = 9,1%' } },
   { id: 'vrij', als: (s) => s.recht > 0, recht: 0, beeld: 'schip', ballon: 'Dat scheelt!', wie: 1, titel: 'Een nieuwe handelsafspraak', tekst: 'De EU maakt een afspraak met meer landen. Het invoerrecht verdwijnt voor de rest van het spel. Wat doe je?',
     keuzes: [
       { k: 'Je prijs verlagen', u: 'Klanten vertellen het door.', g: -40, s: 3 },
       { k: 'Je prijs gelijk houden', u: 'Je houdt per stuk wat meer over.', g: 40, s: 0 }],
     zit: 'Handelen zonder invoerrecht en andere drempels heet vrijhandel. In het echt duurt zo’n afspraak vaak jaren.',
-    bk: { v: 'Wat is vrijhandel?', a: 'Handel zonder drempels, zoals invoerrecht', o: ['Handel waarbij alles gratis is', 'Handel alleen in eigen land'], u: 'Landen maken het elkaar makkelijk om te handelen.' },
+    bk: { v: 'Je koopt petten in Duitsland. Hoeveel invoerrecht betaal je?', a: 'Niets', o: ['10%', '20%'], u: 'Duitsland zit ook in de EU. Binnen de EU betaal je geen invoerrecht.' },
     gt: { v: 'Een rugzak kost met 10% invoerrecht € 22. Hoeveel kost hij zonder invoerrecht?', a: 20, e: '€', u: '€ 22 is 110%. € 22 : 110 × 100 = € 20' } },
   { id: 'retour', beeld: 'doos', ballon: 'Past niet…', wie: 1, titel: 'Pakjes komen terug', tekst: 'Sommige klanten sturen hun bestelling terug. Wat doe je?',
     keuzes: [

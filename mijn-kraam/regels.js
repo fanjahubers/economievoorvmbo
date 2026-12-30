@@ -32,9 +32,9 @@ const PRODUCTEN = {
 
 /* Per klas: startgeld, wat er meedoet en welke sommen er komen: de eerste vijf op dag 1-5, de rest op dag 6-10. De volgorde daarbinnen wisselt per spel. */
 const NIVEAUS = {
-  2: { naam: 'Klas 2', start: 100, sommen: ['omzet', 'kosten', 'winst', 'omzet', 'winst', 'kosten', 'winst', 'omzet', 'winst', 'winst'] },
-  bk: { naam: 'Klas 3-4 bk', start: 100, markt: true, sommen: ['omzet', 'inkoopwaarde', 'brutowinst', 'bedrijfskosten', 'nettowinst', 'marktaandeel', 'brutowinst', 'nettowinst', 'marktaandeel', 'nettowinst'] },
-  gt: { naam: 'Klas 3-4 gt', start: 50, markt: true, btw: true, sommen: ['omzet', 'brutowinst', 'bedrijfskosten', 'marktaandeel', 'nettowinst', 'btw', 'brutowinst2', 'marktaandeel', 'nettowinst2', 'nettowinst2'] },
+  2: { naam: 'Vmbo klas 2', start: 100, sommen: ['omzet', 'kosten', 'winst', 'omzet', 'winst', 'kosten', 'winst', 'omzet', 'winst', 'winst'] },
+  bk: { naam: 'Vmbo klas 3-4 bk', start: 100, markt: true, sommen: ['omzet', 'inkoopwaarde', 'brutowinst', 'bedrijfskosten', 'nettowinst', 'omzet', 'brutowinst', 'nettowinst', 'bedrijfskosten', 'nettowinst'] },
+  gt: { naam: 'Vmbo klas 3-4 gt', start: 50, markt: true, btw: true, sommen: ['omzet', 'brutowinst', 'bedrijfskosten', 'marktaandeel', 'nettowinst', 'btw', 'brutowinst2', 'marktaandeel', 'nettowinst2', 'nettowinst2'] },
 };
 const cent = (n) => Math.round(n * 100) / 100;
 

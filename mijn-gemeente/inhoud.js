@@ -87,7 +87,7 @@ const GEBEURTENISSEN = [
       { k: 'Ja, maar met bomen en een eigen weg', u: 'Je houdt minder geld over, maar de buurt heeft er minder last van.', g: 0.2, m: [2, 2, -1, 4] },
       { k: 'Nee, bedankt', u: 'Het blijft rustig. De banen gaan naar een andere gemeente.', g: 0, m: [-2, 1, 5, -6] }],
     zit: 'Lawaai of vervuiling waar anderen last van hebben, heet een extern effect.',
-    bk: { v: 'De buurt heeft last van de vrachtwagens. Hoe heet dat?', a: 'Een extern effect', o: ['Een subsidie', 'Een collectief goed'], u: 'Een gevolg voor anderen dat niet in de prijs zit, heet een extern effect.' },
+    bk: { v: 'Het bedrijf maakt een product. Welk nadeel zit niet in de prijs?', a: 'Het lawaai voor de buurt', o: ['Het loon van het personeel', 'De huur van het gebouw'], u: 'Loon en huur betaalt het bedrijf zelf. Van het lawaai heeft de buurt last.' },
     gt: { v: 'Er zijn 400 werklozen. Het bedrijf neemt er 60 aan. Met hoeveel procent daalt het aantal werklozen?', a: 15, e: '%', u: '60 : 400 × 100 = 15%' } },
   { nr: 8, beeld: 'afval', ballon: 'Dat is mis', wie: 3, titel: 'Afval naast de bakken', tekst: 'In het centrum ligt steeds meer afval op straat. Wat doe je?',
     keuzes: [

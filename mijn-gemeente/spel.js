@@ -53,7 +53,7 @@ function start() {
   const r = record(), af = gelukt();
   toon(`${TERUG}${tafereel('gemeentehuis', 'Ik heb een plan!', null)}<h1>Mijn gemeente</h1>
     <p>${ik.naam ? `Hoi ${ik.naam}! ` : ''}Je bent de nieuwe wethouder en gaat over het geld. Maak in vier jaar je belofte waar.</p>
-    <div class="klassen" role="group" aria-label="Kies je niveau">${['bk', 'gt'].map((k) => `<button data-k="${k}" aria-pressed="${k === niveau}">${k === 'bk' ? 'Klas 3-4 bk' : 'Klas 3-4 gt'}</button>`).join('')}</div>
+    <div class="klassen" role="group" aria-label="Kies je niveau">${['bk', 'gt'].map((k) => `<button data-k="${k}" aria-pressed="${k === niveau}">${k === 'bk' ? 'Vmbo klas 3-4 bk' : 'Vmbo klas 3-4 gt'}</button>`).join('')}</div>
     ${r ? `<p class="kop"><b>Jouw record: een ${komma(r)}</b></p>` : ''}<h2>Kies je belofte</h2>
     <div class="dromen">${Object.entries(BELOFTES).map(([k, b]) => `<button class="droom" data-d="${k}" aria-pressed="${k === belofte}">${kaartje(k)}<span>${b.titel}${af.includes(k) ? '<small class="af">Waargemaakt</small>' : ''}</span></button>`).join('')}</div>
     <div class="knoppen"><button id="ga"${belofte ? '' : ' disabled'}>Start</button><button id="uitleg" class="tekstknop">Hoe werkt het?</button></div>`);
@@ -184,7 +184,7 @@ function einde() {
   if (nieuw) zet(`mijn-gemeente-record-${niveau}`, c);
   if (win) zet(`mijn-gemeente-beloftes-${niveau}`, [...new Set([...gelukt(), s.belofte])].join(','));
   const af = gelukt(), over = Object.keys(BELOFTES).filter((k) => !af.includes(k));
-  const uitslag = [`Mijn gemeente, klas 3-4 ${s.niveau}`, `Cijfer van mijn inwoners: ${komma(c)}`, `Belofte: ${b.titel.toLowerCase()}, ${win ? 'waargemaakt' : 'nog niet waargemaakt'}`, `Jaren gehaald: ${jaren} van de 4`].join('\n');
+  const uitslag = [`Mijn gemeente, vmbo klas 3-4 ${s.niveau}`, `Cijfer van mijn inwoners: ${komma(c)}`, `Belofte: ${b.titel.toLowerCase()}, ${win ? 'waargemaakt' : 'nog niet waargemaakt'}`, `Jaren gehaald: ${jaren} van de 4`].join('\n');
   toon(`${gemeente(s)}<h1>${ik.naam ? `${ik.naam}, je` : 'Je'} inwoners geven je een</h1><p class="cijfer">${komma(c)}</p>
     ${nieuw ? '<p class="kop goed"><b>Nieuw record!</b></p>' : `<p class="kop"><b>Jouw record: een ${komma(oud)}</b></p>`}${mensen(s.m)}
     <p>${win ? `<b class="goed">Je belofte is waargemaakt.</b> ${b.gelukt}` : `<b>Je belofte is nog niet gelukt.</b> Je miste nog ${b.doel - s.punten} ${b.doel - s.punten === 1 ? 'punt' : 'punten'} voor ${b.titel.toLowerCase()}.`} Je haalde ${jaren} van de 4 jaren en had ${s.goed} van de ${s.vragen} vragen goed.</p>

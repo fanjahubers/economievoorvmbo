@@ -55,7 +55,7 @@ function start() {
   const r = record(), af = gehaald(), w = wereld(), totaal = Object.keys(LANDEN).length - 1;
   toon(`${TERUG}${tafereel('laptop', 'Mijn webshop is open!', null)}<h1>Mijn webshop</h1>
     <p>${ik.naam ? `Hoi ${ik.naam}! ` : ''}Je hebt € 1.000 en koopt spullen in, dichtbij of ver weg. Haal je doel in zes bestellingen.</p>
-    <div class="klassen" role="group" aria-label="Kies je niveau">${['bk', 'gt'].map((k) => `<button data-k="${k}" aria-pressed="${k === niveau}">${k === 'bk' ? 'Klas 3-4 bk' : 'Klas 3-4 gt'}</button>`).join('')}</div>
+    <div class="klassen" role="group" aria-label="Kies je niveau">${['bk', 'gt'].map((k) => `<button data-k="${k}" aria-pressed="${k === niveau}">${k === 'bk' ? 'Vmbo klas 3-4 bk' : 'Vmbo klas 3-4 gt'}</button>`).join('')}</div>
     ${r !== null ? `<p class="kop"><b>Jouw record: ${euro(Number(r))} winst</b></p>` : ''}
     <h2>Wat verkoop je?</h2><div class="drieknop" role="group" aria-label="Wat verkoop je?">${Object.entries(PRODUCTEN).map(([k, p]) => `<button class="waar" data-p="${k}" aria-pressed="${k === product}">${plaatje(k)}<span>${k === 'hoesje' ? 'Hoesjes' : p.naam}</span></button>`).join('')}</div>
     <h2>Kies je doel</h2>
@@ -209,7 +209,7 @@ function einde() {
   if (win) erbij(`mijn-webshop-doelen-${niveau}`, DOELEN, [s.doel]);
   erbij('mijn-webshop-landen', LANDEN, s.landen);
   const af = gehaald(), hier = wereld();
-  const uitslag = [`Mijn webshop, klas 3-4 ${s.niveau}`, `Winst: ${euro(w)}`, `Sterren: ${sterren(s.st)}`, `Doel: ${b.titel.toLowerCase()}, ${win ? 'gehaald' : 'nog niet gehaald'}`, `Landen: ${s.landen.length}`].join('\n');
+  const uitslag = [`Mijn webshop, vmbo klas 3-4 ${s.niveau}`, `Winst: ${euro(w)}`, `Sterren: ${sterren(s.st)}`, `Doel: ${b.titel.toLowerCase()}, ${win ? 'gehaald' : 'nog niet gehaald'}`, `Landen: ${s.landen.length}`].join('\n');
   toon(`${wereldkaart(hier)}<h1>${ik.naam ? `${ik.naam}, je` : 'Je'} winst is</h1><p class="cijfer">${euro(w)}</p>
     ${nieuw ? '<p class="kop goed"><b>Nieuw record!</b></p>' : `<p class="kop"><b>Jouw record: ${euro(Number(oud))} winst</b></p>`}
     <p>${win ? `<b class="goed">Je doel is gehaald.</b> ${b.gelukt}` : `<b>Je doel is nog niet gelukt.</b> Je miste nog ${s.doel === 'grens' ? `${nog} ${nog === 1 ? 'land' : 'landen'}` : `${nog} keer`} voor ${b.titel.toLowerCase()}.`} Je webshop heeft ${sterren(s.st)} sterren. Je haalde ${keren} van de 6 bestellingen en had ${s.goed} van de ${s.vragen} vragen goed.</p>

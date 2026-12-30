@@ -283,7 +283,7 @@ function einde(platzak) {
   const top = Math.max(1, ...s.verslag.map((u) => Math.max(u.winst, -u.winst * 2)));
   const f = [...s.fouten], lastig = f.join(' en ').replace(/ en (?=.* en )/g, ', '), dagen = s.verslag.length, soort = winst < 0 ? 'verlies' : s.n.markt ? 'nettowinst' : 'winst';
   /* Geen naam erin: de docent ziet aan de afzender van wie het is. */
-  const uitslag = [`Mijn kraam, ${s.n.naam}`, `${euro(Math.abs(winst))} ${soort} in ${dagen} ${dagen === 1 ? 'dag' : 'dagen'}${platzak ? ' (geld op)' : ''}`, `Sommen in één keer goed: ${s.ineens} van de ${dagen}`, ...(f.length ? [`Nog lastig: ${lastig}`] : []), 'https://economievoorvmbo.nl/mijn-kraam/'].join('\n').replace(/\u00a0/g, ' ');
+  const uitslag = [`Mijn kraam, ${s.n.naam.toLowerCase()}`, `${euro(Math.abs(winst))} ${soort} in ${dagen} ${dagen === 1 ? 'dag' : 'dagen'}${platzak ? ' (geld op)' : ''}`, `Sommen in één keer goed: ${s.ineens} van de ${dagen}`, ...(f.length ? [`Nog lastig: ${lastig}`] : []), 'https://economievoorvmbo.nl/mijn-kraam/'].join('\n').replace(/\u00a0/g, ' ');
   toon(`${wereld(platzak ? 'regen' : 'zon', s.extras, '', platzak, false, s.product)}
     <h1>${platzak ? 'Je geld is op' : record ? 'Nieuw record!' : 'Klaar!'}</h1>
     <p class="groot ${winst < 0 ? 'fout' : 'goed'}">${euro(Math.abs(winst))} ${soort}</p>

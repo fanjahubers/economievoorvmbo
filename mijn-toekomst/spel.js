@@ -53,7 +53,7 @@ vak.addEventListener('click', (e) => {
 function start() {
   toon(`${TERUG}${tafereel('school', 'Wat wil ik later?', 0, 'blij', 'Jij staat voor het mbo')}${GAMES ? '' : `<button id="figuur" class="wit">${haal(FIGUUR) ? 'Pas je figuurtje aan' : 'Maak je figuurtje'}</button>`}<h1>Mijn toekomst</h1>
     <p>${ik.naam ? `Hoi ${ik.naam}! ` : ''}Je bent 16 jaar en net klaar met het vmbo. Lukt het om je droom te halen voor je 26e?</p>
-    <div class="klassen" role="group" aria-label="Kies je niveau">${['bk', 'gt'].map((k) => `<button data-k="${k}" aria-pressed="${k === niveau}">${k === 'bk' ? 'Klas 3-4 bk' : 'Klas 3-4 gt'}</button>`).join('')}</div>
+    <div class="klassen" role="group" aria-label="Kies je niveau">${['bk', 'gt'].map((k) => `<button data-k="${k}" aria-pressed="${k === niveau}">${k === 'bk' ? 'Vmbo klas 3-4 bk' : 'Vmbo klas 3-4 gt'}</button>`).join('')}</div>
     <h2>Kies je droom</h2>
     <div class="dromen">${Object.entries(DROMEN).map(([k, d]) => `<button class="droom" data-d="${k}" aria-pressed="${k === droom}"><svg viewBox="210 50 180 142" aria-hidden="true"><rect x="210" y="50" width="180" height="142" fill="${LUCHT[Object.keys(DROMEN).indexOf(k)]}"/>${DING[k]()}</svg><span>${d.naam}<small>${euro(d.geld)} en ${d.rust} rust</small></span></button>`).join('')}</div>
     <div class="knoppen"><button id="ga"${droom ? '' : ' disabled'}>Start</button><button id="uitleg" class="tekstknop">Hoe werkt het?</button></div>`);
@@ -217,7 +217,7 @@ function levelUitslag(ok, ingehaald, kaart = '') {
 
 function einde() {
   const d = DROMEN[s.droom], win = gehaald(s), levels = s.doelen.filter(Boolean).length, top = belangrijk(s);
-  const uitslag = [`Mijn toekomst, klas 3-4 ${s.niveau}`, `Droom: ${d.naam.toLowerCase()}, ${win ? 'gehaald' : 'nog niet gehaald'}`, `Levels gehaald: ${levels} van de 5`, `Vragen goed: ${s.goed} van de ${s.vragen}`].join('\n');
+  const uitslag = [`Mijn toekomst, vmbo klas 3-4 ${s.niveau}`, `Droom: ${d.naam.toLowerCase()}, ${win ? 'gehaald' : 'nog niet gehaald'}`, `Levels gehaald: ${levels} van de 5`, `Vragen goed: ${s.goed} van de ${s.vragen}`].join('\n');
   toon(`${tafereel(s.droom, win ? 'Gelukt!' : 'Ik ben er bijna', 4, win ? 'blij' : 'neutraal')}<h1 class="${win ? 'goed' : ''}">${ik.naam ? `${ik.naam}, je` : 'Je'} ${win ? 'droom is gehaald!' : 'bent al een eind op weg'}</h1>
     <p>${win ? d.gelukt : `Voor ${d.naam.toLowerCase()} mis je nog ${mist(d)}.`} Je haalde ${levels} van de 5 levels en had ${s.goed} van de ${s.vragen} vragen goed.</p>${meters()}
     ${top.length ? `<div class="kaart"><h2>Deze keuzes telden het meest</h2><ol>${top.map((x) => `<li><b>${x.titel}:</b> ${x.keuze}${chips({ g: Math.round(x.g), r: x.r })}</li>`).join('')}</ol><p>Wat zou je de volgende keer anders doen?</p></div>` : ''}
