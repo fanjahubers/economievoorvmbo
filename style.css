@@ -793,6 +793,8 @@ body.presenteert .naar-boven { display: none; }
 .ox-keus b { font: 700 20px/1.25 "Space Grotesk", sans-serif; color: var(--examen); }
 .ox-keus span { font-size: 15px; }
 .ox-keus .ox-stand { font-weight: 600; font-size: 16px; color: var(--examen); margin-top: auto; padding-top: 6px; }
+.ox-keus.oe:hover { border-color: transparent; } .ox-keus.oe span { margin-bottom: 6px; }
+.ox-keus.oe a { padding: 7px 0; font-weight: 600; font-size: 16px; color: var(--examen); }
 .ox-keus.alles { background: var(--examen); color: #d9d9de; }
 .ox-keus.alles b { color: #fff; } .ox-keus.alles .ox-stand { color: var(--yellow); }
 .ox-keus.alles:hover, .ox-keus.alles:focus-visible { border-color: var(--yellow); }
