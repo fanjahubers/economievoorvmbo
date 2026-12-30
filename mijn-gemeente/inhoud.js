@@ -92,7 +92,7 @@ const GEBEURTENISSEN = [
   { nr: 8, beeld: 'afval', ballon: 'Dat is mis', wie: 3, titel: 'Afval naast de bakken', tekst: 'In het centrum ligt steeds meer afval op straat. Wat doe je?',
     keuzes: [
       { k: 'Vaker afval ophalen', u: 'De straten zijn schoon. Het kost € 0,4 miljoen.', g: -0.4, m: [1, 4, 5, 4] },
-      { k: 'Strenger controleren en boetes geven', u: 'Er ligt minder afval. De controle kost € 0,2 miljoen. Het geld van de boetes gaat naar het Rijk.', g: -0.2, m: [-3, 1, 4, 3] },
+      { k: 'Strenger controleren en boetes geven', u: 'Er ligt minder afval. De controle kost € 0,2 miljoen. Het geld van de boetes gaat vaak naar het Rijk.', g: -0.2, m: [-3, 1, 4, 3] },
       { k: 'Opruimen met scholen', u: 'De actie kost € 0,2 miljoen en is best gezellig.', g: -0.2, m: [2, 2, 2, 1] }],
     zit: 'De afvalstoffenheffing is er om het ophalen van afval te betalen. De gemeente mag er geen winst op maken.',
     bk: { v: 'Een gezin betaalt € 360 afvalstoffenheffing per jaar. Hoeveel is dat per maand?', a: 30, e: '€', u: '€ 360 : 12 = € 30' },
