@@ -31,18 +31,18 @@ const chip = (naam, n, tekst) => n ? `<span class="${n > 0 ? 'op' : 'neer'}">${n
 const chips = (g, sf) => g || sf ? `<div class="gevolg">${chip('Geld', g, euro(Math.abs(g)))}${chip('Sfeer', sf, Math.abs(sf))}</div>` : '';
 const REKENMACHINE = `<button id="machine" type="button" aria-label="Rekenmachine" title="Rekenmachine" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12v.1M12 12v.1M16 12v.1M8 17v.1M12 17v.1M16 17v.1"/></svg></button><div id="toetsen" hidden></div>`;
 
-/* Alleen in de app met meerdere games: terug naar het startscherm. */
-const GAMES = window.webkit?.messageHandlers?.deel ? '../index.html' : '';
-const TERUG = GAMES ? `<a class="terug" href="${GAMES}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>Alle games</a>` : '';
+/* Terug naar alle games: in de app naar het startscherm, op de website met het kruimelpad naar Oefenen. */
+const GAMES = window.webkit?.messageHandlers?.deel ? '../index.html' : '', ALLE = GAMES || '../?leerling#/';
+const TERUG = GAMES ? `<a class="terug" href="${GAMES}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>Alle games</a>` : `<nav class="kruimel" aria-label="Kruimelpad"><a href="${ALLE}">Oefenen</a><span aria-current="page">Mijn klassenfeest</span></nav>`;
 
 /* Halverwege opnieuw beginnen, met een controlevraag. */
 const OPNIEUW = `<button type="button" class="opnieuw" aria-label="Opnieuw beginnen" title="Opnieuw beginnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.5 10a7.5 7.5 0 1 1 -1 4.5"/></svg></button>`;
 vak.addEventListener('click', (e) => {
   if (!e.target.closest('.opnieuw')) return;
   const d = document.createElement('dialog');
-  d.innerHTML = `<h2>Opnieuw beginnen?</h2><p>Dit spel stopt dan.</p><button data-ja>Opnieuw beginnen</button><button class="wit">Verder spelen</button>${GAMES ? '<button class="tekstknop" data-games>Naar alle games</button>' : ''}`;
+  d.innerHTML = `<h2>Opnieuw beginnen?</h2><p>Dit spel stopt dan.</p><button data-ja>Opnieuw beginnen</button><button class="wit">Verder spelen</button><button class="tekstknop" data-games>Naar alle games</button>`;
   document.body.append(d);
-  d.onclick = (k) => { if (k.target.tagName !== 'BUTTON') return; d.close(); if (k.target.dataset.games !== undefined) location.href = GAMES; if (k.target.dataset.ja !== undefined) start(); };
+  d.onclick = (k) => { if (k.target.tagName !== 'BUTTON') return; d.close(); if (k.target.dataset.games !== undefined) location.href = ALLE; if (k.target.dataset.ja !== undefined) start(); };
   d.onclose = () => d.remove();
   d.showModal();
 });
@@ -151,7 +151,7 @@ function einde() {
   if (nieuw) zet('mijn-klassenfeest-record', s.sfeer);
   zet('mijn-klassenfeest-gezien', [...al, ...s.gehad].join(','));
   const uitslag = ['Mijn klassenfeest, vmbo klas 2', `Feest: ${FEESTEN[s.feest].naam}`, `Sfeer: ${s.sfeer} (doel ${DOEL})`, `Slim gekocht: ${s.slim} van de ${s.keren}`, `Over van € ${BUDGET}: € ${kaal(s.kas)}`].join('\n');
-  toon(`${zaal(s, win ? 'Wat een feest!' : 'Gezellig, toch?', { arm: 'op' })}<h1 class="${win ? 'goed' : ''}">${win ? 'Het feest is een succes!' : 'Een gezellig feest'}</h1><p class="cijfer">${s.sfeer}</p>
+  toon(`${TERUG}${zaal(s, win ? 'Wat een feest!' : 'Gezellig, toch?', { arm: 'op' })}<h1 class="${win ? 'goed' : ''}">${win ? 'Het feest is een succes!' : 'Een gezellig feest'}</h1><p class="cijfer">${s.sfeer}</p>
     ${nieuw ? '<p class="kop goed"><b>Nieuw record!</b></p>' : `<p class="kop"><b>Jouw record: ${oud} sfeer</b></p>`}
     <p>${win ? `Je doel was ${DOEL} sfeer en dat is gelukt.` : `Je doel was ${DOEL} sfeer. Je zat er ${DOEL - s.sfeer} onder.`} Er is ${euro(s.kas)} over.</p>
     <div class="kaart"><h2>Zo heb je ingekocht</h2><p>${s.keren ? `Je koos ${s.slim} van de ${s.keren} keer de goedkoopste aanbieding.${s.extra ? ` Je betaalde ${euro(s.extra)} meer dan nodig.` : ''}` : 'Je hield alles gratis.'} Van de 2 sommen had je er ${s.somGoed} goed.</p>${win ? '' : `<p>Tip: ${s.kas >= 40 ? 'er was nog geld over. Kies een keer iets duurders.' : `spaar geld voor ${ONDERDELEN[FEESTEN[s.feest].dubbel].naam.toLowerCase()}, want dat telt dubbel.`}</p>`}</div>

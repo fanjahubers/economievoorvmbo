@@ -81,3 +81,4 @@ dialog { margin: auto; width: min(340px, calc(100% - 32px)); border: 0; border-r
 /* Terug naar alle games (alleen in de app). */
 .terug { display: flex; align-items: center; gap: 4px; min-height: 44px; margin: -6px 0; justify-self: start; padding-right: 12px; font: 700 17px 'Space Grotesk', sans-serif; color: var(--navy); text-decoration: none; }
 .terug svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.kruimel { font-size: 15px; color: var(--grijs); } .kruimel a { display: inline-block; padding: 8px 0; color: #CC4218; font-weight: 600; text-decoration: none; } .kruimel a:hover { text-decoration: underline; } .kruimel span::before { content: '›'; margin: 0 9px; }

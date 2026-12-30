@@ -33,18 +33,18 @@ const balk = () => `<div class="balk"><span>Jaar ${s.jaar + 1} van 4</span><span
 const chip = (naam, n, tekst, omgekeerd) => n ? `<span class="${(n > 0) !== !!omgekeerd ? 'op' : 'neer'}">${naam} ${n > 0 ? '+' : '−'} ${tekst(Math.abs(n))}</span>` : '';
 const chips = (e) => { const c = chip('Geld', e.g, miljoen) + chip('Tevreden', e.t, String) + (e.v ? chip('Elk jaar', -e.v, miljoen) : ''); return c ? `<div class="gevolg">${c}</div>` : ''; };
 
-/* Alleen in de app met meerdere games: terug naar het startscherm. */
-const GAMES = window.webkit?.messageHandlers?.deel ? '../index.html' : '';
-const TERUG = GAMES ? `<a class="terug" href="${GAMES}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>Alle games</a>` : '';
+/* Terug naar alle games: in de app naar het startscherm, op de website met het kruimelpad naar Oefenen. */
+const GAMES = window.webkit?.messageHandlers?.deel ? '../index.html' : '', ALLE = GAMES || '../?leerling#/';
+const TERUG = GAMES ? `<a class="terug" href="${GAMES}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>Alle games</a>` : `<nav class="kruimel" aria-label="Kruimelpad"><a href="${ALLE}">Oefenen</a><span aria-current="page">Mijn gemeente</span></nav>`;
 
 /* Halverwege opnieuw beginnen, met een controlevraag. */
 const OPNIEUW = `<button type="button" class="opnieuw" aria-label="Opnieuw beginnen" title="Opnieuw beginnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.5 10a7.5 7.5 0 1 1 -1 4.5"/></svg></button>`;
 vak.addEventListener('click', (e) => {
   if (!e.target.closest('.opnieuw')) return;
   const d = document.createElement('dialog');
-  d.innerHTML = `<h2>Opnieuw beginnen?</h2><p>Dit spel stopt dan.</p><button data-ja>Opnieuw beginnen</button><button class="wit">Verder spelen</button>${GAMES ? '<button class="tekstknop" data-games>Naar alle games</button>' : ''}`;
+  d.innerHTML = `<h2>Opnieuw beginnen?</h2><p>Dit spel stopt dan.</p><button data-ja>Opnieuw beginnen</button><button class="wit">Verder spelen</button><button class="tekstknop" data-games>Naar alle games</button>`;
   document.body.append(d);
-  d.onclick = (k) => { if (k.target.tagName !== 'BUTTON') return; d.close(); if (k.target.dataset.games !== undefined) location.href = GAMES; if (k.target.dataset.ja !== undefined) start(); };
+  d.onclick = (k) => { if (k.target.tagName !== 'BUTTON') return; d.close(); if (k.target.dataset.games !== undefined) location.href = ALLE; if (k.target.dataset.ja !== undefined) start(); };
   d.onclose = () => d.remove();
   d.showModal();
 });
@@ -185,7 +185,7 @@ function einde() {
   if (win) zet(`mijn-gemeente-beloftes-${niveau}`, [...new Set([...gelukt(), s.belofte])].join(','));
   const af = gelukt(), over = Object.keys(BELOFTES).filter((k) => !af.includes(k));
   const uitslag = [`Mijn gemeente, vmbo klas 3-4 ${s.niveau}`, `Cijfer van mijn inwoners: ${komma(c)}`, `Belofte: ${b.titel.toLowerCase()}, ${win ? 'waargemaakt' : 'nog niet waargemaakt'}`, `Jaren gehaald: ${jaren} van de 4`].join('\n');
-  toon(`${gemeente(s)}<h1>${ik.naam ? `${ik.naam}, je` : 'Je'} inwoners geven je een</h1><p class="cijfer">${komma(c)}</p>
+  toon(`${TERUG}${gemeente(s)}<h1>${ik.naam ? `${ik.naam}, je` : 'Je'} inwoners geven je een</h1><p class="cijfer">${komma(c)}</p>
     ${nieuw ? '<p class="kop goed"><b>Nieuw record!</b></p>' : `<p class="kop"><b>Jouw record: een ${komma(oud)}</b></p>`}${mensen(s.m)}
     <p>${win ? `<b class="goed">Je belofte is waargemaakt.</b> ${b.gelukt}` : `<b>Je belofte is nog niet gelukt.</b> Je miste nog ${b.doel - s.punten} ${b.doel - s.punten === 1 ? 'punt' : 'punten'} voor ${b.titel.toLowerCase()}.`} Je haalde ${jaren} van de 4 jaren en had ${s.goed} van de ${s.vragen} vragen goed.</p>
     <div class="kaart"><h2>Deze keuzes telden het meest</h2><ol>${top.map((x) => `<li><b>${x.titel}</b>${x.keuze ? `: ${x.keuze}` : ''}${chips({ g: x.g, t: Math.round(x.t) })}</li>`).join('')}</ol></div>

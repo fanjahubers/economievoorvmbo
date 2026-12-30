@@ -18,18 +18,18 @@ function toon(html) {
 }
 const balk = () => `<div class="balk"><span>Dag ${s.dag + 1} van ${REGELS.dagen}</span><span class="kas">In kas: ${euro(s.kas)}</span>${OPNIEUW}</div>`;
 
-/* Alleen in de app met meerdere games: terug naar het startscherm. */
-const GAMES = window.webkit?.messageHandlers?.deel ? '../index.html' : '';
-const TERUG = GAMES ? `<a class="terug" href="${GAMES}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>Alle games</a>` : '';
+/* Terug naar alle games: in de app naar het startscherm, op de website met het kruimelpad naar Oefenen. */
+const GAMES = window.webkit?.messageHandlers?.deel ? '../index.html' : '', ALLE = GAMES || '../?leerling#/';
+const TERUG = GAMES ? `<a class="terug" href="${GAMES}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>Alle games</a>` : `<nav class="kruimel" aria-label="Kruimelpad"><a href="${ALLE}">Oefenen</a><span aria-current="page">Mijn kraam</span></nav>`;
 
 /* Halverwege opnieuw beginnen, met een controlevraag. */
 const OPNIEUW = `<button type="button" class="opnieuw" aria-label="Opnieuw beginnen" title="Opnieuw beginnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.5 10a7.5 7.5 0 1 1 -1 4.5"/></svg></button>`;
 vak.addEventListener('click', (e) => {
   if (!e.target.closest('.opnieuw')) return;
   const d = document.createElement('dialog');
-  d.innerHTML = `<h2>Opnieuw beginnen?</h2><p>Dit spel stopt dan.</p><button data-ja>Opnieuw beginnen</button><button class="wit">Verder spelen</button>${GAMES ? '<button class="tekstknop" data-games>Naar alle games</button>' : ''}`;
+  d.innerHTML = `<h2>Opnieuw beginnen?</h2><p>Dit spel stopt dan.</p><button data-ja>Opnieuw beginnen</button><button class="wit">Verder spelen</button><button class="tekstknop" data-games>Naar alle games</button>`;
   document.body.append(d);
-  d.onclick = (k) => { if (k.target.tagName !== 'BUTTON') return; d.close(); if (k.target.dataset.games !== undefined) location.href = GAMES; if (k.target.dataset.ja !== undefined) start(); };
+  d.onclick = (k) => { if (k.target.tagName !== 'BUTTON') return; d.close(); if (k.target.dataset.games !== undefined) location.href = ALLE; if (k.target.dataset.ja !== undefined) start(); };
   d.onclose = () => d.remove();
   d.showModal();
 });
@@ -284,7 +284,7 @@ function einde(platzak) {
   const f = [...s.fouten], lastig = f.join(' en ').replace(/ en (?=.* en )/g, ', '), dagen = s.verslag.length, soort = winst < 0 ? 'verlies' : s.n.markt ? 'nettowinst' : 'winst';
   /* Geen naam erin: de docent ziet aan de afzender van wie het is. */
   const uitslag = [`Mijn kraam, ${s.n.naam.toLowerCase()}`, `${euro(Math.abs(winst))} ${soort} in ${dagen} ${dagen === 1 ? 'dag' : 'dagen'}${platzak ? ' (geld op)' : ''}`, `Sommen in één keer goed: ${s.ineens} van de ${dagen}`, ...(f.length ? [`Nog lastig: ${lastig}`] : []), 'https://economievoorvmbo.nl/mijn-kraam/'].join('\n').replace(/\u00a0/g, ' ');
-  toon(`${wereld(platzak ? 'regen' : 'zon', s.extras, '', platzak, false, s.product)}
+  toon(`${TERUG}${wereld(platzak ? 'regen' : 'zon', s.extras, '', platzak, false, s.product)}
     <h1>${platzak ? 'Je geld is op' : record ? 'Nieuw record!' : 'Klaar!'}</h1>
     <p class="groot ${winst < 0 ? 'fout' : 'goed'}">${euro(Math.abs(winst))} ${soort}</p>
     ${krediet ? `<p>Je lening kostte je ${euro(krediet)} aan kredietkosten. Die zijn er al af.</p>` : ''}<p>${oud && !record ? `Jouw record is ${euro(oud)}. ` : ''}Je rekende ${s.ineens} van de ${s.verslag.length} ${s.verslag.length === 1 ? 'som' : 'sommen'} in één keer goed.</p>

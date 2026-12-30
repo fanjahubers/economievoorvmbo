@@ -1308,12 +1308,12 @@
       ${NIV ? `
       ${groep('Begrippen', woorden)}
       ${groep('Rekenen', rekenen)}
-      ${groep('Meer', meer)}
       ${groep(APP_STORE ? 'Apps en games' : 'Games', apps, 'll-games')}
       ${NIV === 'gt' ? `<section class="ll-examen">
         <div class="ll-examen-kop"><svg class="hoed" viewBox="0 0 48 48" aria-hidden="true">${HOED}</svg><div><h2>Examentraining</h2><p>Voor leerjaar 4, GL en TL.</p></div></div>
         <div class="ll-kaarten">${examen.map(kaart).join('')}</div>
       </section>` : ''}
+      ${groep('Meer', meer)}
       ${isApp || !window.ALLEEN_LEERLING ? '' : `<details class="ll-installeer"><summary>Zet deze pagina als app op je telefoon</summary>
         <p><b>iPhone of iPad:</b> open de pagina in Safari, tik op Deel en kies “Zet op beginscherm”.</p>
         <p><b>Android of Chromebook:</b> open het menu van Chrome (⋮) en kies “Installeren” of “Toevoegen aan startscherm”.</p>
