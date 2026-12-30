@@ -1958,25 +1958,26 @@
   }
 
   // Nakijkhulp: de leerling vult per vraag van een echt examen de punten in en ziet het cijfer en de zwakke onderwerpen (nakijkhulp.js).
-  // deel = leeg (kies je examen), een jaar (punten invullen) of jaar/uitslag. De punten blijven op het eigen apparaat.
+  // deel = leeg (kies je examen), een jaar (punten invullen) of jaar/uitslag. Tweede tijdvak: 2026-2. De punten blijven op het eigen apparaat.
   function nakijkhulp(deel) {
     document.title = 'Nakijkhulp – Economie voor vmbo';
-    const [jaar, stap] = deel.split('/');
-    const ex = NAKIJKHULP.find((x) => String(x.jaar) === jaar);
+    const [welk, stap] = deel.split('/');
+    const id = (x) => x.jaar + (x.tv === 2 ? '-2' : ''), tijdvak = (x) => x.tv === 2 ? 'Tweede tijdvak' : 'Eerste tijdvak';
+    const ex = NAKIJKHULP.find((x) => id(x) === welk);
     const uit = (href, tekst, kl) => `<a${kl ? ` class="${kl}"` : ''} href="${href}" target="_blank" rel="noopener">${tekst} ↗</a>`;
-    const map = (x) => `https://www.examenblad.nl/${x.jaar}/vmbo-tl/documenten/cse-1/`;
-    const stuk = (x, s) => `${map(x)}gt-0233-a-${x.code}-1-${s}`;
+    const map = (x) => `https://www.examenblad.nl/${x.jaar}/vmbo-tl/documenten/cse-${x.tv}/`;
+    const stuk = (x, s) => `${map(x)}gt-0233-a-${x.code}-${x.tv}-${s}`;
     const max = (x) => x.vragen.reduce((a, [p]) => a + p, 0);
     const som = (l) => l.reduce((a, b) => a + b, 0);
-    const sleutel = (x) => 'evv-nakijkhulp-' + x.jaar;
+    const sleutel = (x) => 'evv-nakijkhulp-' + id(x);
     const haal = (x) => {
       try {
         const p = JSON.parse(localStorage.getItem(sleutel(x)));
         if (Array.isArray(p) && p.length === x.vragen.length) return p.map((v, i) => Number.isInteger(v) && v >= 0 && v <= x.vragen[i][0] ? v : null);
       } catch (e) { /* zonder opslag werkt het ook */ }
-      return nkStand[x.jaar] || x.vragen.map(() => null);
+      return nkStand[id(x)] || x.vragen.map(() => null);
     };
-    const bewaar = (x, p) => { nkStand[x.jaar] = p; try { localStorage.setItem(sleutel(x), JSON.stringify(p)); } catch (e) { /* niet bewaard */ } };
+    const bewaar = (x, p) => { nkStand[id(x)] = p; try { localStorage.setItem(sleutel(x), JSON.stringify(p)); } catch (e) { /* niet bewaard */ } };
     const cijfer = (x, p) => { const c = nakijkCijfer(som(p), max(x), x.n); return `${Math.floor(c / 10)},${c % 10}`; };
 
     if (!ex) {
@@ -1989,7 +1990,7 @@
           <p>Maak een oud examen en kijk het na. Vul hier je punten in. Je ziet dan je cijfer en wat je nog moet oefenen.</p>
           <div class="ox-keuzes">${NAKIJKHULP.map((x) => {
             const p = haal(x), n = p.filter((v) => v !== null).length;
-            return `<a class="ox-keus" href="#/nakijkhulp/${x.jaar}${n === p.length ? '/uitslag' : ''}"><b>Examen ${x.jaar}</b><span>Eerste tijdvak · ${x.vragen.length} vragen · ${max(x)} punten</span><span class="ox-stand">${n === p.length ? `Je cijfer: ${cijfer(x, p)}` : n ? 'Verder invullen' : 'Kies dit examen'} →</span></a>`;
+            return `<a class="ox-keus" href="#/nakijkhulp/${id(x)}${n === p.length ? '/uitslag' : ''}"><b>Examen ${x.jaar}</b><span>${tijdvak(x)} · ${x.vragen.length} vragen · ${max(x)} punten</span><span class="ox-stand">${n === p.length ? `Je cijfer: ${cijfer(x, p)}` : n ? 'Verder invullen' : 'Kies dit examen'} →</span></a>`;
           }).join('')}</div>
           <div class="knoppen ox-start">${deelKnop('nakijkhulp')}</div>
         </section>`;
@@ -2010,7 +2011,7 @@
         ${kruimel(['Nakijkhulp', '#/nakijkhulp'], 'Examen ' + ex.jaar)}
         <section class="qz qz-eind ox-eind examenkleur">
           ${hoedje}
-          <span class="label">Examen ${ex.jaar} · eerste tijdvak</span>
+          <span class="label">Examen ${ex.jaar} · ${tijdvak(ex).toLowerCase()}</span>
           <h1>Je cijfer: ${cijfer(ex, p)}</h1>
           <p>Je hebt ${som(p)} van de ${max(ex)} punten.${per[0].p < 80 ? ` Begin met <b>${esc(per[0].naam.toLowerCase())}</b>.` : ''}</p>
           <div class="ox-per">${per.map((x) => `
@@ -2020,8 +2021,8 @@
               ${x.mis.length ? `<ul class="nk-mis">${x.mis.map((q) => `<li>Vraag ${q.nr} · ${esc(q.naam)}</li>`).join('')}</ul>` : ''}
               ${x.p < 80 ? x.links.map(([h, n]) => `<a href="${h}">${esc(n)} →</a>`).join('') : ''}
             </div>`).join('')}</div>
-          <div class="knoppen"><a class="knop" href="#/nakijkhulp/${ex.jaar}">Punten aanpassen</a><a class="knop licht" href="#/nakijkhulp">Ander examen</a></div>
-          <p class="ox-klein nk-bron">Berekend met de ${uit(map(ex) + 'economie-vmbo-gl-tl-omzettingstabel-normering', `officiële omzettingstabel van ${ex.jaar}`)}</p>
+          <div class="knoppen"><a class="knop" href="#/nakijkhulp/${id(ex)}">Punten aanpassen</a><a class="knop licht" href="#/nakijkhulp">Ander examen</a></div>
+          <p class="ox-klein nk-bron">Berekend met de ${uit(map(ex) + 'economie-vmbo-gl-tl-omzettingstabel-normering', `officiële omzettingstabel van ${ex.jaar}, ${tijdvak(ex).toLowerCase()}`)}</p>
         </section>`;
       return;
     }
@@ -2030,7 +2031,7 @@
       ${kruimel(['Nakijkhulp', '#/nakijkhulp'], 'Examen ' + ex.jaar)}
       <section class="ll-kop examenkleur">
         ${hoedje}
-        <span class="label sectie-label">Eerste tijdvak · GL en TL</span>
+        <span class="label sectie-label">${tijdvak(ex)} · GL en TL</span>
         <h1>Examen ${ex.jaar}</h1>
         <div class="knoppen">${[['o', 'Opgaven'], ['b', 'Bijlage'], ['c', 'Correctievoorschrift']].map(([s, n]) => uit(stuk(ex, s), n, 'knop licht')).join('')}</div>
       </section>
@@ -2051,7 +2052,7 @@
     });
     vorm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!p.includes(null)) { location.hash = `#/nakijkhulp/${ex.jaar}/uitslag`; return; }
+      if (!p.includes(null)) { location.hash = `#/nakijkhulp/${id(ex)}/uitslag`; return; }
       const leeg = p.map((v, i) => v === null ? i : -1).filter((i) => i >= 0);
       vorm.querySelectorAll('.nk-vraag').forEach((f) => f.classList.toggle('leeg', leeg.includes(+f.dataset.i)));
       telRegel.textContent = leeg.length === 1 ? `Vul vraag ${leeg[0] + 1} nog in.` : `Vul nog ${leeg.length} vragen in. Niets opgeschreven? Kies dan 0.`;
@@ -2061,8 +2062,8 @@
     const wis = document.getElementById('nk-wis');
     wis.addEventListener('click', () => {
       if (!wis.dataset.zeker) { wis.dataset.zeker = 1; wis.textContent = 'Zeker weten? Al je punten worden gewist'; return; }
-      delete nkStand[ex.jaar]; try { localStorage.removeItem(sleutel(ex)); } catch (e) { /* niets bewaard */ }
-      nakijkhulp(jaar); window.scrollTo(0, 0);
+      delete nkStand[id(ex)]; try { localStorage.removeItem(sleutel(ex)); } catch (e) { /* niets bewaard */ }
+      nakijkhulp(welk); window.scrollTo(0, 0);
     });
   }
   const nkStand = {}; // punten van dit bezoek, voor als de browser niets bewaart
