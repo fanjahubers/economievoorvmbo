@@ -22,16 +22,20 @@ const DOELEN = {
   reis: [[1100, 62], [3000, 65], [4100, 65], [6200, 65]],
   rust: [[1000, 65], [2200, 69], [3000, 73], [4200, 77]],
 };
-const doel = (s) => { const [geld, rust] = DOELEN[s.droom][s.level] || [DROMEN[s.droom].geld, DROMEN[s.droom].rust]; return { geld, rust }; };
+/* Klas 4 is moeilijker: een duurdere droom, hogere doelen, vier keer pech in plaats van drie en een kleinere inhaalkans. */
+const STAND = { 3: { geld: {}, rust: {}, pech: 3, inhaal: 1 }, 4: { geld: { huis: 1.12, zaak: 1.12, reis: 1.3, rust: 1.6 }, rust: { huis: 2, zaak: 2, reis: 8, rust: 9 }, pech: 4, inhaal: 0.6 } };
+const hoger = (k, klas, geld, rust) => ({ geld: Math.round(geld * (STAND[klas].geld[k] || 1) / 100) * 100, rust: rust + (STAND[klas].rust[k] || 0) });
+const droomVan = (k, klas) => ({ ...DROMEN[k], ...hoger(k, klas, DROMEN[k].geld, DROMEN[k].rust) });
+const doel = (s) => { const d = DOELEN[s.droom][s.level]; return d ? hoger(s.droom, s.klas, ...d) : { geld: droomVan(s.droom, s.klas).geld, rust: droomVan(s.droom, s.klas).rust }; };
 /* Eén keer per level inhalen: geld erbij en rust eraf, of andersom. */
 const INHAAL = { werken: { g: [300, 400, 500, 700, 1000], r: -8 }, rusten: { g: [-100, -150, -200, -300, -400], r: 8 } };
 const cent = (n) => Math.round(n * 100) / 100;
 function schud(l, kans = Math.random) { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(kans() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 /* w = wat bij een herhaald level teruggezet wordt. */
-function nieuwSpel(droom, niveau, kans = Math.random) {
-  const [mee, ...rest] = schud([1, 2, 3, 4], kans), pech = schud([0, ...rest], kans).slice(0, 3);
-  const s = { droom, niveau, kans, pech, mee, gehad: [], level: 0, goed: 0, vragen: 0, hulp: 0, doelen: [], w: { geld: REGELS.geld, rust: REGELS.rust, schuld: 0, per: 0, huis: 0, v: {}, log: [] } };
+function nieuwSpel(droom, niveau, klas = '3', kans = Math.random) {
+  const [mee, ...rest] = schud([1, 2, 3, 4], kans), pech = schud([0, ...rest], kans).slice(0, STAND[klas].pech);
+  const s = { droom, niveau, klas, kans, pech, mee, gehad: [], level: 0, goed: 0, vragen: 0, hulp: 0, doelen: [], w: { geld: REGELS.geld, rust: REGELS.rust, schuld: 0, per: 0, huis: 0, v: {}, log: [] } };
   startLevel(s);
   return s;
 }
@@ -98,9 +102,19 @@ function hulp(s) {
 }
 /* Wat meetelt voor je droom: geld min schuld. Kosten voor je eigen huis tellen mee voor de droom van een huis. */
 const telt = (s) => cent(s.w.geld - s.w.schuld + (s.droom === 'huis' ? s.w.huis : 0));
-const gehaald = (s) => telt(s) >= DROMEN[s.droom].geld && s.w.rust >= DROMEN[s.droom].rust;
+const gehaald = (s) => { const d = droomVan(s.droom, s.klas); return telt(s) >= d.geld && s.w.rust >= d.rust; };
 const doelGehaald = (s) => telt(s) >= doel(s).geld && s.w.rust >= doel(s).rust;
-const inhaalGevolg = (s, soort) => ({ g: INHAAL[soort].g[s.level], r: Math.min(INHAAL[soort].r, 100 - s.w.rust) });
+/* In klas 4 levert inhalen minder op; wat het kost blijft gelijk. */
+const inhaalGevolg = (s, soort) => { const f = (n) => n > 0 ? n * STAND[s.klas].inhaal : n; return { g: Math.round(f(INHAAL[soort].g[s.level]) / 10) * 10, r: Math.min(Math.round(f(INHAAL[soort].r)), 100 - s.w.rust) }; };
+/* Eén tip die past bij hoe dit spel ging. Nooit een oordeel. */
+function tip(s) {
+  const d = droomVan(s.droom, s.klas), geld = telt(s) < d.geld, rust = s.w.rust < d.rust;
+  if (s.hulp) return 'Je geld of rust was een keer op. Houd van allebei wat achter de hand, dan vang je pech makkelijker op.';
+  if (geld && s.w.schuld > 0) return `Er stond nog ${euro(s.w.schuld)} schuld open. Eerder aflossen helpt voor je droom.`;
+  if (geld && rust) return 'Kijk na elke keuze naar allebei de meters. Kies steeds voor de meter die het verst van je doel is.';
+  if (geld) return `Je had genoeg rust. Kies wat vaker voor extra inkomen of sparen.${s.goed < s.vragen - 2 ? ` En elke goede vraag levert ${euro(REGELS.bonus)} op.` : ''}`;
+  return 'Je had genoeg geld. Kies wat vaker voor iets wat je rust geeft, ook als het geld kost.';
+}
 /* Inhalen mag nooit zelf je geld of rust op maken. */
 const kanInhalen = (s, soort) => { const e = inhaalGevolg(s, soort); return s.w.geld + e.g > 0 && s.w.rust + e.r > 0; };
 function haalIn(s, soort) {
@@ -109,7 +123,7 @@ function haalIn(s, soort) {
   return e;
 }
 function belangrijk(s) {
-  const d = DROMEN[s.droom], zwaar = (x) => Math.abs(x.g) / d.geld + Math.abs(x.r) / 60;
+  const d = droomVan(s.droom, s.klas), zwaar = (x) => Math.abs(x.g) / d.geld + Math.abs(x.r) / 60;
   return s.w.log.filter((x) => !x.neutraal && (x.g || x.r)).sort((a, b) => zwaar(b) - zwaar(a)).slice(0, 3);
 }
 

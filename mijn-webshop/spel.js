@@ -3,7 +3,8 @@ const vak = document.getElementById('scherm');
 const haal = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const zet = (k, w) => { try { localStorage.setItem(k, w); } catch {} };
 const $ = (q) => vak.querySelector(q), alle = (q) => [...vak.querySelectorAll(q)];
-let s, niveau = haal('mijn-webshop-niveau') === 'gt' ? 'gt' : 'bk', product = 'pet', gekozen = null;
+const KLASSEN = [['bk', '3'], ['gt', '3'], ['bk', '4'], ['gt', '4']];
+let s, niveau = haal('mijn-webshop-niveau') === 'gt' ? 'gt' : 'bk', klas = haal('mijn-webshop-klas') === '4' ? '4' : '3', product = 'pet', gekozen = null;
 
 /* Het figuurtje en de naam uit de app met games, als die op dit toestel staan. */
 try {
@@ -14,7 +15,9 @@ try {
 /* Record en gehaalde doelen per niveau, en alle landen waarmee je ooit handelde. Alleen op dit toestel. */
 const lijst = (k, van) => (haal(k) || '').split(',').filter((x) => van[x]);
 const erbij = (k, van, nieuw) => zet(k, [...new Set([...lijst(k, van), ...nieuw])].join(','));
-const record = () => haal(`mijn-webshop-record-${niveau}`), gehaald = () => lijst(`mijn-webshop-doelen-${niveau}`, DOELEN), wereld = () => lijst('mijn-webshop-landen', LANDEN);
+/* Klas 3 gebruikt de oude plek, zodat een bestaand record blijft staan. */
+const plek = (n) => `mijn-webshop-${n}-${niveau}${klas === '4' ? '4' : ''}`;
+const record = () => haal(plek('record')), gehaald = () => lijst(plek('doelen'), DOELEN), wereld = () => lijst('mijn-webshop-landen', LANDEN);
 
 const vast = (t) => t.replace(/€ (?=\d)/g, '€\u00a0');
 function toon(html) {
@@ -55,7 +58,7 @@ function start() {
   const r = record(), af = gehaald(), w = wereld(), totaal = Object.keys(LANDEN).length - 1;
   toon(`${TERUG}${tafereel('laptop', 'Mijn webshop is open!', null)}<h1>Mijn webshop</h1>
     <p>${ik.naam ? `Hoi ${ik.naam}! ` : ''}Je hebt € 1.000 en koopt spullen in, dichtbij of ver weg. Haal je doel in zes bestellingen.</p>
-    <div class="klassen" role="group" aria-label="Kies je niveau">${['bk', 'gt'].map((k) => `<button data-k="${k}" aria-pressed="${k === niveau}">${k === 'bk' ? 'Vmbo klas 3-4 bk' : 'Vmbo klas 3-4 gt'}</button>`).join('')}</div>
+    <div class="klassen rij2" role="group" aria-label="Kies je klas">${KLASSEN.map(([n, j]) => `<button data-k="${n}" data-j="${j}" aria-pressed="${n === niveau && j === klas}">Vmbo klas ${j} ${n}</button>`).join('')}</div>
     ${r !== null ? `<p class="kop"><b>Jouw record: ${euro(Number(r))} winst</b></p>` : ''}
     <h2>Wat verkoop je?</h2><div class="drieknop" role="group" aria-label="Wat verkoop je?">${Object.entries(PRODUCTEN).map(([k, p]) => `<button class="waar" data-p="${k}" aria-pressed="${k === product}">${plaatje(k)}<span>${k === 'hoesje' ? 'Hoesjes' : p.naam}</span></button>`).join('')}</div>
     <h2>Kies je doel</h2>
@@ -63,11 +66,11 @@ function start() {
     <p id="wat" class="kop" role="status">${gekozen ? DOELEN[gekozen].uitleg : ''}</p>
     <div class="knoppen"><button id="ga"${gekozen ? '' : ' disabled'}>Start</button><button id="uitleg" class="tekstknop">Hoe werkt het?</button></div>
     ${w.length ? `<h2>Jouw wereld: ${w.length} van de ${totaal} landen</h2>${wereldkaart(w)}` : ''}`);
-  alle('[data-k]').forEach((k) => { k.onclick = () => { niveau = k.dataset.k; zet('mijn-webshop-niveau', niveau); start(); }; });
+  alle('[data-k]').forEach((k) => { k.onclick = () => { niveau = k.dataset.k; klas = k.dataset.j; zet('mijn-webshop-niveau', niveau); zet('mijn-webshop-klas', klas); start(); }; });
   const kies = (q, k) => alle(q).forEach((x) => x.setAttribute('aria-pressed', x === k));
   alle('[data-p]').forEach((k) => { k.onclick = () => { product = k.dataset.p; kies('[data-p]', k); }; });
   alle('[data-d]').forEach((k) => { k.onclick = () => { gekozen = k.dataset.d; kies('[data-d]', k); $('#wat').textContent = DOELEN[gekozen].uitleg; $('#ga').disabled = false; }; });
-  const begin = () => { s = nieuwSpel(product, gekozen, niveau); keerStart(); };
+  const begin = () => { s = nieuwSpel(product, gekozen, niveau, klas); keerStart(); };
   $('#ga').onclick = () => { if (haal('mijn-webshop-uitleg')) return begin(); rondleiding(begin); };
   $('#uitleg').onclick = () => rondleiding(start);
 }
@@ -78,7 +81,7 @@ function rondleiding(klaar) {
     { beeld: wereldkaart(['CN'], { land: 'CN', vervoer: 'boot' }), kop: 'Koop slim in', tekst: 'Je bestelt zes keer. De laagste prijs is niet altijd het voordeligst: er komen nog kosten bij.' },
     { beeld: tafereel('munten', 'Hoeveel is dat in euro’s?', null), kop: 'Let op de wisselkoers', tekst: 'Sommige landen hebben ander geld. Is de euro veel waard? Dan koop je daar goedkoper.' },
     { beeld: tafereel('telefoon', 'Vijf sterren!', 1), kop: 'Klanten geven sterren', tekst: 'Ze houden van snel en van een keurmerk. Meer sterren betekent dat je meer verkoopt.' },
-    { beeld: `<div class="meters drie">${meter('Geld', euro(1240), 1240, 1300, euro(1300))}${meter('Sterren', '3,6', 36, 33, '3,3')}${meter('Snel', 2, 2, 5)}</div>`, kop: 'Drie meters', tekst: 'Houd geld en sterren op peil, en werk aan je eigen doel. Mis je iets? Dan krijg je per bestelling één kans om in te halen.' },
+    { beeld: `<div class="meters drie">${meter('Geld', euro(1240), 1240, 1300, euro(1300))}${meter('Sterren', '3,6', 36, 33, '3,3')}${meter('Snel', 2, 2, 5)}</div>`, kop: 'Drie meters', tekst: 'Houd geld en sterren op peil, en werk aan je eigen doel. Mis je iets? Dan krijg je per bestelling één kans om in te halen. In klas 4 is het moeilijker: dan moet je ook de laatste bestelling halen.' },
   ];
   let i = 0;
   const einde = () => { zet('mijn-webshop-uitleg', '1'); klaar(); };
@@ -100,7 +103,7 @@ function keerStart() {
     ${s.geleend ? `<p>Je geld is bijna op. De bank leent je ${euro(REGELS.lening)}. Straks betaal je ${euro(REGELS.terug)} terug.</p>` : ''}
     <p>Je bestelt ${p.aantal} ${p.meer} en verkoopt ze voor ${euro(p.prijs)} per stuk.</p>
     ${s.nr === REGELS.exportVanaf ? '<p><b>Nieuw:</b> vanaf nu kun je ook verkopen in andere landen.</p>' : ''}
-    <p><b>Je doel:</b> ${euro(d.geld)} en ${sterren(d.st)} sterren aan het eind.</p><button id="ga">Kies je leverancier</button></div>`);
+    <p><b>Je doel:</b> ${euro(d.geld)} en ${sterren(d.st)} sterren aan het eind.${s.klas === '4' && s.nr === REGELS.keer - 1 ? ' Dit is de laatste bestelling. Haal je dit doel, dan telt je eigen doel mee.' : ''}</p><button id="ga">Kies je leverancier</button></div>`);
   $('#ga').onclick = leveranciers;
 }
 
@@ -198,6 +201,7 @@ function keerEinde() {
 function keerUitslag(ingehaald) {
   const ok = doelGehaald(s), laatste = s.nr === REGELS.keer - 1, b = DOELEN[s.doel], nog = b.nodig - s.punten;
   s.doelen.push(ok);
+  if (!ok) { s.gemist = s.gemist || { geld: 0, st: 0 }; for (const [m, n] of [['geld', eigen(s)], ['st', s.st]]) if (n < doel(s)[m]) s.gemist[m]++; }
   toon(`${balk()}${wereldkaart(s.landen)}<h1 class="${ok ? 'goed' : ''}">Bestelling ${s.nr + 1} ${ok ? `${ingehaald ? 'toch ' : ''}gehaald!` : 'nog niet gehaald'}</h1>
     ${ok ? '' : `<p>Je mist ${mist()}. ${laatste ? '' : 'Je gaat gewoon verder: je eigen doel kan nog lukken.'}</p>`}
     <p><b>${b.titel}:</b> ${nog > 0 ? (s.doel === 'grens' ? `nog ${nog} ${nog === 1 ? 'land' : 'landen'} te gaan` : `nog ${nog} keer te gaan`) : 'je doel is gehaald'}.</p>
@@ -206,18 +210,19 @@ function keerUitslag(ingehaald) {
 }
 
 function einde() {
-  const b = DOELEN[s.doel], win = gelukt(s), w = winst(s), oud = record(), nieuw = oud === null || w > Number(oud), keren = s.doelen.filter(Boolean).length, nog = b.nodig - s.punten;
-  if (nieuw) zet(`mijn-webshop-record-${niveau}`, w);
-  if (win) erbij(`mijn-webshop-doelen-${niveau}`, DOELEN, [s.doel]);
+  const b = DOELEN[s.doel], win = gewonnen(s), w = winst(s), oud = record(), nieuw = oud === null || w > Number(oud), keren = s.doelen.filter(Boolean).length, nog = b.nodig - s.punten;
+  if (nieuw) zet(plek('record'), w);
+  if (win) erbij(plek('doelen'), DOELEN, [s.doel]);
   erbij('mijn-webshop-landen', LANDEN, s.landen);
   const af = gehaald(), hier = wereld();
-  const uitslag = [`Mijn webshop, vmbo klas 3-4 ${s.niveau}`, `Winst: ${euro(w)}`, `Sterren: ${sterren(s.st)}`, `Doel: ${b.titel.toLowerCase()}, ${win ? 'gehaald' : 'nog niet gehaald'}`, `Landen: ${s.landen.length}`].join('\n');
+  const uitslag = [`Mijn webshop, vmbo klas ${s.klas} ${s.niveau}`, `Winst: ${euro(w)}`, `Sterren: ${sterren(s.st)}`, `Doel: ${b.titel.toLowerCase()}, ${win ? 'gehaald' : 'nog niet gehaald'}`, `Landen: ${s.landen.length}`].join('\n');
   toon(`${TERUG}${wereldkaart(hier)}<h1>${ik.naam ? `${ik.naam}, je` : 'Je'} winst is</h1><p class="cijfer">${euro(w)}</p>
     ${nieuw ? '<p class="kop goed"><b>Nieuw record!</b></p>' : `<p class="kop"><b>Jouw record: ${euro(Number(oud))} winst</b></p>`}
-    <p>${win ? `<b class="goed">Je doel is gehaald.</b> ${b.gelukt}` : `<b>Je doel is nog niet gelukt.</b> Je miste nog ${s.doel === 'grens' ? `${nog} ${nog === 1 ? 'land' : 'landen'}` : `${nog} keer`} voor ${b.titel.toLowerCase()}.`} Je webshop heeft ${sterren(s.st)} sterren. Je haalde ${keren} van de 6 bestellingen en had ${s.goed} van de ${s.vragen} vragen goed.</p>
+    <p>${win ? `<b class="goed">Je doel is gehaald.</b> ${b.gelukt}` : gelukt(s) ? `<b>Je eigen doel is gelukt, maar de laatste bestelling nog niet.</b> Je miste nog ${mist()}.` : `<b>Je doel is nog niet gelukt.</b> Je miste nog ${s.doel === 'grens' ? `${nog} ${nog === 1 ? 'land' : 'landen'}` : `${nog} keer`} voor ${b.titel.toLowerCase()}.`} Je webshop heeft ${sterren(s.st)} sterren. Je haalde ${keren} van de 6 bestellingen en had ${s.goed} van de ${s.vragen} vragen goed.</p>
+    ${win ? '' : `<div class="kaart"><h2>Tip voor de volgende keer</h2><p>${tip(s)}</p></div>`}
     <div class="kaart"><h2>Deze keuzes telden het meest</h2><ol>${belangrijk(s).map((x) => `<li><b>${x.titel}</b>${x.keuze ? `: ${x.keuze}` : ''}${chips(x)}</li>`).join('')}</ol></div>
     <p>Je haalde ${af.length} van de 4 doelen. Op je wereldkaart staan ${hier.length} van de ${Object.keys(LANDEN).length - 1} landen.</p>
-    <div class="knoppen"><button id="weer">Speel opnieuw</button><button id="deel" class="wit">Deel je uitslag</button></div>`);
+    <div class="knoppen"><button id="weer">${win ? 'Speel opnieuw' : 'Speel nog eens, met andere vragen'}</button><button id="deel" class="wit">Deel je uitslag</button></div>`);
   $('#weer').onclick = () => { gekozen = null; start(); };
   $('#deel').onclick = async () => {
     const app = window.webkit?.messageHandlers?.deel;

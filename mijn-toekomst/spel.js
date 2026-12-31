@@ -3,7 +3,8 @@ const vak = document.getElementById('scherm');
 const haal = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const zet = (k, w) => { try { localStorage.setItem(k, w); } catch {} };
 const $ = (q) => vak.querySelector(q), alle = (q) => [...vak.querySelectorAll(q)];
-let s, niveau = haal('mijn-toekomst-niveau') === 'gt' ? 'gt' : 'bk', droom = null;
+const KLASSEN = [['bk', '3'], ['gt', '3'], ['bk', '4'], ['gt', '4']];
+let s, niveau = haal('mijn-toekomst-niveau') === 'gt' ? 'gt' : 'bk', klas = haal('mijn-toekomst-klas') === '4' ? '4' : '3', droom = null;
 
 /* Naam en figuurtje blijven op dit toestel en gaan niet mee met de uitslag. */
 const FIGUUR = 'mijn-toekomst-figuur', netjes = (n) => String(n || '').replace(/[<>&"]/g, '').trim().slice(0, 14);
@@ -53,13 +54,13 @@ vak.addEventListener('click', (e) => {
 function start() {
   toon(`${TERUG}${tafereel('school', 'Wat wil ik later?', 0, 'blij', 'Jij staat voor het mbo')}${GAMES ? '' : `<button id="figuur" class="wit">${haal(FIGUUR) ? 'Pas je figuurtje aan' : 'Maak je figuurtje'}</button>`}<h1>Mijn toekomst</h1>
     <p>${ik.naam ? `Hoi ${ik.naam}! ` : ''}Je bent 16 jaar en net klaar met het vmbo. Lukt het om je droom te halen voor je 26e?</p>
-    <div class="klassen" role="group" aria-label="Kies je niveau">${['bk', 'gt'].map((k) => `<button data-k="${k}" aria-pressed="${k === niveau}">${k === 'bk' ? 'Vmbo klas 3-4 bk' : 'Vmbo klas 3-4 gt'}</button>`).join('')}</div>
+    <div class="klassen rij2" role="group" aria-label="Kies je klas">${KLASSEN.map(([n, j]) => `<button data-k="${n}" data-j="${j}" aria-pressed="${n === niveau && j === klas}">Vmbo klas ${j} ${n}</button>`).join('')}</div>
     <h2>Kies je droom</h2>
-    <div class="dromen">${Object.entries(DROMEN).map(([k, d]) => `<button class="droom" data-d="${k}" aria-pressed="${k === droom}"><svg viewBox="210 50 180 142" aria-hidden="true"><rect x="210" y="50" width="180" height="142" fill="${LUCHT[Object.keys(DROMEN).indexOf(k)]}"/>${DING[k]()}</svg><span>${d.naam}<small>${euro(d.geld)} en ${d.rust} rust</small></span></button>`).join('')}</div>
+    <div class="dromen">${Object.keys(DROMEN).map((k) => [k, droomVan(k, klas)]).map(([k, d]) => `<button class="droom" data-d="${k}" aria-pressed="${k === droom}"><svg viewBox="210 50 180 142" aria-hidden="true"><rect x="210" y="50" width="180" height="142" fill="${LUCHT[Object.keys(DROMEN).indexOf(k)]}"/>${DING[k]()}</svg><span>${d.naam}<small>${euro(d.geld)} en ${d.rust} rust</small></span></button>`).join('')}</div>
     <div class="knoppen"><button id="ga"${droom ? '' : ' disabled'}>Start</button><button id="uitleg" class="tekstknop">Hoe werkt het?</button></div>`);
-  alle('[data-k]').forEach((k) => { k.onclick = () => { niveau = k.dataset.k; zet('mijn-toekomst-niveau', niveau); alle('[data-k]').forEach((x) => x.setAttribute('aria-pressed', x === k)); }; });
+  alle('[data-k]').forEach((k) => { k.onclick = () => { niveau = k.dataset.k; klas = k.dataset.j; zet('mijn-toekomst-niveau', niveau); zet('mijn-toekomst-klas', klas); start(); }; });
   alle('[data-d]').forEach((k) => { k.onclick = () => { droom = k.dataset.d; alle('[data-d]').forEach((x) => x.setAttribute('aria-pressed', x === k)); $('#ga').disabled = false; }; });
-  const begin = () => { s = nieuwSpel(droom, niveau); levelStart(); };
+  const begin = () => { s = nieuwSpel(droom, niveau, klas); levelStart(); };
   $('#ga').onclick = () => { if (haal('mijn-toekomst-uitleg')) return begin(); rondleiding(begin); };
   $('#uitleg').onclick = () => rondleiding(start);
   if (!GAMES) $('#figuur').onclick = maakFiguur;
@@ -105,7 +106,7 @@ function rondleiding(klaar) {
     { beeld: tafereel('sleutel', 'Wat doe ik?', 3, 'neutraal'), kop: 'Jij kiest', tekst: 'Je krijgt situaties uit het echte leven. Jij kiest wat je doet en ziet wat er gebeurt.' },
     { beeld: `<div class="meters">${meter('Geld', euro(1200), 60, false, euro(2000))}${meter('Rust', 60, 100, true, 50)}</div>`, kop: 'Let op geld en rust', tekst: 'Bijna elke keuze verandert je geld of je rust. Een meter is groen als je je doel hebt. Een schuld gaat van je geld af.' },
     { beeld: tafereel('laptop', 'Even rekenen', 1), kop: 'Twee vragen per level', tekst: `Heb je een vraag goed? Dan krijg je ${euro(REGELS.bonus)}. Rond precies af, anders is hij fout.` },
-    { beeld: tafereel('spaarpot', 'Bijna genoeg!', 4), kop: 'Haal je droom', tekst: 'Er zijn vijf levels met elk een doel. Nog niet gehaald? Dan krijg je één kans om in te halen. Is je geld of rust op? Dan krijg je hulp.' },
+    { beeld: tafereel('spaarpot', 'Bijna genoeg!', 4), kop: 'Haal je droom', tekst: 'Er zijn vijf levels met elk een doel. Nog niet gehaald? Dan krijg je één kans om in te halen. Is je geld of rust op? Dan krijg je hulp. In klas 4 is het moeilijker: dan lukt het niet altijd.' },
   ];
   let i = 0;
   const einde = () => { zet('mijn-toekomst-uitleg', '1'); klaar(); };
@@ -208,7 +209,7 @@ function levelEinde() {
 const mist = (d) => [telt(s) < d.geld ? euro(Math.ceil(d.geld - telt(s))) : '', s.w.rust < d.rust ? `${d.rust - s.w.rust} rust` : ''].filter(Boolean).join(' en ');
 
 function levelUitslag(ok, ingehaald, kaart = '') {
-  const d = DROMEN[s.droom], laatste = s.level === 4, nog = mist(d);
+  const d = droomVan(s.droom, s.klas), laatste = s.level === 4, nog = mist(d);
   s.doelen.push(ok);
   toon(`${balk()}<p class="label">${REGELS.levels[s.level].naam}</p><h1 class="${ok ? 'goed' : ''}">${ok ? `Level ${s.level + 1} ${ingehaald ? 'toch ' : ''}gehaald!` : `Level ${s.level + 1} nog niet gehaald`}</h1>${kaart}
     ${ok ? '' : `<p>Je mist ${mist(doel(s))}. ${laatste ? '' : 'Je speelt gewoon verder: je droom kan nog lukken.'}</p>`}
@@ -218,12 +219,13 @@ function levelUitslag(ok, ingehaald, kaart = '') {
 }
 
 function einde() {
-  const d = DROMEN[s.droom], win = gehaald(s), levels = s.doelen.filter(Boolean).length, top = belangrijk(s);
-  const uitslag = [`Mijn toekomst, vmbo klas 3-4 ${s.niveau}`, `Droom: ${d.naam.toLowerCase()}, ${win ? 'gehaald' : 'nog niet gehaald'}`, `Levels gehaald: ${levels} van de 5`, `Vragen goed: ${s.goed} van de ${s.vragen}`].join('\n');
+  const d = droomVan(s.droom, s.klas), win = gehaald(s), levels = s.doelen.filter(Boolean).length, top = belangrijk(s);
+  const uitslag = [`Mijn toekomst, vmbo klas ${s.klas} ${s.niveau}`, `Droom: ${d.naam.toLowerCase()}, ${win ? 'gehaald' : 'nog niet gehaald'}`, `Levels gehaald: ${levels} van de 5`, `Vragen goed: ${s.goed} van de ${s.vragen}`].join('\n');
   toon(`${TERUG}${tafereel(s.droom, win ? 'Gelukt!' : 'Ik ben er bijna', 4, win ? 'blij' : 'neutraal')}<h1 class="${win ? 'goed' : ''}">${ik.naam ? `${ik.naam}, je` : 'Je'} ${win ? 'droom is gehaald!' : 'bent al een eind op weg'}</h1>
     <p>${win ? d.gelukt : `Voor ${d.naam.toLowerCase()} mis je nog ${mist(d)}.`} Je haalde ${levels} van de 5 levels en had ${s.goed} van de ${s.vragen} vragen goed.</p>${meters()}
     ${top.length ? `<div class="kaart"><h2>Deze keuzes telden het meest</h2><ol>${top.map((x) => `<li><b>${x.titel}:</b> ${x.keuze}${chips({ g: Math.round(x.g), r: x.r })}</li>`).join('')}</ol><p>Wat zou je de volgende keer anders doen?</p></div>` : ''}
-    <div class="knoppen"><button id="weer">Speel opnieuw</button><button id="deel" class="wit">Deel je uitslag</button></div>
+    ${win ? '' : `<div class="kaart"><h2>Tip voor de volgende keer</h2><p>${tip(s)}</p></div>`}
+    <div class="knoppen"><button id="weer">${win ? 'Speel opnieuw' : 'Speel nog eens, met andere vragen'}</button><button id="deel" class="wit">Deel je uitslag</button></div>
     <p class="zacht">Vragen over geld in het echt? Praat met je mentor, of kijk op <a href="https://www.nibud.nl" target="_blank" rel="noopener">nibud.nl</a> of bij je gemeente.</p>`);
   $('#weer').onclick = start;
   $('#deel').onclick = async () => {

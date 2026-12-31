@@ -3,7 +3,8 @@ const vak = document.getElementById('scherm');
 const haal = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const zet = (k, w) => { try { localStorage.setItem(k, w); } catch {} };
 const $ = (q) => vak.querySelector(q), alle = (q) => [...vak.querySelectorAll(q)];
-let s, niveau = haal('mijn-gemeente-niveau') === 'gt' ? 'gt' : 'bk', belofte = null;
+const KLASSEN = [['bk', '3'], ['gt', '3'], ['bk', '4'], ['gt', '4']];
+let s, niveau = haal('mijn-gemeente-niveau') === 'gt' ? 'gt' : 'bk', klas = haal('mijn-gemeente-klas') === '4' ? '4' : '3', belofte = null;
 
 /* Het figuurtje en de naam uit Mijn toekomst, als die op dit toestel staan. */
 try {
@@ -12,8 +13,10 @@ try {
   ik.naam = String(w.naam || '').replace(/[<>&"]/g, '').trim().slice(0, 14);
 } catch {}
 /* Record en waargemaakte beloftes, per niveau. Alleen op dit toestel. */
-const record = () => Number(haal(`mijn-gemeente-record-${niveau}`)) || 0;
-const gelukt = () => (haal(`mijn-gemeente-beloftes-${niveau}`) || '').split(',').filter((b) => BELOFTES[b]);
+/* Klas 3 gebruikt de oude plek, zodat een bestaand record blijft staan. */
+const plek = (n) => `mijn-gemeente-${n}-${niveau}${klas === '4' ? '4' : ''}`;
+const record = () => Number(haal(plek('record'))) || 0;
+const gelukt = () => (haal(plek('beloftes')) || '').split(',').filter((b) => BELOFTES[b]);
 
 const vast = (t) => t.replace(/€ (?=\d)/g, '€\u00a0');
 function toon(html) {
@@ -26,7 +29,7 @@ const deel = (n, van) => Math.max(0, Math.min(100, Math.round(n / van * 100)));
 const meter = (naam, waarde, n, van, tekst) => `<div class="meter"><div><span>${naam}</span><b>${waarde}</b></div><div class="lijn${n >= van ? ' vol' : ''}"><i style="width:${deel(n, van)}%"></i></div><small>Doel: ${tekst || van}</small></div>`;
 function meters() {
   const d = doel(s), b = BELOFTES[s.belofte];
-  return `<div class="meters drie">${meter('Geld', miljoen(s.kas, true), s.kas, d.geld, miljoen(d.geld, true))}${meter('Tevreden', tevreden(s), tevreden(s), d.tevreden)}${meter(b.naam, s.punten, s.punten, b.doel)}</div>`;
+  return `<div class="meters drie">${meter('Geld', miljoen(s.kas, true), s.kas, d.geld, miljoen(d.geld, true))}${meter('Tevreden', tevreden(s), tevreden(s), d.tevreden)}${meter(b.naam, s.punten, s.punten, nodig(s))}</div>`;
 }
 const pad = () => `<div class="pad vier" role="img" aria-label="Jaar ${s.jaar + 1} van 4">${[0, 1, 2, 3].map((i) => `<i class="${i < s.jaar ? (s.doelen[i] ? 'af' : 'net') : i === s.jaar ? 'nu' : ''}"></i>`).join('')}</div>`;
 const balk = () => `<div class="balk"><span>Jaar ${s.jaar + 1} van 4</span><span class="rechts">${pad()}${OPNIEUW}</span></div>${meters()}`;
@@ -53,13 +56,13 @@ function start() {
   const r = record(), af = gelukt();
   toon(`${TERUG}${tafereel('gemeentehuis', 'Ik heb een plan!', null)}<h1>Mijn gemeente</h1>
     <p>${ik.naam ? `Hoi ${ik.naam}! ` : ''}Je bent de nieuwe wethouder en gaat over het geld. Maak in vier jaar je belofte waar.</p>
-    <div class="klassen" role="group" aria-label="Kies je niveau">${['bk', 'gt'].map((k) => `<button data-k="${k}" aria-pressed="${k === niveau}">${k === 'bk' ? 'Vmbo klas 3-4 bk' : 'Vmbo klas 3-4 gt'}</button>`).join('')}</div>
+    <div class="klassen rij2" role="group" aria-label="Kies je klas">${KLASSEN.map(([n, j]) => `<button data-k="${n}" data-j="${j}" aria-pressed="${n === niveau && j === klas}">Vmbo klas ${j} ${n}</button>`).join('')}</div>
     ${r ? `<p class="kop"><b>Jouw record: een ${komma(r)}</b></p>` : ''}<h2>Kies je belofte</h2>
     <div class="dromen">${Object.entries(BELOFTES).map(([k, b]) => `<button class="droom" data-d="${k}" aria-pressed="${k === belofte}">${kaartje(k)}<span>${b.titel}${af.includes(k) ? '<small class="af">Waargemaakt</small>' : ''}</span></button>`).join('')}</div>
     <div class="knoppen"><button id="ga"${belofte ? '' : ' disabled'}>Start</button><button id="uitleg" class="tekstknop">Hoe werkt het?</button></div>`);
-  alle('[data-k]').forEach((k) => { k.onclick = () => { niveau = k.dataset.k; zet('mijn-gemeente-niveau', niveau); start(); }; });
+  alle('[data-k]').forEach((k) => { k.onclick = () => { niveau = k.dataset.k; klas = k.dataset.j; zet('mijn-gemeente-niveau', niveau); zet('mijn-gemeente-klas', klas); start(); }; });
   alle('[data-d]').forEach((k) => { k.onclick = () => { belofte = k.dataset.d; alle('[data-d]').forEach((x) => x.setAttribute('aria-pressed', x === k)); $('#ga').disabled = false; }; });
-  const begin = () => { s = nieuwSpel(belofte, niveau); jaarStart(); };
+  const begin = () => { s = nieuwSpel(belofte, niveau, klas); jaarStart(); };
   $('#ga').onclick = () => { if (haal('mijn-gemeente-uitleg')) return begin(); rondleiding(begin); };
   $('#uitleg').onclick = () => rondleiding(start);
 }
@@ -70,7 +73,7 @@ function rondleiding(klaar) {
     { beeld: tafereel('zwembad', 'Dit wil ik!', 0), kop: 'Kies je plannen', tekst: 'Elk jaar krijg je geld. Jij kiest wat je ermee doet. Veel plannen kosten daarna elk jaar geld.' },
     { beeld: mensen([75, 68, 42, 55]), kop: 'Vier inwoners', tekst: 'Een scholier, een ouder, een oudere en een winkelier. Ze willen niet allemaal hetzelfde.' },
     { beeld: `<div class="meters drie">${meter('Geld', miljoen(0.6, true), 0.6, 1, miljoen(1, true))}${meter('Tevreden', 65, 65, 61)}${meter('Groen', 2, 2, 5)}</div>`, kop: 'Drie meters', tekst: 'Houd geld achter de hand, want er gebeurt altijd iets. Houd je inwoners tevreden. En denk aan je belofte.' },
-    { beeld: tafereel('brief', 'Een acht!', 3), kop: 'Je krijgt een cijfer', tekst: 'Na vier jaar geven je inwoners je een cijfer. Mis je het doel van een jaar? Dan krijg je één kans om in te halen.' },
+    { beeld: tafereel('brief', 'Een acht!', 3), kop: 'Je krijgt een cijfer', tekst: 'Na vier jaar geven je inwoners je een cijfer. Mis je het doel van een jaar? Dan krijg je één kans om in te halen. In klas 4 is het moeilijker: dan moet je ook het laatste jaar halen.' },
   ];
   let i = 0;
   const einde = () => { zet('mijn-gemeente-uitleg', '1'); klaar(); };
@@ -86,9 +89,9 @@ function rondleiding(klaar) {
 
 function jaarStart() {
   const d = doel(s);
-  toon(`${balk()}${gemeente(s)}<div class="kaart"><h1>Jaar ${s.jaar + 1}</h1><table><tr><td>Nieuw geld</td><td class="goed">+ ${miljoen(REGELS.inkomen)}</td></tr>
+  toon(`${balk()}${gemeente(s)}<div class="kaart"><h1>Jaar ${s.jaar + 1}</h1><table><tr><td>Nieuw geld</td><td class="goed">+ ${miljoen(s.st.inkomen)}</td></tr>
     ${s.vast ? `<tr><td>Kosten van eerdere keuzes</td><td class="${s.vast > 0 ? 'fout' : 'goed'}">${s.vast > 0 ? '−' : '+'} ${miljoen(Math.abs(s.vast))}</td></tr>` : ''}<tr class="totaal"><td>Dit heb je nu</td><td>${miljoen(s.kas)}</td></tr></table>
-    <p><b>Je doel:</b> tevreden op ${d.tevreden} en nog ${miljoen(d.geld)} over aan het eind van het jaar.</p><button id="ga">Kies je plannen</button></div>`);
+    <p><b>Je doel:</b> tevreden op ${d.tevreden} en nog ${miljoen(d.geld)} over aan het eind van het jaar.${s.klas === '4' && s.jaar === REGELS.jaren - 1 ? ' Dit is het laatste jaar. Haal je dit doel, dan telt je belofte.' : ''}</p><button id="ga">Kies je plannen</button></div>`);
   $('#ga').onclick = plannen;
 }
 
@@ -171,8 +174,9 @@ function jaarEinde() {
   $('#niet').onclick = () => jaarUitslag(true);
 }
 function jaarUitslag(ingehaald) {
-  const ok = doelGehaald(s), laatste = s.jaar === REGELS.jaren - 1, b = BELOFTES[s.belofte], nog = b.doel - s.punten;
+  const ok = doelGehaald(s), laatste = s.jaar === REGELS.jaren - 1, b = BELOFTES[s.belofte], nog = nodig(s) - s.punten;
   s.doelen.push(ok);
+  if (!ok) { s.gemist = s.gemist || { geld: 0, tevreden: 0 }; for (const [m, n] of [['geld', s.kas], ['tevreden', tevreden(s)]]) if (n < doel(s)[m]) s.gemist[m]++; }
   toon(`${balk()}${gemeente(s)}<h1 class="${ok ? 'goed' : ''}">Jaar ${s.jaar + 1} ${ok ? `${ingehaald ? 'toch ' : ''}gehaald!` : 'nog niet gehaald'}</h1>
     ${ok ? '' : `<p>Je mist ${mist()}. ${laatste ? '' : 'Je gaat gewoon verder: je belofte kan nog lukken.'}</p>`}
     ${s.kas < 0 ? '<p>Je hebt een tekort. De provincie kijkt nu mee met je begroting.</p>' : ''}
@@ -182,17 +186,18 @@ function jaarUitslag(ingehaald) {
 }
 
 function einde() {
-  const b = BELOFTES[s.belofte], win = waargemaakt(s), c = cijfer(s), oud = record(), nieuw = c > oud, jaren = s.doelen.filter(Boolean).length, top = belangrijk(s);
-  if (nieuw) zet(`mijn-gemeente-record-${niveau}`, c);
-  if (win) zet(`mijn-gemeente-beloftes-${niveau}`, [...new Set([...gelukt(), s.belofte])].join(','));
+  const b = BELOFTES[s.belofte], win = gewonnen(s), c = cijfer(s), oud = record(), nieuw = c > oud, jaren = s.doelen.filter(Boolean).length, top = belangrijk(s);
+  if (nieuw) zet(plek('record'), c);
+  if (win) zet(plek('beloftes'), [...new Set([...gelukt(), s.belofte])].join(','));
   const af = gelukt(), over = Object.keys(BELOFTES).filter((k) => !af.includes(k));
-  const uitslag = [`Mijn gemeente, vmbo klas 3-4 ${s.niveau}`, `Cijfer van mijn inwoners: ${komma(c)}`, `Belofte: ${b.titel.toLowerCase()}, ${win ? 'waargemaakt' : 'nog niet waargemaakt'}`, `Jaren gehaald: ${jaren} van de 4`].join('\n');
+  const uitslag = [`Mijn gemeente, vmbo klas ${s.klas} ${s.niveau}`, `Cijfer van mijn inwoners: ${komma(c)}`, `Belofte: ${b.titel.toLowerCase()}, ${win ? 'waargemaakt' : 'nog niet waargemaakt'}`, `Jaren gehaald: ${jaren} van de 4`].join('\n');
   toon(`${TERUG}${gemeente(s)}<h1>${ik.naam ? `${ik.naam}, je` : 'Je'} inwoners geven je een</h1><p class="cijfer">${komma(c)}</p>
     ${nieuw ? '<p class="kop goed"><b>Nieuw record!</b></p>' : `<p class="kop"><b>Jouw record: een ${komma(oud)}</b></p>`}${mensen(s.m)}
-    <p>${win ? `<b class="goed">Je belofte is waargemaakt.</b> ${b.gelukt}` : `<b>Je belofte is nog niet gelukt.</b> Je miste nog ${b.doel - s.punten} ${b.doel - s.punten === 1 ? 'punt' : 'punten'} voor ${b.titel.toLowerCase()}.`} Je haalde ${jaren} van de 4 jaren en had ${s.goed} van de ${s.vragen} vragen goed.</p>
+    <p>${win ? `<b class="goed">Je belofte is waargemaakt.</b> ${b.gelukt}` : waargemaakt(s) ? `<b>Je belofte is gelukt, maar het laatste jaar nog niet.</b> Je miste nog ${mist()}.` : `<b>Je belofte is nog niet gelukt.</b> Je miste nog ${nodig(s) - s.punten} ${nodig(s) - s.punten === 1 ? 'punt' : 'punten'} voor ${b.titel.toLowerCase()}.`} Je haalde ${jaren} van de 4 jaren en had ${s.goed} van de ${s.vragen} vragen goed.</p>
+    ${win ? '' : `<div class="kaart"><h2>Tip voor de volgende keer</h2><p>${tip(s)}</p></div>`}
     <div class="kaart"><h2>Deze keuzes telden het meest</h2><ol>${top.map((x) => `<li><b>${x.titel}</b>${x.keuze ? `: ${x.keuze}` : ''}${chips({ g: x.g, t: Math.round(x.t) })}</li>`).join('')}</ol></div>
     <p>${over.length ? `Je maakte ${af.length} van de 4 beloftes waar.` : 'Je maakte alle 4 de beloftes waar!'}</p>
-    <div class="knoppen"><button id="weer">Speel opnieuw</button><button id="deel" class="wit">Deel je uitslag</button></div>`);
+    <div class="knoppen"><button id="weer">${win ? 'Speel opnieuw' : 'Speel nog eens, met andere vragen'}</button><button id="deel" class="wit">Deel je uitslag</button></div>`);
   $('#weer').onclick = () => { belofte = null; start(); };
   $('#deel').onclick = async () => {
     const app = window.webkit?.messageHandlers?.deel;

@@ -40,7 +40,7 @@ function gooi(kas, kans = Math.random) {
   if (v.arm && kas < 60) Object.assign(v, { tekst: v.arm, reparatie: 0, loon: 0, kort: v.ziek ? 'een vriend staat in je kraam. Hooguit 30 verkopen.' : 'een vriend maakt hem gratis.' });
   return v;
 }
-const huurVan = (dag) => dag.worp?.gratis ? 0 : REGELS.huur, loonVan = (dag) => dag.worp?.loon ?? REGELS.loon;
+const huurVan = (dag) => dag.worp?.gratis ? 0 : dag.huur || REGELS.huur, loonVan = (dag) => dag.worp?.loon ?? REGELS.loon;
 
 /* vanaf = eerste dag (0 = dag 1). weer = hoeveel euro mensen er bij dat weer meer of minder voor over hebben. */
 const PRODUCTEN = {
@@ -52,9 +52,12 @@ const PRODUCTEN = {
 /* Per klas: startgeld, wat er meedoet en welke sommen er komen: de eerste vijf op dag 1-5, de rest op dag 6-10. De volgorde daarbinnen wisselt per spel. */
 const NIVEAUS = {
   2: { naam: 'Vmbo klas 2', start: 100, sommen: ['omzet', 'kosten', 'winst', 'omzet', 'winst', 'kosten', 'winst', 'omzet', 'winst', 'winst'] },
-  bk: { naam: 'Vmbo klas 3-4 bk', start: 100, markt: true, sommen: ['omzet', 'inkoopwaarde', 'brutowinst', 'bedrijfskosten', 'nettowinst', 'omzet', 'brutowinst', 'nettowinst', 'bedrijfskosten', 'nettowinst'] },
-  gt: { naam: 'Vmbo klas 3-4 gt', start: 50, markt: true, btw: true, sommen: ['omzet', 'brutowinst', 'bedrijfskosten', 'marktaandeel', 'nettowinst', 'btw', 'brutowinst2', 'marktaandeel', 'nettowinst2', 'nettowinst2'] },
+  bk: { naam: 'Vmbo klas 3 bk', start: 100, markt: true, sommen: ['omzet', 'inkoopwaarde', 'brutowinst', 'bedrijfskosten', 'nettowinst', 'omzet', 'brutowinst', 'nettowinst', 'bedrijfskosten', 'nettowinst'] },
+  gt: { naam: 'Vmbo klas 3 gt', start: 50, markt: true, gooit: true, btw: true, sommen: ['omzet', 'brutowinst', 'bedrijfskosten', 'marktaandeel', 'nettowinst', 'btw', 'brutowinst2', 'marktaandeel', 'nettowinst2', 'nettowinst2'] },
 };
+/* Klas 4 is moeilijker: duurdere plek, de dobbelsteen ook bij bk, en een doel dat niet altijd lukt. */
+NIVEAUS.bk4 = { ...NIVEAUS.bk, naam: 'Vmbo klas 4 bk', huur: 15, gooit: true, doel: 450 };
+NIVEAUS.gt4 = { ...NIVEAUS.gt, naam: 'Vmbo klas 4 gt', huur: 15, doel: 350 };
 const cent = (n) => Math.round(n * 100) / 100;
 
 function schud(lijst, kans) {
@@ -78,7 +81,7 @@ function maakDagen(kans = Math.random, niveau = '2') {
   const markt = NIVEAUS[niveau].markt;
   const weer = ['wolk', 'zon', ...schud(['zon', 'zon', 'wolk', 'wolk', 'wolk', 'regen', 'regen', 'regen'], kans)];
   const nieuws = [null, null, ...schud([...REGELS.nieuws.map((n) => markt && n.schuif ? null : n), null, null, null], kans)];
-  return weer.map((w, i) => ({ weer: w, nieuws: nieuws[i], ander: markt ? (i ? REGELS.opslagAnder[Math.floor(kans() * 3)] : 1.5) : null }));
+  return weer.map((w, i) => ({ weer: w, nieuws: nieuws[i], huur: NIVEAUS[niveau].huur || REGELS.huur, ander: markt ? (i ? REGELS.opslagAnder[Math.floor(kans() * 3)] : 1.5) : null }));
 }
 
 function verwacht(dag, extras) {

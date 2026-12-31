@@ -41,7 +41,7 @@ function rondleiding(klaar) {
     { beeld: wereld('zon', [], '', false, false, 'limonade'), kop: 'Kijk naar het weer', tekst: 'Elke dag zie je het weer en hoeveel mensen je verwacht. Bij zon wil iedereen limonade, bij regen iets warms.' },
     { beeld: '<div class="kaart"><div class="kiezer"><b>Limonade</b><span></span><output>30</output><span></span></div><div class="kiezer"><b>Prijs</b><span></span><output>€\u00a02</output><span></span></div></div>', kop: 'Kies hoeveel en welke prijs', tekst: 'Wat je niet verkoopt, gooi je weg. Is je prijs te hoog? Dan lopen mensen door.' },
     { beeld: wereld('wolk', ['bord'], '', false, false, 'tosti'), kop: 'Reken je dag uit', tekst: `Na elke dag maak je één som. In één keer goed: ${euro(REGELS.bonus)} bonus. Je mag de rekenmachine gebruiken.` },
-    { beeld: wereld('zon', ['bord', 'parasol'], '', false, false, 'limonade'), kop: `Maak zoveel mogelijk ${winst}`, tekst: `Je hebt ${REGELS.dagen} dagen. Met een reclamebord of parasol trek je meer klanten.${n.btw ? ' Om de dag gooi je met de dobbelsteen: pech, geluk of niks.' : ''}` },
+    { beeld: wereld('zon', ['bord', 'parasol'], '', false, false, 'limonade'), kop: `Maak zoveel mogelijk ${winst}`, tekst: `Je hebt ${REGELS.dagen} dagen. Met een reclamebord of parasol trek je meer klanten.${n.gooit ? ' Om de dag gooi je met de dobbelsteen: pech, geluk of niks.' : ''}` },
   ];
   let i = 0;
   const einde = () => { zet('mijn-kraam-uitleg', '1'); klaar(); };
@@ -59,8 +59,8 @@ function start() {
   klok.forEach(clearTimeout);
   const r = lees(), n = NIVEAUS[klas];
   toon(`${TERUG}${wereld('zon', [])}<h1>Mijn kraam</h1>
-    <div class="klassen" role="group" aria-label="Kies je klas">${['2', 'bk', 'gt'].map((k) => `<button data-k="${k}" aria-pressed="${k === klas}">${NIVEAUS[k].naam}</button>`).join('')}</div>
-    <p>Je hebt ${euro(n.start)} en een limonadekraam. Hoeveel ${n.markt ? 'nettowinst' : 'winst'} maak jij in ${REGELS.dagen} dagen?</p>
+    <div class="klassen" role="group" aria-label="Kies je klas">${['2', 'bk', 'gt', 'bk4', 'gt4'].map((k) => `<button data-k="${k}" aria-pressed="${k === klas}">${NIVEAUS[k].naam}</button>`).join('')}</div>
+    <p>Je hebt ${euro(n.start)} en een limonadekraam. Hoeveel ${n.markt ? 'nettowinst' : 'winst'} maak jij in ${REGELS.dagen} dagen?${n.doel ? ` Je doel is ${euro(n.doel)}. Dat lukt niet altijd.` : ''}</p>
     ${r ? `<p class="kop"><b>Jouw record: ${euro(r)}</b></p>` : ''}<button id="ga">Start</button><button id="uitleg" class="tekstknop">Hoe werkt het?</button>`);
   vak.querySelectorAll('[data-k]').forEach((k) => { k.onclick = () => { klas = k.dataset.k; zet(KLAS, klas); start(); $(`[data-k="${klas}"]`).focus(); }; });
   $('#uitleg').onclick = () => rondleiding(start);
@@ -98,7 +98,7 @@ function kies() {
     ${s.n.markt && !ziek ? knop('hulp', 'Hulp voor vandaag', `Alleen verkoop je er hooguit ${REGELS.alleen}`, euro(REGELS.loon)) : ''}
     ${teKoop.map((x) => knop(x, REGELS.extra[x].naam, REGELS.extra[x].tekst, euro(REGELS.extra[x].prijs))).join('')}
     ${s.n.btw && !s.dag ? knop('lening', `${euro(REGELS.lening)} lenen`, `Na dag ${REGELS.dagen} betaal je ${euro(REGELS.terug)} terug`, `+ ${euro(REGELS.lening)}`) : ''}
-    <p class="zacht">${dag.worp?.gratis ? 'De huur van je plek is vandaag gratis.' : `De huur van je plek is ${euro(REGELS.huur)} per dag.`} Wat overblijft, gooi je weg.</p>
+    <p class="zacht">${dag.worp?.gratis ? 'De huur van je plek is vandaag gratis.' : `De huur van je plek is ${euro(dag.huur)} per dag.`} Wat overblijft, gooi je weg.</p>
     <button id="open">Open je kraam</button>`);
   const teken = () => {
     const ex = [...s.extras, ...nieuw], n = verwacht(dag, ex);
@@ -289,9 +289,9 @@ function bon(u, v, ineens, fout) {
       <tr class="totaal"><td>${s.n.markt ? (u.winst < 0 ? 'Nettoverlies' : 'Nettowinst') : u.winst < 0 ? 'Verlies' : 'Winst'}</td><td class="${u.winst < 0 ? 'fout' : 'goed'}">${euro(Math.abs(u.winst))}</td></tr>
       ${bonus ? `<tr><td>Bonus voor je som</td><td>${euro(bonus)}</td></tr>` : ''}</table></div>
     <button id="verder"></button>`);
-  const platzak = s.kas < REGELS.huur + REGELS.stap * PRODUCTEN.limonade.inkoop, laatste = s.dag === REGELS.dagen - 1;
+  const platzak = s.kas < (s.n.huur || REGELS.huur) + REGELS.stap * PRODUCTEN.limonade.inkoop, laatste = s.dag === REGELS.dagen - 1;
   $('#verder').textContent = laatste || platzak ? 'Bekijk je resultaat' : 'Naar de volgende dag';
-  $('#verder').onclick = () => { if (laatste || platzak) return einde(platzak && !laatste); s.dag++; if (s.n.btw && REGELS.gooien.includes(s.dag)) gooien(); else kies(); };
+  $('#verder').onclick = () => { if (laatste || platzak) return einde(platzak && !laatste); s.dag++; if (s.n.gooit && REGELS.gooien.includes(s.dag)) gooien(); else kies(); };
 }
 
 function tip() {
@@ -307,20 +307,20 @@ function tip() {
 }
 
 function einde(platzak) {
-  const krediet = s.geleend ? REGELS.terug - REGELS.lening : 0, winst = cent(s.verslag.reduce((n, u) => n + u.winst, 0) - krediet), oud = lees(), record = winst > oud;
+  const krediet = s.geleend ? REGELS.terug - REGELS.lening : 0, winst = cent(s.verslag.reduce((n, u) => n + u.winst, 0) - krediet), oud = lees(), record = winst > oud, doel = s.n.doel, gehaald = !platzak && winst >= doel;
   if (record) bewaar(winst);
   /* Winst en verlies op dezelfde schaal: 80 pixels omhoog, 40 omlaag. */
   const top = Math.max(1, ...s.verslag.map((u) => Math.max(u.winst, -u.winst * 2)));
   const f = [...s.fouten], lastig = f.join(' en ').replace(/ en (?=.* en )/g, ', '), dagen = s.verslag.length, soort = winst < 0 ? 'verlies' : s.n.markt ? 'nettowinst' : 'winst';
   /* Geen naam erin: de docent ziet aan de afzender van wie het is. */
-  const uitslag = [`Mijn kraam, ${s.n.naam.toLowerCase()}`, `${euro(Math.abs(winst))} ${soort} in ${dagen} ${dagen === 1 ? 'dag' : 'dagen'}${platzak ? ' (geld op)' : ''}`, `Sommen in één keer goed: ${s.ineens} van de ${dagen}`, ...(f.length ? [`Nog lastig: ${lastig}`] : []), 'https://economievoorvmbo.nl/mijn-kraam/'].join('\n').replace(/\u00a0/g, ' ');
+  const uitslag = [`Mijn kraam, ${s.n.naam.toLowerCase()}`, `${euro(Math.abs(winst))} ${soort} in ${dagen} ${dagen === 1 ? 'dag' : 'dagen'}${platzak ? ' (geld op)' : ''}`, `Sommen in één keer goed: ${s.ineens} van de ${dagen}`, ...(doel ? [`Doel van ${euro(doel)}: ${gehaald ? 'gehaald' : 'nog niet gehaald'}`] : []), ...(f.length ? [`Nog lastig: ${lastig}`] : []), 'https://economievoorvmbo.nl/mijn-kraam/'].join('\n').replace(/\u00a0/g, ' ');
   toon(`${TERUG}${wereld(platzak ? 'regen' : 'zon', s.extras, '', platzak, false, s.product)}
-    <h1>${platzak ? 'Je geld is op' : record ? 'Nieuw record!' : 'Klaar!'}</h1>
+    <h1>${platzak ? 'Je geld is op' : gehaald ? 'Je doel is gehaald!' : record ? 'Nieuw record!' : 'Klaar!'}</h1>
     <p class="groot ${winst < 0 ? 'fout' : 'goed'}">${euro(Math.abs(winst))} ${soort}</p>
-    ${krediet ? `<p>Je lening kostte je ${euro(krediet)} aan kredietkosten. Die zijn er al af.</p>` : ''}<p>${oud && !record ? `Jouw record is ${euro(oud)}. ` : ''}Je rekende ${s.ineens} van de ${s.verslag.length} ${s.verslag.length === 1 ? 'som' : 'sommen'} in één keer goed.</p>
+    ${doel ? `<p>${gehaald ? `Je doel was ${euro(doel)}. Goed ondernomen!` : `Je doel was ${euro(doel)}. Je miste nog ${euro(cent(doel - winst))}.`}</p>` : ''}${krediet ? `<p>Je lening kostte je ${euro(krediet)} aan kredietkosten. Die zijn er al af.</p>` : ''}<p>${oud && !record ? `Jouw record is ${euro(oud)}. ` : ''}Je rekende ${s.ineens} van de ${s.verslag.length} ${s.verslag.length === 1 ? 'som' : 'sommen'} in één keer goed.</p>
     <div class="kaart"><h2>${s.n.markt ? 'Nettowinst' : 'Winst'} per dag</h2><div class="staven">${s.verslag.map((u, i) => `<div class="staaf" role="img" aria-label="Dag ${i + 1}: ${euro(Math.abs(u.winst))} ${u.winst < 0 ? 'verlies' : 'winst'}">${u.winst < 0 ? `<span></span><i class="min" style="height:${Math.max(3, -u.winst / top * 80)}px"></i>` : `<i style="height:${Math.max(3, u.winst / top * 80)}px"></i><span></span>`}<span>${i + 1}</span></div>`).join('')}</div><p>${tip()}</p></div>
-    ${f.length ? `<p>Nog lastig: ${lastig}. <a href="https://economievoorvmbo.nl/?leerling&niveau=${klas}#/rekentrainer/${s.fouten.size > 1 || !{ btw: 1, marktaandeel: 1 }[f[0]] ? 'winst' : f[0] === 'btw' ? 'btw' : 'productie'}" target="_blank" rel="noopener">Oefen dit in de economietrainer</a></p>` : ''}
-    <button id="weer">Speel opnieuw</button><button id="deel" class="wit">Deel je uitslag</button>`);
+    ${f.length ? `<p>Nog lastig: ${lastig}. <a href="https://economievoorvmbo.nl/?leerling&niveau=${klas.replace('4', '')}#/rekentrainer/${s.fouten.size > 1 || !{ btw: 1, marktaandeel: 1 }[f[0]] ? 'winst' : f[0] === 'btw' ? 'btw' : 'productie'}" target="_blank" rel="noopener">Oefen dit in de economietrainer</a></p>` : ''}
+    <button id="weer">${doel && !gehaald ? 'Speel nog eens, met andere vragen' : 'Speel opnieuw'}</button><button id="deel" class="wit">Deel je uitslag</button>`);
   $('#weer').onclick = start;
   $('#deel').onclick = () => deel(uitslag);
 }

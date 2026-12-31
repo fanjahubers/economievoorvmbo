@@ -96,3 +96,6 @@ dialog { margin: auto; width: min(340px, calc(100% - 32px)); border: 0; border-r
 #toetsen.groot button { grid-column: span 5; grid-row: auto; padding: 0; } #toetsen.groot button:nth-of-type(-n+5) { grid-column: span 4; }
 .reken #toetsen :is([data-t='^'], [data-t='('], [data-t=')']) { background: #E8F3EC; border-color: #E8F3EC; }
 #toetsen i { font-style: italic; pointer-events: none; } #toetsen sup { font-size: .65em; line-height: 0; }
+
+/* Klas en niveau kiezen: twee naast elkaar */
+.rij2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; } .rij2 button { padding: 8px 6px; }

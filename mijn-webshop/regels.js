@@ -1,6 +1,11 @@
 /* Mijn webshop: de spelregels, zonder scherm. Geld in euro's, sterren in tienden (30 = 3,0 sterren). */
 const REGELS = { kas: 1000, sterren: 30, slijt: 1, bonus: 50, keer: 6, lening: 400, terug: 440, exportVanaf: 3,
   geld: [1100, 1300, 1550, 1800, 2050, 2300], doelSterren: [31, 33, 35, 36, 37, 38] };
+/* Klas 4 is moeilijker: hogere doelen en een kleinere inhaalkans. */
+const STAND = {
+  3: { geld: REGELS.geld, doelSterren: REGELS.doelSterren, inhaal: 1 },
+  4: { geld: [1150, 1400, 1700, 2000, 2300, 2600], doelSterren: [32, 34, 36, 38, 39, 40], inhaal: 0.6 },
+};
 /* Eén keer per bestelling inhalen. */
 const INHAAL = {
   zuinig: { k: 'Goedkoper inpakken', g: 120, s: -3 },
@@ -9,8 +14,8 @@ const INHAAL = {
 const VERVOER = { weg: 'Vrachtwagen', boot: 'Schip', vlieg: 'Vliegtuig' };
 function schud(l, kans = Math.random) { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(kans() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-function nieuwSpel(product, doel, niveau, kans = Math.random) {
-  const s = { product, doel, niveau, kans, nr: 0, kas: REGELS.kas, schuld: 0, st: REGELS.sterren, recht: 10, punten: 0, landen: [], doelen: [], goed: 0, vragen: 0, log: [], geweest: [], stand: {} };
+function nieuwSpel(product, doel, niveau, klas = '3', kans = Math.random) {
+  const s = { product, doel, niveau, klas, st4: STAND[klas], kans, nr: 0, kas: REGELS.kas, schuld: 0, st: REGELS.sterren, recht: 10, punten: 0, landen: [], doelen: [], goed: 0, vragen: 0, log: [], geweest: [], stand: {} };
   for (const m in MUNTEN) s.stand[m] = Math.floor(kans() * 3);
   startKeer(s);
   return s;
@@ -72,12 +77,24 @@ function verkoop(s, markt = 'NL') {
   return { stuks, omzet, extra, winst, s: s.st - v };
 }
 const eigen = (s) => s.kas - s.schuld;
-const doel = (s) => ({ geld: REGELS.geld[s.nr], st: REGELS.doelSterren[s.nr] });
+const doel = (s) => ({ geld: s.st4.geld[s.nr], st: s.st4.doelSterren[s.nr] });
 const doelGehaald = (s) => eigen(s) >= doel(s).geld && s.st >= doel(s).st;
 const kanInhalen = (s, i) => s.kas + INHAAL[i].g >= 0;
-const inhaalGevolg = (s, i) => ({ g: INHAAL[i].g, s: Math.max(10, Math.min(50, s.st + INHAAL[i].s)) - s.st });
-function haalIn(s, i) { s.kas += INHAAL[i].g; ster(s, INHAAL[i].s); }
-const gelukt = (s) => s.punten >= DOELEN[s.doel].nodig;
+/* In klas 4 levert inhalen minder op; wat het kost blijft gelijk. */
+const inhaal = (s, i) => { const f = (n) => n > 0 ? n * s.st4.inhaal : n; return { g: Math.round(f(INHAAL[i].g) / 10) * 10, s: Math.round(f(INHAAL[i].s)) }; };
+const inhaalGevolg = (s, i) => { const x = inhaal(s, i); return { g: x.g, s: Math.max(10, Math.min(50, s.st + x.s)) - s.st }; };
+function haalIn(s, i) { const x = inhaal(s, i); s.kas += x.g; ster(s, x.s); }
+const nodig = (s) => DOELEN[s.doel].nodig + (s.klas === '4' && ['snel', 'grens'].includes(s.doel) ? 1 : 0);
+const gelukt = (s) => s.punten >= nodig(s);
+/* Einddoel: je eigen doel. In klas 4 moet je ook de laatste bestelling halen. */
+const gewonnen = (s) => gelukt(s) && (s.klas === '3' || !!s.doelen[REGELS.keer - 1]);
+/* Eén tip die past bij wat er in dit spel gebeurde. */
+function tip(s) {
+  const mist = s.gemist || { geld: 0, st: 0 };
+  if (!gelukt(s)) return { voordelig: 'Tel inkoop, vervoer en invoerrecht bij elkaar op. De laagste prijs per stuk is niet altijd de goedkoopste.', snel: 'Kijk bij elke leverancier hoeveel dagen het duurt. Tot en met vijf dagen telt als snel.', eerlijk: 'Bij elke bestelling heeft minstens één leverancier een keurmerk. Kies die wat vaker.', grens: 'Bestel en verkoop steeds in een ander land. Vanaf bestelling 4 kun je ook buiten Nederland verkopen.' }[s.doel];
+  if (mist.st > mist.geld) return 'Je klanten waren niet tevreden genoeg. Snel bezorgen en een keurmerk geven je meer sterren.';
+  return 'Je hield te weinig geld over. Let op de koers: met een dure euro koop je goedkoop in, met een goedkope euro verkoop je meer in het buitenland.';
+}
 const winst = (s) => eigen(s) - REGELS.kas;
 const belangrijk = (s) => [...s.log].sort((a, b) => Math.abs(b.g) + Math.abs(b.s) * 25 - Math.abs(a.g) - Math.abs(a.s) * 25).slice(0, 3);
 
