@@ -30,7 +30,7 @@ const IDEEEN = [
     ],
     materialen: ['Leerlingenblad (2 bladen)', 'Docentenhandleiding', 'Rekenmachine', 'Wisbordjes'],
     trucje: 'Speel eerst de escaperoom <a href="#/idee/escaperoom-overheid-begroting">Red de schatkist</a>. Dan kennen leerlingen Muntland al.',
-    lessonup: '',
+    lessonup: 'https://www.lessonup.com/nl/channel/economievoorvmbo/lesson/FA4EBrzQHu6B2JXrM',
     downloads: [{naam: 'Werkbladen (printen)', url: 'materiaal/les-staatsschuld.html'}, {naam: 'Docentenhandleiding (printen)', url: 'materiaal/les-staatsschuld-docentenhandleiding.html'}],
   },
   {
@@ -52,7 +52,7 @@ const IDEEEN = [
     ],
     materialen: ['Leerlingenblad (2 bladen)', 'Kaartjes (één set per groepje)', 'Docentenhandleiding', 'Schaar', 'Rekenmachine'],
     trucje: 'Geef eerst <a href="#/idee/les-hoe-werkt-een-bedrijf">Van garage naar bedrijf</a>. Leerlingen weten dan al wat aandelen zijn.',
-    lessonup: '',
+    lessonup: 'https://www.lessonup.com/nl/channel/economievoorvmbo/lesson/WA93k93PbGPqSZe7i',
     downloads: [{naam: 'Werkbladen (printen)', url: 'materiaal/les-fusie-en-overname.html'}, {naam: 'Docentenhandleiding (printen)', url: 'materiaal/les-fusie-en-overname-docentenhandleiding.html'}],
   },
   {
@@ -75,7 +75,7 @@ const IDEEEN = [
     ],
     materialen: ['Leerlingenblad (2 bladen)', 'Docentenhandleiding', 'Rekenmachine'],
     trucje: 'Geef eerst de rekenles <a href="#/idee/rekenen-omzet-en-winst">Omzet en winst</a>. Leerlingen kennen dan al het verschil tussen brutowinst en nettowinst.',
-    lessonup: '',
+    lessonup: 'https://www.lessonup.com/nl/channel/economievoorvmbo/lesson/sxoo2Qn3ctwX8yJ9m',
     downloads: [{naam: 'Werkbladen (printen)', url: 'materiaal/les-afschrijving.html'}, {naam: 'Docentenhandleiding (printen)', url: 'materiaal/les-afschrijving-docentenhandleiding.html'}],
   },
   {
