@@ -142,9 +142,9 @@ function vraag(q) {
     <form><label class="invoer">${eenheid === '€' ? '€' : ''}<input inputmode="decimal" autocomplete="off" aria-label="Jouw antwoord">${eenheid !== '€' ? eenheid : ''}</label><button>Klaar</button></form>
     <p id="hulp" role="status">${q.n === 2 ? 'Rond af op twee cijfers achter de komma.' : q.n === 1 ? 'Rond af op één cijfer achter de komma.' : ''}</p>
     <button id="machine" type="button" aria-label="Rekenmachine" title="Rekenmachine" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12v.1M12 12v.1M16 12v.1M8 17v.1M12 17v.1M16 17v.1"/></svg></button><div id="toetsen" hidden></div>`}</div>`);
-  const klaar = (goed) => {
+  const klaar = (goed, afronden) => {
     if (goed) { s.goed++; s.kas = rond(s.kas + REGELS.bonus); }
-    toon(`${balk()}<h1 class="${goed ? 'goed' : ''}">${goed ? 'Goed!' : 'Net niet. Zo zit het:'}</h1><p>${q.u}</p>${goed ? chips({ g: REGELS.bonus }) : ''}<button id="ga">Verder</button>`);
+    toon(`${balk()}<h1 class="${goed ? 'goed' : ''}">${goed ? 'Goed!' : afronden ? 'Bijna! Let op het afronden:' : 'Net niet. Zo zit het:'}</h1><p>${q.u}</p>${goed ? chips({ g: REGELS.bonus }) : ''}<button id="ga">Verder</button>`);
     $('#ga').onclick = jaarEinde;
   };
   if (kies) { alle('[data-o]').forEach((b) => { b.onclick = () => klaar(b.dataset.o === q.a); }); return; }
@@ -152,7 +152,9 @@ function vraag(q) {
     e.preventDefault();
     const x = leesGetal($('input').value);
     if (x === null) { $('#hulp').textContent = 'Vul een getal in, bijvoorbeeld 12,50.'; return; }
-    klaar(Math.abs(x - q.a) < (q.n === 1 ? 0.051 : q.n === 2 ? 0.011 : 0.001));
+    /* Afronden telt mee: alleen het precies goed afgeronde antwoord is goed. */
+    const goed = Math.abs(x - q.a) < 0.0001;
+    klaar(goed, !goed && q.n && Math.abs(x - q.a) < Math.min(1, q.a / 10));
   };
   rekenmachine();
 }

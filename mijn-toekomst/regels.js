@@ -1,6 +1,6 @@
 /* Mijn toekomst: de spelregels, zonder scherm. */
 const REGELS = {
-  geld: 300, rust: 60, bonus: 100,
+  geld: 300, rust: 60, bonus: 100, perLevel: 3, vragen: 2,
   levels: [
     { naam: '16 en 17 jaar', kop: 'De start', over: 300 },
     { naam: '18 jaar', kop: 'Alles zelf regelen', over: 500 },
@@ -10,17 +10,17 @@ const REGELS = {
   ],
 };
 const DROMEN = {
-  huis: { naam: 'Een eigen huis', geld: 10000, rust: 40, gelukt: 'Je hebt genoeg voor een eigen huis.' },
-  zaak: { naam: 'Een eigen zaak', geld: 8000, rust: 50, gelukt: 'Je kunt je eigen zaak beginnen.' },
-  reis: { naam: 'Een wereldreis', geld: 6000, rust: 60, gelukt: 'Je ticket is geboekt.' },
-  rust: { naam: 'Een rustig leven', geld: 2000, rust: 80, gelukt: 'Je hebt je zaken op orde en slaapt lekker.' },
+  huis: { naam: 'Een eigen huis', geld: 12500, rust: 45, gelukt: 'Je hebt genoeg voor een eigen huis.' },
+  zaak: { naam: 'Een eigen zaak', geld: 12000, rust: 55, gelukt: 'Je kunt je eigen zaak beginnen.' },
+  reis: { naam: 'Een wereldreis', geld: 10000, rust: 65, gelukt: 'Je ticket is geboekt.' },
+  rust: { naam: 'Een rustig leven', geld: 6500, rust: 80, gelukt: 'Je hebt je zaken op orde en slaapt lekker.' },
 };
 /* Doel per level: [geld, rust]. Het laatste doel is de droom zelf. */
 const DOELEN = {
-  huis: [[1800, 40], [2800, 40], [4200, 40], [6600, 40]],
-  zaak: [[1700, 50], [3000, 50], [4000, 50], [6000, 50]],
-  reis: [[1500, 60], [2400, 60], [3500, 60], [5000, 60]],
-  rust: [[1000, 62], [1300, 67], [1600, 72], [1800, 76]],
+  huis: [[1500, 45], [3500, 45], [4700, 45], [7200, 45]],
+  zaak: [[1500, 55], [3400, 55], [4600, 55], [7000, 55]],
+  reis: [[1100, 62], [3000, 65], [4100, 65], [6200, 65]],
+  rust: [[1000, 65], [2200, 69], [3000, 73], [4200, 77]],
 };
 const doel = (s) => { const [geld, rust] = DOELEN[s.droom][s.level] || [DROMEN[s.droom].geld, DROMEN[s.droom].rust]; return { geld, rust }; };
 /* Eén keer per level inhalen: geld erbij en rust eraf, of andersom. */
@@ -30,7 +30,7 @@ function schud(l, kans = Math.random) { const a = [...l]; for (let i = a.length 
 
 /* w = wat bij een herhaald level teruggezet wordt. */
 function nieuwSpel(droom, niveau, kans = Math.random) {
-  const [pech, mee] = schud([1, 2, 3, 4], kans);
+  const [mee, ...rest] = schud([1, 2, 3, 4], kans), pech = schud([0, ...rest], kans).slice(0, 3);
   const s = { droom, niveau, kans, pech, mee, gehad: [], level: 0, goed: 0, vragen: 0, hulp: 0, doelen: [], w: { geld: REGELS.geld, rust: REGELS.rust, schuld: 0, per: 0, huis: 0, v: {}, log: [] } };
   startLevel(s);
   return s;
@@ -41,12 +41,12 @@ function startLevel(s, opnieuw = false) {
   s.later = []; s.stap = 0;
   const pot = SITUATIES.filter((x) => x.level === s.level && mag(x, s.w.v));
   const eerst = [...schud(pot.filter((x) => !s.gehad.includes(x.nr)), s.kans), ...schud(pot.filter((x) => s.gehad.includes(x.nr)), s.kans)];
-  s.rij = eerst.slice(0, 2).sort((a, b) => SITUATIES.indexOf(a) - SITUATIES.indexOf(b));
-  const los = (lijst) => schud(lijst.filter((x) => x.levels.includes(s.level) && mag(x, s.w.v)), s.kans)[0];
-  const extra = opnieuw ? null : s.level === s.pech ? { ...los(PECH), soort: 'pech' } : s.level === s.mee ? { ...los(MEE), soort: 'mee' } : null;
-  if (extra) s.rij.splice(1, 0, extra);
-  /* Na welke situatie de vraag komt. */
-  s.vraagNr = s.rij[s.kans() < 0.5 ? 0 : s.rij.length - 1].nr;
+  s.rij = eerst.slice(0, REGELS.perLevel).sort((a, b) => SITUATIES.indexOf(a) - SITUATIES.indexOf(b));
+  const los = (lijst) => schud(lijst.filter((x) => x.levels.includes(s.level) && mag(x, s.w.v)), s.kans).sort((a, b) => s.gehad.includes(a.nr) - s.gehad.includes(b.nr))[0];
+  const extra = opnieuw ? null : s.pech.includes(s.level) ? { ...los(PECH), soort: 'pech' } : s.level === s.mee ? { ...los(MEE), soort: 'mee' } : null;
+  if (extra) s.rij.splice(1 + Math.floor(s.kans() * 2), 0, extra);
+  /* Na welke situaties een vraag komt. */
+  s.vraagNrs = schud(s.rij.filter((x) => x.bk), s.kans).slice(0, REGELS.vragen).map((x) => x.nr);
 }
 /* De volgende situatie. Past die niet meer bij een eerdere keuze, dan komt er een andere. */
 function huidige(s) {
@@ -54,7 +54,7 @@ function huidige(s) {
   if (x && !mag(x, s.w.v)) {
     const nr = x.nr, over = SITUATIES.filter((y) => y.level === s.level && mag(y, s.w.v) && !s.rij.includes(y));
     x = s.rij[s.stap] = schud(over, s.kans).sort((a, b) => s.gehad.includes(a.nr) - s.gehad.includes(b.nr))[0];
-    if (s.vraagNr === nr) s.vraagNr = x.nr;
+    s.vraagNrs = s.vraagNrs.map((v) => v === nr ? x.nr : v);
   }
   return x;
 }
@@ -72,6 +72,11 @@ function kiesKeuze(s, x, k) {
   if (k.later) s.later.push({ ...k.later, van: w.log.length });
   if (!s.gehad.includes(x.nr)) s.gehad.push(x.nr);
   w.log.push({ titel: x.titel, keuze: k.k, g: cent(g - (k.s || 0) + (k.huis || 0) + (k.per || 0)), r, neutraal: x.neutraal });
+  /* Een tweede stap komt er meteen achteraan. De rekenvraag schuift dan mee, zodat het verhaal doorloopt. */
+  if (k.vervolg) {
+    const v = { beeld: x.beeld, ...k.vervolg, nr: `${x.nr}b`, deel: x.titel, bk: x.bk, gt: x.gt };
+    s.rij.splice(s.stap + 1, 0, v); s.vraagNrs = s.vraagNrs.map((n) => n === x.nr ? v.nr : n);
+  }
   s.stap++;
   return { u: e.u, g, r: w.rust - voor, s: k.s || 0 };
 }
@@ -108,13 +113,16 @@ function belangrijk(s) {
   return s.w.log.filter((x) => !x.neutraal && (x.g || x.r)).sort((a, b) => zwaar(b) - zwaar(a)).slice(0, 3);
 }
 
-/* Rekenmachine en getallen, zoals in Mijn kraam. */
+/* Rekenmachine en getallen, zoals in Mijn kraam. Hier ook met machten en haakjes: 1200 × 1,02 ^ 3 en (165 − 160) : 160. */
 function rekenUit(rij) {
   const r = rij.map((x) => typeof x === 'string' && /^\d/.test(x) ? Number(x.replace(',', '.')) : x);
-  if (typeof r[r.length - 1] === 'string') r.pop();
-  const doe = { '×': (a, b) => a * b, ':': (a, b) => a / b, '+': (a, b) => a + b, '−': (a, b) => a - b };
-  for (const groep of ['×:', '+−']) for (let i = 1; i < r.length;) { if (groep.includes(r[i])) r.splice(i - 1, 3, doe[r[i]](r[i - 1], r[i + 1])); else i += 2; }
-  return r[0];
+  while (r.length && typeof r[r.length - 1] === 'string' && r[r.length - 1] !== ')') r.pop();
+  let i = 0;
+  const los = () => { if (r[i] !== '(') return r[i++]; i++; const u = som(); if (r[i] === ')') i++; return u; };
+  const macht = () => { const a = los(); if (r[i] !== '^') return a; i++; return Math.pow(a, macht()); };
+  const keer = () => { let a = macht(); while (r[i] === '×' || r[i] === ':') { const t = r[i++], b = macht(); a = t === '×' ? a * b : a / b; } return a; };
+  const som = () => { let a = keer(); while (r[i] === '+' || r[i] === '−') { const t = r[i++], b = keer(); a = t === '+' ? a + b : a - b; } return a; };
+  return som();
 }
 const getal = (n) => typeof n === 'string' ? n : Number.isFinite(n) ? String(Number(n.toFixed(6))).replace('.', ',').replace('-', '−') : 'Kan niet';
 /* '€ 1.032', '1032', '48,96' en '48.96' zijn allemaal goed. */

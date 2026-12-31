@@ -38,7 +38,7 @@ function loper(nr, soort, tekst, wacht, duur, product) {
     ${soort === 'koopt' ? `<g class="beker" style="animation-delay:${wacht + halte}s">${WAAR[product].hand}</g>` : ''}
     ${tekst ? ballon(0, 92, tekst, wacht + duur * 0.38) : ''}</g>`;
 }
-function wereld(weer, extras, lopers = '', leeg = false, hulp = false, product = 'limonade') {
+function wereld(weer, extras, lopers = '', leeg = false, hulp = false, product = 'limonade', ziek = false) {
   const waar = WAAR[product];
   const helper = hulp ? '<rect x="236" y="128" width="26" height="30" rx="11" fill="#6C8CFF"/><circle cx="249" cy="113" r="13" fill="#8D5A3B"/><path d="M236 112a13 13 0 0 1 26 0q-6 -7 -13 -7t-13 7z" fill="#E0A02E"/>' + gezicht(249, 114) : '';
   const lucht = { zon: '#9ED8F5', wolk: '#C9D6E6', regen: '#8FA3BF' }[weer];
@@ -52,7 +52,7 @@ function wereld(weer, extras, lopers = '', leeg = false, hulp = false, product =
   const strepen = [0, 1, 2, 3, 4, 5].map((i) => `<path d="M${222 + i * 19} 66h19v22a9.5 9.5 0 0 1 -19 0z" fill="${i % 2 ? '#fff' : '#FF6F4E'}"/>`).join('');
   return `<svg class="beeld wereld" viewBox="0 0 400 210" role="img" aria-label="Je kraam met ${PRODUCTEN[product].zin}. ${REGELS.weer[weer].naam}."><rect width="400" height="210" fill="${lucht}"/>${boven}
     <rect y="190" width="400" height="20" fill="#E9DFC9"/><path d="M0 190h400" stroke="#1E1A4A" stroke-width="2"/>${parasol}
-    <path d="M228 80v110M330 80v110" stroke="#7A3E1D" stroke-width="6"/>${verkoper(!leeg)}${helper}${strepen}<rect x="220" y="60" width="118" height="9" rx="4.5" fill="#1E1A4A"/>
+    <path d="M228 80v110M330 80v110" stroke="#7A3E1D" stroke-width="6"/>${ziek ? `<g transform="translate(30 0)">${helper}</g>` : verkoper(!leeg) + helper}${strepen}<rect x="220" y="60" width="118" height="9" rx="4.5" fill="#1E1A4A"/>
     <rect x="218" y="148" width="122" height="42" rx="6" fill="#F0B429"/><rect x="214" y="143" width="130" height="9" rx="4.5" fill="#7A3E1D"/><text x="279" y="174" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="14" fill="#1E1A4A">${waar.bord}</text>
     ${leeg ? '' : waar.toonbank}${bord}${lopers}</svg>`;
 }

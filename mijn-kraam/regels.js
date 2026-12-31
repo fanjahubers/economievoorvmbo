@@ -21,7 +21,26 @@ const REGELS = {
   },
   /* Klas 3-4: op een markt met een andere kraam komen 20 mensen meer. Alleen verkoop je hooguit 30 per dag, met een hulp zoveel als je hebt. */
   alleen: 30, loon: 15, btw: 9, lening: 100, terug: 110, drukker: 20, opslagAnder: [1, 1.5, 2],
+  /* Gt: op deze dagen (0 = dag 1) gooit de leerling met de dobbelsteen. */
+  gooien: [1, 3, 5, 7, 9],
 };
+
+/* De zes kanten van de dobbelsteen. Pech kost nooit meer dan de leerling heeft: zie gooi(). */
+const VAKKEN = [
+  { soort: 'pech', naam: 'Harde wind', klanten: -20, tekst: 'Het stormt. Er komen vandaag 20 mensen minder langs. Koop niet te veel in.', kort: '20 mensen minder.' },
+  { soort: 'pech', naam: 'Kraam kapot', reparatie: 15, tekst: 'Er is een poot van je kraam gebroken. De reparatie kost € 15.', kort: 'reparatie € 15.', arm: 'Er is een poot van je kraam gebroken. Een vriend maakt hem gratis.' },
+  { soort: 'pech', naam: 'Ziek', ziek: true, tekst: 'Je ligt met koorts in bed. Een hulp staat vandaag alleen in je kraam. Dat kost € 15 loon, en alleen verkoop je hooguit 30.', kort: 'je hulp staat er alleen. Loon € 15, hooguit 30 verkopen.', arm: 'Je ligt met koorts in bed. Een vriend neemt je kraam gratis over. Alleen verkoop je hooguit 30.' },
+  { soort: 'niks', naam: 'Er gebeurt niks', tekst: 'Een gewone dag. Aan het werk!', kort: '' },
+  { soort: 'geluk', naam: 'Schoolreis', klanten: 20, tekst: 'Er stopt een bus met een schoolklas. Er komen vandaag 20 mensen meer langs.', kort: '20 mensen meer.' },
+  { soort: 'geluk', naam: 'Gratis plek', gratis: true, tekst: 'De markt bestaat 25 jaar. Je betaalt vandaag geen huur.', kort: 'geen huur vandaag.' },
+];
+function gooi(kas, kans = Math.random) {
+  const nr = 1 + Math.floor(kans() * 6), v = { ...VAKKEN[nr - 1], nr };
+  /* Bijna geen geld meer? Dan kost pech niets. */
+  if (v.arm && kas < 60) Object.assign(v, { tekst: v.arm, reparatie: 0, loon: 0, kort: v.ziek ? 'een vriend staat in je kraam. Hooguit 30 verkopen.' : 'een vriend maakt hem gratis.' });
+  return v;
+}
+const huurVan = (dag) => dag.worp?.gratis ? 0 : REGELS.huur, loonVan = (dag) => dag.worp?.loon ?? REGELS.loon;
 
 /* vanaf = eerste dag (0 = dag 1). weer = hoeveel euro mensen er bij dat weer meer of minder voor over hebben. */
 const PRODUCTEN = {
@@ -63,7 +82,7 @@ function maakDagen(kans = Math.random, niveau = '2') {
 }
 
 function verwacht(dag, extras) {
-  let n = REGELS.weer[dag.weer].klanten + (dag.nieuws ? dag.nieuws.klanten : 0);
+  let n = REGELS.weer[dag.weer].klanten + (dag.nieuws ? dag.nieuws.klanten : 0) + (dag.worp?.klanten || 0);
   if (dag.ander) n += REGELS.drukker;
   if (extras.includes('bord')) n += 10;
   if (extras.includes('parasol') && dag.weer === 'regen') n += 15;
@@ -87,12 +106,12 @@ function speelDag(dag, { bekers, prijs, extras, nieuw, niveau = '2', hulp = fals
   const verkocht = Math.min(wil, bekers, NIVEAUS[niveau].markt && !hulp ? REGELS.alleen : Infinity);
   const inkoop = bekers * per, extraKosten = nieuw.reduce((s, x) => s + REGELS.extra[x].prijs, 0);
   const ontvangen = verkocht * prijs, omzet = NIVEAUS[niveau].btw ? cent(ontvangen / (100 + REGELS.btw) * 100) : ontvangen;
-  const loon = hulp ? REGELS.loon : 0, kosten = inkoop + REGELS.huur + loon + extraKosten;
+  const loon = hulp || dag.worp?.ziek ? loonVan(dag) : 0, huur = huurVan(dag), reparatie = dag.worp?.reparatie || 0, kosten = inkoop + huur + reparatie + loon + extraKosten;
   /* Inkoopwaarde = alleen wat verkocht is. Weggegooide producten horen bij de bedrijfskosten. */
   const inkoopwaarde = verkocht * per, weg = inkoop - inkoopwaarde, bedrijfskosten = kosten - inkoopwaarde;
   /* De andere kraam verkoopt aan een deel van de mensen die niet bij jou kochten. */
   const ander = dag.ander ? Math.max(3, Math.round((klanten - verkocht) * REGELS.koopt[dag.ander / 0.5] * 0.8)) : 0;
-  return { product, klanten, wil, verkocht, over: bekers - verkocht, gemist: wil - verkocht, bekers, prijs, inkoop, nieuw, ontvangen, omzet, btw: cent(ontvangen - omzet), loon, inkoopwaarde, weg, bedrijfskosten, brutowinst: cent(omzet - inkoopwaarde), ander, aandeel: verkocht / Math.max(1, verkocht + ander) * 100, uitverkocht: wil > verkocht && verkocht === bekers, kosten, winst: cent(omzet - kosten) };
+  return { product, klanten, wil, verkocht, over: bekers - verkocht, gemist: wil - verkocht, bekers, prijs, inkoop, nieuw, huur, reparatie, ontvangen, omzet, btw: cent(ontvangen - omzet), loon, inkoopwaarde, weg, bedrijfskosten, brutowinst: cent(omzet - inkoopwaarde), ander, aandeel: verkocht / Math.max(1, verkocht + ander) * 100, uitverkocht: wil > verkocht && verkocht === bekers, kosten, winst: cent(omzet - kosten) };
 }
 
 /* Rekenmachine: ['3', '×', '2,50', '+', '10'] wordt 17,5. Keer en delen gaan voor plus en min. Een losse bewerking aan het eind telt niet mee. */

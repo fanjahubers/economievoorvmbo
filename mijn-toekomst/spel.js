@@ -104,7 +104,7 @@ function rondleiding(klaar) {
   const stap = [
     { beeld: tafereel('sleutel', 'Wat doe ik?', 3, 'neutraal'), kop: 'Jij kiest', tekst: 'Je krijgt situaties uit het echte leven. Jij kiest wat je doet en ziet wat er gebeurt.' },
     { beeld: `<div class="meters">${meter('Geld', euro(1200), 60, false, euro(2000))}${meter('Rust', 60, 100, true, 50)}</div>`, kop: 'Let op geld en rust', tekst: 'Bijna elke keuze verandert je geld of je rust. Een meter is groen als je je doel hebt. Een schuld gaat van je geld af.' },
-    { beeld: tafereel('laptop', 'Even rekenen', 1), kop: 'Eén vraag per level', tekst: `Heb je de vraag goed? Dan krijg je ${euro(REGELS.bonus)}. Heb je hem fout, dan zie je hoe het moet.` },
+    { beeld: tafereel('laptop', 'Even rekenen', 1), kop: 'Twee vragen per level', tekst: `Heb je een vraag goed? Dan krijg je ${euro(REGELS.bonus)}. Rond precies af, anders is hij fout.` },
     { beeld: tafereel('spaarpot', 'Bijna genoeg!', 4), kop: 'Haal je droom', tekst: 'Er zijn vijf levels met elk een doel. Nog niet gehaald? Dan krijg je één kans om in te halen. Is je geld of rust op? Dan krijg je hulp.' },
   ];
   let i = 0;
@@ -128,7 +128,7 @@ function levelStart() {
 function situatie() {
   const x = huidige(s);
   if (!x) return levelEinde();
-  const extra = x.soort && `<p class="label">${x.soort === 'pech' ? 'Onverwacht: pech' : 'Onverwacht: geluk'}</p>`;
+  const extra = (x.soort || x.nieuws || x.deel) && `<p class="label">${x.nieuws ? 'Uit het nieuws' : x.soort === 'pech' ? 'Onverwacht: pech' : x.soort ? 'Onverwacht: geluk' : x.deel}</p>`;
   toon(`${balk()}${tafereel(x.beeld, x.ballon, s.level, x.soort === 'pech' || x.sip ? 'sip' : stand(), x.titel)}<div>${extra || ''}<h1>${x.titel}</h1><p>${x.tekst}</p></div>
     <div class="keuzes"></div>`);
   /* Volgorde wisselt, zodat de beste keuze niet steeds op dezelfde plek staat. */
@@ -148,7 +148,7 @@ function situatie() {
 function gevolg(x, k, e) {
   toon(`${balk()}<p class="label">${x.titel}</p><h1>${k.k}</h1><p>${e.u}</p>${chips(e)}
     <div class="kaart"><h2>Zo zit het</h2><p>${x.zit}</p></div><button id="ga">Verder</button>`);
-  $('#ga').onclick = () => x.nr === s.vraagNr && x[s.niveau] ? vraag(x[s.niveau]) : volgende();
+  $('#ga').onclick = () => s.vraagNrs.includes(x.nr) && x[s.niveau] ? vraag(x[s.niveau]) : volgende();
 }
 function volgende() { const nul = opNul(s); if (nul) return hulpScherm(nul); situatie(); }
 
@@ -160,9 +160,9 @@ function vraag(q) {
     <form><label class="invoer">${eenheid === '€' ? '€' : ''}<input inputmode="decimal" autocomplete="off" aria-label="Jouw antwoord">${eenheid !== '€' ? eenheid : ''}</label><button>Klaar</button></form>
     <p id="hulp" role="status">${q.n === 2 ? 'Rond af op twee cijfers achter de komma.' : q.n === 1 ? 'Rond af op één cijfer achter de komma.' : ''}</p>
     <button id="machine" type="button" aria-label="Rekenmachine" title="Rekenmachine" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12v.1M12 12v.1M16 12v.1M8 17v.1M12 17v.1M16 17v.1"/></svg></button><div id="toetsen" hidden></div>`}</div>`);
-  const klaar = (goed) => {
+  const klaar = (goed, afronden) => {
     if (goed) { s.goed++; s.w.geld = cent(s.w.geld + REGELS.bonus); }
-    toon(`${balk()}<h1 class="${goed ? 'goed' : ''}">${goed ? 'Goed!' : 'Net niet. Zo zit het:'}</h1><p>${q.u}</p>${goed ? chips({ g: REGELS.bonus }) : ''}<button id="ga">Verder</button>`);
+    toon(`${balk()}<h1 class="${goed ? 'goed' : ''}">${goed ? 'Goed!' : afronden ? 'Bijna! Let op het afronden:' : 'Net niet. Zo zit het:'}</h1><p>${q.u}</p>${goed ? chips({ g: REGELS.bonus }) : ''}<button id="ga">Verder</button>`);
     $('#ga').onclick = volgende;
   };
   if (kies) { alle('[data-o]').forEach((b) => { b.onclick = () => klaar(b.dataset.o === q.a); }); return; }
@@ -170,7 +170,9 @@ function vraag(q) {
     e.preventDefault();
     const x = leesGetal($('input').value);
     if (x === null) { $('#hulp').textContent = 'Vul een getal in, bijvoorbeeld 12,50.'; return; }
-    klaar(Math.abs(x - q.a) < (q.n === 1 ? 0.051 : q.n === 2 ? 0.011 : 0.001));
+    /* Afronden telt mee: alleen het precies goed afgeronde antwoord is goed. */
+    const goed = Math.abs(x - q.a) < 0.0001;
+    klaar(goed, !goed && q.n && Math.abs(x - q.a) < Math.min(1, q.a / 10));
   };
   rekenmachine();
 }
@@ -232,28 +234,35 @@ function einde() {
   };
 }
 
-/* Rekenmachine onder de opgave. De leerling typt het antwoord zelf over. */
+/* Rekenmachine onder de opgave. De leerling typt het antwoord zelf over. Bij gt ook met machten en haakjes. */
 function rekenmachine() {
   let rij = [], klaar = false;
-  const knop = $('#machine'), vak = $('#toetsen'), namen = { C: 'Alles wissen', '⌫': 'Laatste wissen', ':': 'Delen', '×': 'Keer', '−': 'Min', '+': 'Plus', ',': 'Komma', '=': 'Is' };
-  vak.innerHTML = `<output></output>${[...'C⌫:789×456−123+0,='].map((t) => `<button type="button" data-t="${t}"${namen[t] ? ` aria-label="${namen[t]}"` : ''}>${t}</button>`).join('')}`;
-  const laat = () => { const tekst = rij.map(getal).join(' '); vak.querySelector('output').innerHTML = klaar ? `<small>${tekst} =</small>${getal(rekenUit(rij))}` : tekst || '0'; };
-  const isGetal = (x) => typeof x === 'number' || /^\d/.test(x || '');
+  const gt = s.niveau === 'gt';
+  const knop = $('#machine'), vak = $('#toetsen'), namen = { C: 'Alles wissen', '⌫': 'Laatste wissen', ':': 'Delen', '×': 'Keer', '−': 'Min', '+': 'Plus', ',': 'Komma', '=': 'Is', '^': 'Tot de macht', '(': 'Haakje openen', ')': 'Haakje sluiten' };
+  vak.classList.toggle('groot', gt);
+  vak.innerHTML = `<output></output>${[...(gt ? 'C⌫^()789:456×123−0,=+' : 'C⌫:789×456−123+0,=')].map((t) => `<button type="button" data-t="${t}"${namen[t] ? ` aria-label="${namen[t]}"` : ''}>${t === '^' ? '<i>x<sup>y</sup></i>' : t}</button>`).join('')}`;
+  const net = () => rij.map(getal).join(' ').replace(/\( /g, '(').replace(/ \)/g, ')').replace(/ \^ ([\d,]+)/g, '<sup>$1</sup>').replace(/ \^( \(|$)/g, '<sup>…</sup>$1');
+  const laat = () => { vak.querySelector('output').innerHTML = klaar ? `<small>${net()} =</small>${getal(rekenUit(rij))}` : net() || '0'; };
+  const isGetal = (x) => typeof x === 'number' || /^\d/.test(x || ''), isAf = (x) => isGetal(x) || x === ')';
   vak.onclick = (e) => {
-    const t = e.target.dataset.t, i = rij.length - 1;
+    const t = e.target.closest('[data-t]')?.dataset.t, i = rij.length - 1;
     if (!t) return;
     if (t === 'C') { rij = []; klaar = false; }
     else if (t === '⌫') { if (klaar) klaar = false; else if (typeof rij[i] === 'string' && rij[i].length > 1) rij[i] = rij[i].slice(0, -1); else rij.pop(); }
-    else if (t === '=') { if (rij.length > 2 && isGetal(rij[i])) klaar = true; }
+    else if (t === '=') { if (rij.length > 2 && isAf(rij[i])) klaar = true; }
+    else if (t === '(') { if (klaar) { rij = []; klaar = false; } if (isAf(rij[rij.length - 1])) rij.push('×'); rij.push('('); }
+    else if (t === ')') { if (!klaar && isAf(rij[i]) && rij.filter((x) => x === '(').length > rij.filter((x) => x === ')').length) rij.push(')'); }
     else if (/[\d,]/.test(t)) {
       if (klaar) { rij = []; klaar = false; }
+      if (typeof rij[rij.length - 1] === 'number') rij.pop();
+      if (rij[rij.length - 1] === ')') rij.push('×');
       const j = rij.length - 1;
-      if (typeof rij[j] === 'number') rij.pop();
-      if (!isGetal(rij[rij.length - 1])) rij.push(t === ',' ? '0,' : t);
+      if (!isGetal(rij[j])) rij.push(t === ',' ? '0,' : t);
       else if (rij[j].length < 9 && !(t === ',' && rij[j].includes(','))) rij[j] = rij[j] === '0' && t !== ',' ? t : rij[j] + t;
     } else if (rij.length) {
       if (klaar) { const u = rekenUit(rij); klaar = false; if (!Number.isFinite(u)) { rij = []; return laat(); } rij = [u]; }
-      if (isGetal(rij[rij.length - 1])) rij.push(t); else rij[rij.length - 1] = t;
+      const w = rij[rij.length - 1];
+      if (isAf(w)) rij.push(t); else if (w !== '(') rij[rij.length - 1] = t;
     }
     laat();
   };

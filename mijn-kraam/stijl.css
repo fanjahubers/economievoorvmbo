@@ -82,3 +82,12 @@ dialog { margin: auto; width: min(340px, calc(100% - 32px)); border: 0; border-r
 .terug { display: flex; align-items: center; gap: 4px; min-height: 44px; margin: -6px 0; justify-self: start; padding-right: 12px; font: 700 17px 'Space Grotesk', sans-serif; color: var(--navy); text-decoration: none; }
 .terug svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .kruimel { font-size: 15px; color: var(--grijs); } .kruimel a { display: inline-block; padding: 8px 0; color: #CC4218; font-weight: 600; text-decoration: none; } .kruimel a:hover { text-decoration: underline; } .kruimel span::before { content: '›'; margin: 0 9px; }
+/* Dobbelsteen (gt) */
+.steen { justify-self: center; width: 116px; height: 116px; min-height: 0; padding: 0; background: none; border-radius: 24px; } .steen svg { width: 100%; height: 100%; display: block; border-radius: 0; }
+.steen.rolt { animation: rol .3s linear infinite; } @keyframes rol { 0% { transform: rotate(0) translateY(0); } 50% { transform: rotate(14deg) translateY(-12px); } 100% { transform: rotate(-10deg) translateY(0); } }
+.steen:disabled { opacity: 1; }
+.vakken { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.vakje { display: grid; justify-items: center; gap: 6px; padding: 10px 4px; border: 2px solid transparent; border-radius: 16px; background: #fff; text-align: center; font: 600 14px/1.25 Inter, sans-serif; color: var(--navy); } .vakje svg { width: 28px; height: 28px; border-radius: 0; }
+.vakje.pech { background: #FBE6EF; } .vakje.geluk { background: #E8F3EC; } .vakje.raak { border-color: var(--navy); }
+.worp { border-radius: 12px; padding: 8px 12px; margin: 8px 0; } .worp.pech { background: #FBE6EF; } .worp.geluk { background: #E8F3EC; }
+@media (prefers-reduced-motion: reduce) { .steen.rolt { animation: none; } }

@@ -1,7 +1,22 @@
 /* Mijn toekomst: alle situaties, bedragen en vragen. Nummers zoals in Situaties.md. * = verzonnen spelprijs.
    Keuze: k = tekst op de knop, u = gevolg, g = geld, r = rust, s = schuld erbij, per = verschil in wat je elk volgend level overhoudt,
-   later = gevolg aan het eind van het level, zet/wis = onthouden, opnieuw = mag niet, nodig = geld dat je moet hebben.
+   later = gevolg aan het eind van het level, zet/wis = onthouden, opnieuw = mag niet, nodig = geld dat je moet hebben,
+   vervolg = tweede stap die meteen na deze keuze komt, kans = twee mogelijke aflopen, nieuws = komt uit het nieuws.
    Vraag: v = vraag, a = antwoord (getal of tekst), o = foute opties, e = '€', '%' of eenheid, n = afronden op zoveel cijfers. */
+/* Tweede stappen die bij meer keuzes horen. */
+const LAPTOP = { titel: 'Welke laptop?', ballon: 'Even vergelijken', tekst: 'Een gewone laptop is genoeg voor jouw opleiding. Wat kies je?',
+  keuzes: [
+    { k: 'Een nieuwe, € 450', nodig: 500, u: 'Hij gaat je hele opleiding mee.', g: -450, r: 5 },
+    { k: 'Tweedehands met garantie, € 200', u: 'Hij is wat zwaarder, maar doet alles wat je nodig hebt.', g: -200, r: 2 },
+    { k: 'Op school vragen of je er een kunt lenen', u: 'Na wat formulieren krijg je een laptop te leen. Die is wel traag.', g: 0, r: -2 }],
+  zit: 'Is een laptop te duur? Op het mbo kun je hulp vragen bij het studentenfonds. En ouders blijven tot je 21e mee verantwoordelijk voor de kosten van je studie.' };
+const EXAMEN = { titel: 'Je rijexamen', ballon: 'Spannend…', tekst: 'Je lessen zitten erop. Je instructeur twijfelt nog een beetje. Het examen kost ongeveer € 145.',
+  keuzes: [
+    { k: 'Nu examen doen', kans: [
+      { u: 'Geslaagd! Je mag de weg op.', g: -145, r: 10 },
+      { u: 'Gezakt. Na extra lessen en een nieuw examen lukt het wel.', g: -430, r: -5 }] },
+    { k: 'Eerst nog drie lessen, € 204', u: 'Je bent er klaar voor en slaagt in één keer.', g: -349, r: 6 }],
+  zit: 'Ongeveer de helft slaagt de eerste keer. Houd dus geld apart voor een tweede keer.' };
 const SITUATIES = [
   /* 16 en 17 jaar */
   { nr: 1, level: 0, beeld: 'school', ballon: 'Welke kant op?', titel: 'Je opleiding kiezen', tekst: 'Je hebt je vmbo-diploma en gaat naar het mbo. Hoe wil je leren?',
@@ -27,7 +42,38 @@ const SITUATIES = [
       { k: 'Sparen wat er overblijft', u: 'Soms blijft er iets over, soms niet. Na twee jaar heb je € 400.', g: 400, r: 3 }],
     zit: 'Sparen lukt beter als je het meteen doet zodra je loon binnenkomt.',
     bk: { v: 'Je spaart € 50 per maand. Hoeveel is dat per jaar?', a: 600, e: '€', u: '12 × € 50 = € 600' },
-    gt: { v: '€ 1.200 staat 3 jaar vast tegen 2% samengestelde rente. Hoeveel heb je daarna?', a: 1273.45, e: '€', n: 2, u: '€ 1.200 × 1,02 × 1,02 × 1,02 = € 1.273,45' } },
+    gt: { v: '€ 1.200 staat 3 jaar vast tegen 2% samengestelde rente. Hoeveel heb je daarna?', a: 1273.45, e: '€', n: 2, u: '€ 1.200 × 1,02³ = € 1.273,45' } },
+  { nr: 26, level: 0, beeld: 'laptop', ballon: 'Die heb ik nodig', titel: 'Een laptop voor school', tekst: 'Voor je opleiding heb je een laptop nodig. Wat doe je eerst?',
+    keuzes: [
+      { k: 'Thuis bespreken wat kan', u: 'Samen zetten jullie op een rij wat je nodig hebt en wat er kan.', g: 0, r: 3, vervolg: LAPTOP },
+      { k: 'School vragen wat je nodig hebt', u: 'School stuurt een lijstje. De duurste laptop is niet nodig.', g: 0, r: 3, vervolg: LAPTOP },
+      { k: 'Meteen een snelle kopen, € 600', nodig: 650, u: 'Hij is mooi en snel. Later hoor je dat een goedkopere ook goed was.', g: -600, r: 5 }],
+    zit: 'Een laptop koop je op het mbo meestal zelf. School kan je vertellen wat hij moet kunnen.',
+    bk: { v: 'Een laptop kost € 600. Je spaart € 50 per maand. Hoeveel maanden duurt dat?', a: 12, e: 'maanden', u: '€ 600 : € 50 = 12 maanden' },
+    gt: { v: 'Een laptop kost € 600 met 21% btw. Wat is de prijs zonder btw?', a: 495.87, e: '€', n: 2, u: '€ 600 : 121 × 100 = € 495,87' } },
+  { nr: 27, level: 0, sip: true, beeld: 'barst', ballon: 'Krak!', titel: 'Je scherm is stuk', tekst: 'Je telefoon valt op de stoep. Het scherm zit vol barsten.',
+    keuzes: [
+      { k: 'Vragen wat repareren kost', u: 'De reparateur noemt twee prijzen.', g: 0, r: 1, vervolg: { titel: 'Welk scherm?', ballon: 'Dat scheelt!', tekst: 'Een origineel scherm kost € 250. Een ander scherm kost € 80.',
+        keuzes: [
+          { k: 'Het originele scherm, € 250', nodig: 300, u: 'Je telefoon is weer als nieuw.', g: -250, r: 5 },
+          { k: 'Het andere scherm, € 80', u: 'De kleuren zijn iets anders, maar hij doet het prima.', g: -80, r: 2 },
+          { k: 'Toch nog even wachten', u: 'Je houdt je geld. De barsten worden wel groter.', g: 0, r: -4, later: { t: 'Je scherm deed niets meer. De reparatie kostte € 80.', g: -80, r: -3 } }],
+        zit: 'Een scherm dat niet van het merk zelf is, is vaak veel goedkoper. Vraag altijd eerst wat het kost.' } },
+      { k: 'Zelf repareren met een setje van € 30', kans: [
+        { u: 'Het lukt! Na een uur prutsen heb je een heel scherm.', g: -30, r: 5 },
+        { u: 'Nu doet de camera het niet meer. De reparateur lost het op voor € 130.', g: -160, r: -5 }] },
+      { k: 'Doorgaan met barsten', u: 'Het gaat nog net. Je ergert je er elke dag aan.', g: 0, r: -4, later: { t: 'Je scherm deed niets meer. De reparatie kostte € 80.', g: -80, r: -3 } }],
+    zit: 'Bij een reparatie verschillen de prijzen veel. Vergelijken loont.',
+    bk: { v: 'Een origineel scherm kost € 250, een ander scherm € 80. Hoeveel scheelt dat?', a: 170, e: '€', u: '€ 250 − € 80 = € 170' },
+    gt: { v: 'Een origineel scherm kost € 250, een ander scherm € 80. Hoeveel procent goedkoper is het andere scherm?', a: 68, e: '%', u: '€ 170 : € 250 × 100 = 68%' } },
+  { nr: 28, level: 0, beeld: 'huis', ballon: 'Ga je mee?', titel: 'Een weekend weg', tekst: 'Je vrienden willen een huisje huren. Dat kost € 150 per persoon.',
+    keuzes: [
+      { k: 'Meegaan', nodig: 200, u: 'Het is een geweldig weekend.', g: -150, r: 8 },
+      { k: 'Een goedkoper plan bedenken', u: 'Jullie gaan een dag naar het strand. De anderen zijn ook blij met het plan.', g: -30, r: 5 },
+      { k: 'Deze keer niet', u: 'Je werkt een extra dienst, maar je mist je vrienden wel.', g: 80, r: -4 }],
+    zit: 'Je bent niet de enige die op geld let. Een goedkoper plan voorstellen mag altijd.',
+    bk: { v: 'Een huisje kost € 600 voor 4 personen. Hoeveel betaalt ieder?', a: 150, e: '€', u: '€ 600 : 4 = € 150' },
+    gt: { v: 'Een huisje kost € 600 voor 4 personen. Eén vriend zegt af. Hoeveel moet ieder nu extra betalen?', a: 50, e: '€', u: '€ 600 : 3 = € 200. € 200 − € 150 = € 50' } },
 
   /* 18 jaar */
   { nr: 4, level: 1, beeld: 'brief', ballon: 'Alweer post', titel: 'Je zorgverzekering', tekst: 'Je bent 18. Je hebt nu een eigen zorgverzekering nodig. Hoe pak je dat aan?',
@@ -68,6 +114,14 @@ const SITUATIES = [
     zit: 'De politiek beslist over dingen die jou raken, zoals het minimumloon, studiefinanciering en huren.',
     bk: { v: 'Wat is een collectieve voorziening?', a: 'Een dijk', o: ['Een fiets', 'Een telefoon'], u: 'Een dijk is er voor iedereen en wordt samen betaald.' },
     gt: { v: 'Wie controleert de regering?', a: 'Het parlement', o: ['De rechter', 'De koning'], u: 'Het parlement (de Eerste en Tweede Kamer) controleert de regering.' } },
+  { nr: 29, level: 1, beeld: 'auto', ballon: 'Mag ik rijden?', titel: 'Je rijbewijs', tekst: 'Je wilt je rijbewijs halen. Een rijles kost € 68.',
+    keuzes: [
+      { k: 'Een pakket van 25 lessen, € 1.550', nodig: 1700, u: 'Je betaalt alles vooruit. Dat is € 150 goedkoper dan losse lessen.', g: -1550, r: 2, per: 300, vervolg: EXAMEN },
+      { k: 'Rustig aan, losse lessen', nodig: 1000, u: 'Je neemt eerst 12 lessen: 12 × € 68 = € 816. De rest betaal je later.', g: -816, r: 0, per: 100, vervolg: EXAMEN },
+      { k: 'Nog even wachten', u: 'Je blijft fietsen en reizen met de bus.', g: 0, r: -2 }],
+    zit: 'Betaal je een pakket vooruit en gaat de rijschool failliet? Dan ben je dat geld vaak kwijt. Betaal liever in delen.',
+    bk: { v: 'Een rijles kost € 68. Je neemt 25 lessen. Hoeveel kost dat samen?', a: 1700, e: '€', u: '25 × € 68 = € 1.700' },
+    gt: { v: '25 losse lessen kosten € 1.700. Een pakket kost € 1.550. Hoeveel procent goedkoper is het pakket?', a: 8.8, e: '%', n: 1, u: '€ 150 : € 1.700 × 100 = 8,8%' } },
 
   /* 19 en 20 jaar */
   { nr: 9, level: 2, beeld: 'telefoon', ballon: 'Die wil ik!', titel: 'Een nieuwe telefoon', tekst: 'Je telefoon is stuk. Wat kies je?',
@@ -116,6 +170,32 @@ const SITUATIES = [
     zit: 'Bij een bijbaan is vaak te veel ingehouden. Je kunt het tot 5 jaar terug vragen.',
     bk: { v: 'Je krijgt € 180 terug. Dat verdeel je over 12 maanden. Hoeveel is dat per maand?', a: 15, e: '€', u: '€ 180 : 12 = € 15' },
     gt: { v: 'Wat voor belasting is loonheffing?', a: 'Een directe belasting', o: ['Een indirecte belasting', 'Een accijns'], u: 'Loonheffing gaat rechtstreeks van je inkomen af. Dat is een directe belasting.' } },
+  { nr: 30, level: 2, beeld: 'reis', ballon: 'Zon!', titel: 'Op vakantie', tekst: 'Je vrienden gaan een week naar Spanje. Dat kost € 650.',
+    keuzes: [
+      { k: 'Meegaan', nodig: 900, u: 'Je hebt een topweek. Tot de laatste dag…', g: -650, r: 12, vervolg: { titel: 'Je vlucht gaat niet door', ballon: 'Geannuleerd?!', tekst: 'Er is een staking. Je vlucht naar huis valt uit. Wat doe je?', nieuws: true, sip: true,
+        keuzes: [
+          { k: 'Zelf snel een ander ticket kopen, € 180', u: 'Je bent op tijd thuis. Het geld krijg je niet terug.', g: -180, r: 0 },
+          { k: 'Bij de balie om een andere vlucht vragen', u: 'Na vijf uur wachten kun je een dag later mee. Je mist een werkdag.', g: -70, r: -4 },
+          { k: 'Met de bus naar huis, € 90', u: 'Het duurt 24 uur. Je bent gebroken.', g: -90, r: -7 }],
+        zit: 'Valt je vlucht uit? Dan moet de maatschappij een andere vlucht regelen of je geld teruggeven. Koop dus niet te snel zelf iets.' } },
+      { k: 'Een week kamperen, € 220', u: 'Het regent twee dagen, maar jullie lachen veel.', g: -220, r: 7 },
+      { k: 'Thuisblijven en extra werken', u: 'Je verdient goed. De foto’s van je vrienden bekijk je liever niet.', g: 450, r: -7 }],
+    zit: 'Tel bij een vakantie ook mee wat je daar uitgeeft. Dat is vaak meer dan je denkt.',
+    bk: { v: 'Een reis kost € 650. Je spaart € 65 per maand. Hoeveel maanden duurt dat?', a: 10, e: 'maanden', u: '€ 650 : € 65 = 10 maanden' },
+    gt: { v: 'Een reis kost nu € 650. Dat is 8% meer dan vorig jaar. Wat kostte de reis vorig jaar?', a: 601.85, e: '€', n: 2, u: '€ 650 : 108 × 100 = € 601,85' } },
+  { nr: 31, level: 2, beeld: 'telefoon', ballon: 'Snel rijk?', titel: 'Een gouden tip', tekst: 'Iemand op sociale media belooft dat je je geld in een maand verdubbelt met crypto.',
+    keuzes: [
+      { k: 'Eerst € 100 proberen', nodig: 200, u: 'Op de site staat al snel € 180. Je bent blij.', g: -100, r: 4, vervolg: { titel: 'Meer inleggen?', ballon: 'Het werkt!', tekst: 'De site zegt dat je € 180 hebt. “Leg nu € 500 in, dan gaat het nog sneller.” Wat doe je?',
+        keuzes: [
+          { k: 'Nog € 500 inleggen', nodig: 550, u: 'Opnemen lukt ineens niet meer. De site was nep en je geld is weg. Dit overkomt veel mensen.', g: -500, r: -12 },
+          { k: 'Eerst je geld laten uitbetalen', u: 'Dat kan niet, zegt de site. Nu weet je genoeg. Je bent € 100 kwijt en stopt.', g: 0, r: -3 },
+          { k: 'Iemand laten meekijken', u: 'Die herkent het meteen: oplichting. Je meldt het en stopt.', g: 0, r: 0 }],
+        zit: 'Bij nepbeleggen zie je eerst winst op het scherm. Je geld opnemen lukt dan niet. De AFM waarschuwt voor zulke sites.' } },
+      { k: 'Uitzoeken wie dit is', u: 'Je vindt waarschuwingen over dit account. Goed dat je keek.', g: 0, r: 2 },
+      { k: 'Wegswipen', u: 'Je scrolt verder.', g: 0, r: 0 }],
+    zit: 'Veel winst zonder risico bestaat niet. Hoe hoger de beloofde winst, hoe groter het risico.',
+    bk: { v: 'Iemand belooft heel veel winst. Wat hoort daar altijd bij?', a: 'Een hoog risico', o: ['Een vaste rente', 'Geen risico'], u: 'Hoe hoger de beloofde winst, hoe groter de kans dat je geld verliest.' },
+    gt: { v: 'Je belegt € 400. Je geld groeit 3 jaar lang met 6% per jaar. Hoeveel heb je daarna?', a: 476.41, e: '€', n: 2, u: '€ 400 × 1,06³ = € 476,41' } },
 
   /* 21 tot en met 23 jaar */
   { nr: 17, level: 3, beeld: 'bank', ballon: 'Nu of later?', titel: 'Lenen bij DUO', tekst: 'Je leert nog en komt soms geld tekort. Je kunt lenen bij DUO.', mag: (v) => !v.gestopt && !v.bbl,
@@ -175,6 +255,16 @@ const SITUATIES = [
     zit: 'Er is niets automatisch geregeld als je samenwoont. Afspraken zet je in een samenlevingscontract. Het inkomen van je partner kan meetellen voor je toeslagen.',
     bk: { v: 'De huur is € 900. Jullie betalen ieder de helft. Hoeveel is dat per persoon?', a: 450, e: '€', u: '€ 900 : 2 = € 450' },
     gt: { v: 'Jullie verdelen € 900 huur naar inkomen: € 1.000 en € 2.000. Hoeveel betaalt wie het minst verdient?', a: 300, e: '€', u: '€ 1.000 : € 3.000 = 1/3 deel. € 900 : 3 = € 300' } },
+  { nr: 32, level: 3, sip: true, beeld: 'wasmachine', ballon: 'Niet nu…', titel: 'Je wasmachine is stuk', tekst: 'Midden in de was stopt je wasmachine. Er staat water op de vloer.', mag: (v) => !v.thuis,
+    keuzes: [
+      { k: 'Laten repareren, € 110', kans: [
+        { u: 'Er zat een sok in de pomp. Hij doet het weer.', g: -110, r: 4 },
+        { u: 'Na een maand is hij weer stuk. Je koopt alsnog een andere voor € 200.', g: -310, r: -5 }] },
+      { k: 'Een nieuwe kopen, € 450', nodig: 550, u: 'Je hebt twee jaar garantie en geen zorgen.', g: -450, r: 4 },
+      { k: 'Voorlopig naar de wasserette', u: 'Elke week sjouwen met tassen. Het kost je in deze jaren € 350.', g: -350, r: -4 }],
+    zit: 'Spullen gaan kapot, vaak op een slecht moment. Zet daarom elke maand iets opzij.',
+    bk: { v: 'Een wasmachine kost € 450 en gaat 10 jaar mee. Hoeveel kost hij per jaar?', a: 45, e: '€', u: '€ 450 : 10 = € 45' },
+    gt: { v: 'Machine A kost € 450 en € 60 stroom per jaar. Machine B kost € 600 en € 35 stroom per jaar. Na hoeveel jaar zijn ze even duur?', a: 6, e: 'jaar', u: 'B is € 150 duurder, maar bespaart € 25 per jaar. € 150 : € 25 = 6 jaar' } },
 
   /* 24 en 25 jaar */
   { nr: 18, level: 4, beeld: 'brief', ballon: 'Tekenen maar?', titel: 'Vast contract of meer loon', tekst: 'Je kunt kiezen: een vast contract, of een tijdelijk contract met € 150 meer per maand.',
@@ -211,9 +301,41 @@ const SITUATIES = [
     zit: 'Je krijgt kinderbijslag, in 2027 ongeveer € 305 per 3 maanden. Kinderopvangtoeslag krijg je alleen als jullie allebei werken of studeren.',
     bk: { v: 'Kinderbijslag is € 304,88 per 3 maanden. Hoeveel is dat per jaar?', a: 1219.52, e: '€', u: '4 × € 304,88 = € 1.219,52' },
     gt: { v: 'Wat is kinderbijslag?', a: 'Een volksverzekering', o: ['Een werknemersverzekering', 'Een belasting'], u: 'Kinderbijslag is er voor iedereen die hier woont, niet alleen voor werknemers. Dat is een volksverzekering.' } },
+  { nr: 33, level: 4, beeld: 'zaak', ballon: 'Eigen baas!', titel: 'Voor jezelf beginnen', tekst: 'Je bent ergens goed in. Je kunt er naast je werk een eigen zaak van maken.',
+    keuzes: [
+      { k: 'Klein beginnen, met € 300', nodig: 400, u: 'Je maakt een website en krijgt je eerste klanten.', g: -300, r: -2, vervolg: { titel: 'Een grote klant', ballon: '€ 2.000?!', tekst: 'Een bedrijf wil voor € 2.000 werk van je. Het betaalt pas als alles klaar is. Wat doe je?',
+        keuzes: [
+          { k: 'Aannemen en hard werken', kans: [
+            { u: 'De klant is tevreden en betaalt alles.', g: 2000, r: -5 },
+            { u: 'De klant gaat failliet. Je hebt voor niets gewerkt.', g: 0, r: -12 }] },
+          { k: 'Eerst de helft laten betalen', u: 'De klant vindt het goed, als je iets van de prijs af doet. Je krijgt € 1.600.', g: 1600, r: -5 },
+          { k: 'Nee zeggen, dit is te groot', u: 'Je houdt het bij kleine klussen.', g: 400, r: 2 }],
+        zit: 'Een ondernemer loopt risico. Een deel vooraf laten betalen maakt dat risico kleiner.' } },
+      { k: 'Meteen een ruimte huren, € 1.500', nodig: 2000, kans: [
+        { u: 'Het loopt storm. Je verdient je geld terug en houdt € 1.200 over.', g: 1200, r: -6 },
+        { u: 'Er komen te weinig klanten. Je stopt en bent je € 1.500 kwijt.', g: -1500, r: -8 }] },
+      { k: 'Nu nog niet', u: 'Je houdt je vrije avonden.', g: 0, r: 2 }],
+    zit: 'Wie voor zichzelf werkt, regelt zelf belasting, verzekeringen en pensioen.',
+    bk: { v: 'Je omzet is € 2.000. Je kosten zijn € 650. Hoeveel winst maak je?', a: 1350, e: '€', u: '€ 2.000 − € 650 = € 1.350' },
+    gt: { v: 'Je rekent € 2.000 zonder btw. Daar komt 21% btw bij. Je kosten zijn € 650. Hoeveel winst maak je?', a: 1350, e: '€', u: 'Btw is geen winst, die betaal je aan de Belastingdienst. € 2.000 − € 650 = € 1.350' } },
+  { nr: 34, level: 4, beeld: 'brief', ballon: 'Durf ik het?', titel: 'Meer loon vragen', tekst: 'Een collega met hetzelfde werk verdient meer dan jij. Wat doe je?',
+    keuzes: [
+      { k: 'Een gesprek aanvragen', u: 'Je schrijft op wat je goed doet. Best spannend.', g: 0, r: -3, vervolg: { titel: 'Het gesprek', ballon: 'En nu?', tekst: 'Je baas biedt je 3% meer loon. Wat zeg je?',
+        keuzes: [
+          { k: 'Dat neem ik aan', u: 'Je hebt meer loon en een goed gevoel.', g: 1200, r: 4 },
+          { k: 'Ik wil graag 5%', kans: [
+            { u: 'Je baas lacht en gaat akkoord. Goed gedaan!', g: 2000, r: 6 },
+            { u: 'Je baas vindt het te veel. Het blijft bij 2%.', g: 800, r: -4 }] },
+          { k: 'Liever een cursus', u: 'Je leert iets nieuws op kosten van de zaak.', g: 300, r: 4, per: 0 }],
+        zit: 'Vraag je om meer? Dan helpt het als je voorbeelden geeft van wat je goed doet.' } },
+      { k: 'Eerst in de cao kijken', u: 'Je staat in de verkeerde loonschaal. Je krijgt € 700 alsnog.', g: 700, r: 1 },
+      { k: 'Niets zeggen', u: 'Je blijft eraan denken.', g: 0, r: -6 }],
+    zit: 'In een cao staan afspraken over loon en vrije dagen. Je kunt altijd nakijken in welke loonschaal je hoort.',
+    bk: { v: 'Je verdient € 2.200. Je krijgt er 3% bij. Hoeveel verdien je dan?', a: 2266, e: '€', u: '€ 2.200 : 100 × 3 = € 66. € 2.200 + € 66 = € 2.266' },
+    gt: { v: 'Je verdient € 2.200. Je loon stijgt 2 jaar achter elkaar met 3%. Hoeveel verdien je dan?', a: 2333.98, e: '€', n: 2, u: '€ 2.200 × 1,03² = € 2.333,98' } },
 ];
 
-/* Onverwacht: per spel één keer pech en één meevaller. levels = waar het kan voorkomen. */
+/* Onverwacht: per spel drie keer pech en één meevaller. levels = waar het kan voorkomen. */
 const PECH = [
   { nr: 'P1', levels: [2, 3, 4], beeld: 'brief', ballon: 'O nee…', titel: 'Je baan kwijt', tekst: 'Je tijdelijke contract stopt. Je verdiende € 1.600 per maand. Wat doe je eerst?', mag: (v) => !v.vast,
     keuzes: [
@@ -226,13 +348,13 @@ const PECH = [
       { k: 'Goed uitzieken', u: 'Je mist twee weken loon, maar je bent snel weer de oude.', g: -300, r: 0 },
       { k: 'Toch gaan werken', u: 'Je verdient wat, maar je blijft weken moe.', g: -100, r: -9 }],
     zit: 'Met een nulurencontract krijg je alleen loon bij ziekte als je was opgeroepen.' },
-  { nr: 'P3', levels: [1, 2, 3, 4], beeld: 'fiets', ballon: 'Waar is mijn fiets?', titel: 'Je fiets is gestolen', tekst: 'Het slot ligt er nog, de fiets niet.',
+  { nr: 'P3', levels: [0, 1, 2, 3, 4], beeld: 'fiets', ballon: 'Waar is mijn fiets?', titel: 'Je fiets is gestolen', tekst: 'Het slot ligt er nog, de fiets niet.',
     keuzes: [
       { k: 'Een nieuwe fiets, € 700', nodig: 800, u: 'Een mooie fiets, met een goed slot.', g: -700, r: 2 },
       { k: 'Een tweedehands fiets, € 150', u: 'Hij piept een beetje, maar rijdt prima.', g: -150, r: 0 },
       { k: 'Voorlopig lopen', u: 'Het kost niets, alleen veel tijd.', g: 0, r: -5 }],
     zit: 'Doe altijd aangifte. Dat heb je ook nodig als je fiets verzekerd is.' },
-  { nr: 'P4', levels: [1, 2, 3, 4], beeld: 'telefoon', ballon: 'Is dit echt?', titel: 'Een appje van “je bank”', tekst: '“Uw rekening is gehackt. Klik snel op deze link.” Wat doe je?',
+  { nr: 'P4', levels: [0, 1, 2, 3, 4], beeld: 'telefoon', ballon: 'Is dit echt?', titel: 'Een appje van “je bank”', tekst: '“Uw rekening is gehackt. Klik snel op deze link.” Wat doe je?',
     keuzes: [
       { k: 'Op de link klikken', u: 'Het is oplichting. Je bent € 400 kwijt. Dit overkomt heel veel mensen. Je belt meteen de bank.', g: -400, r: -8 },
       { k: 'Negeren en verwijderen', u: 'Goed gezien. Er gebeurt niets.', g: 0, r: 0 },
@@ -244,6 +366,36 @@ const PECH = [
       { k: 'Kleiner gaan wonen', u: 'Je verhuist naar een plek die je alleen kunt betalen.', g: -700, r: -6 },
       { k: 'Alleen blijven wonen', u: 'Het is rustig en vertrouwd, maar duur.', g: -1600, r: 0 }],
     zit: 'Staat het contract op twee namen? Dan zijn jullie allebei verantwoordelijk voor de huur. Regel dat met de verhuurder.' },
+  { nr: 'P6', levels: [1, 2, 3, 4], nieuws: true, beeld: 'telefoon', ballon: 'Mijn gegevens?!', titel: 'Je gegevens zijn gestolen', tekst: 'Je telefoonbedrijf is gehackt. Dieven hebben nu je naam, adres en rekeningnummer. Wat doe je?',
+    keuzes: [
+      { k: 'Wachtwoorden veranderen en goed opletten', u: 'Het kost een hele avond. Een week later herken je een nepmail meteen.', g: 0, r: -4 },
+      { k: 'Het zal wel meevallen', u: 'Je gaat verder met je dag.', g: 0, r: 0, later: { t: 'Je kreeg een mail die heel echt leek, met je eigen rekeningnummer. Je bent € 350 kwijt.', g: -350, r: -6 } },
+      { k: 'Overstappen naar een ander bedrijf', u: 'Dat kost € 60. Je oude gegevens zijn nog steeds gestolen, dus je blijft opletten.', g: -60, r: -2 }],
+    zit: 'In 2026 zijn bij een telefoonbedrijf de gegevens van ruim 6 miljoen klanten gestolen. Oplichters gebruiken die om echt te lijken.' },
+  { nr: 'P7', levels: [3, 4], nieuws: true, beeld: 'lamp', ballon: 'Zoveel?!', titel: 'Energie wordt duurder', tekst: 'Door onrust in de wereld stijgen de prijzen van gas en stroom. Je betaalt € 30 per maand meer. Wat doe je?', mag: (v) => !v.thuis,
+    keuzes: [
+      { k: 'Gewoon betalen', u: 'In twee jaar kost dat 24 × € 30 = € 720.', g: -720, r: 0 },
+      { k: 'Zuiniger leven', u: 'Korter douchen en een trui aan. Je betaalt € 300 meer in plaats van € 720.', g: -300, r: -6 },
+      { k: 'Een ander contract zoeken', u: 'Na een avond vergelijken betaal je nog € 450 meer.', g: -450, r: -3 }],
+    zit: 'Energieprijzen hangen af van wat er in de wereld gebeurt. Met een vast contract weet je een tijd lang wat je betaalt.' },
+  { nr: 'P8', levels: [3, 4], nieuws: true, beeld: 'laptop', ballon: 'En ik dan?', titel: 'AI doet jouw werk', tekst: 'Een computerprogramma met AI neemt een deel van je werk over. Je krijgt minder uren. Wat doe je?',
+    keuzes: [
+      { k: 'Een cursus doen, € 400', nodig: 500, u: 'Je leert met het programma werken. Je baas geeft je je uren terug.', g: -400, r: -2 },
+      { k: 'Ander werk zoeken', u: 'Je vindt iets nieuws. Het zijn onzekere weken.', g: -300, r: -9 },
+      { k: 'Afwachten', u: 'Je houdt minder uren en dus minder loon.', g: -800, r: -3 }],
+    zit: 'Door nieuwe techniek verdwijnt werk, en er komt ook ander werk bij. Blijven leren maakt je sterker.' },
+  { nr: 'P9', levels: [1, 2], beeld: 'telefoon', ballon: 'Nep?!', titel: 'Een vals kaartje', tekst: 'Je kocht via een onbekende een concertkaartje van € 90. Bij de ingang blijkt het nep. Wat doe je?',
+    keuzes: [
+      { k: 'De bank bellen en aangifte doen', u: 'Je geld krijg je niet terug, maar de politie kan de oplichter zoeken.', g: -90, r: -2 },
+      { k: 'Aan de deur een echt kaartje kopen, € 120', nodig: 260, u: 'Het concert is geweldig. Duur was het wel.', g: -210, r: 4 },
+      { k: 'Naar huis gaan', u: 'Je baalt de hele avond.', g: -90, r: -7 }],
+    zit: 'Koop kaartjes via de officiële verkoop. Daar kun je vaak ook veilig een kaartje van iemand anders overnemen.' },
+  { nr: 'P10', levels: [0, 1, 2], nieuws: true, beeld: 'winkel', ballon: 'Gesloten?', titel: 'De winkel is failliet', tekst: 'De winkel waar je werkt is failliet. Je laatste loon is niet betaald. Wat doe je?', mag: (v) => !v.bbl,
+    keuzes: [
+      { k: 'Je loon aanvragen bij het UWV', u: 'Het UWV betaalt je loon. Het duurt wel even voor je weer werk hebt.', g: -100, r: -4 },
+      { k: 'Meteen ergens anders beginnen', u: 'Je hebt snel nieuw werk. Je oude loon laat je zitten.', g: -200, r: -2 },
+      { k: 'Eerst even niets', u: 'Je hebt rust, maar er komt geen loon binnen.', g: -300, r: 4 }],
+    zit: 'Gaat je baas failliet? Dan kan het UWV het loon betalen dat je nog krijgt.' },
 ];
 const MEE = [
   { nr: 'M1', levels: [1, 2, 3], beeld: 'winkel', ballon: 'Ik?', titel: 'Meer uren', tekst: 'Je baas is tevreden en biedt je meer uren aan.',

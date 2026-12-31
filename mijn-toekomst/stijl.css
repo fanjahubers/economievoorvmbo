@@ -91,3 +91,8 @@ dialog { margin: auto; width: min(340px, calc(100% - 32px)); border: 0; border-r
 .meter small { display: block; margin-top: 4px; font-size: 13px; color: var(--grijs); }
 .keuze .gevolg { margin-top: 8px; font-size: 15px; }
 .kruimel { font-size: 15px; color: var(--grijs); } .kruimel a { display: inline-block; padding: 8px 0; color: #CC4218; font-weight: 600; text-decoration: none; } .kruimel a:hover { text-decoration: underline; } .kruimel span::before { content: '›'; margin: 0 9px; }
+/* Gt: vijf toetsen op de bovenste rij, daaronder vier per rij. */
+#toetsen.groot { grid-template-columns: repeat(20, minmax(0, 1fr)); column-gap: 2px; }
+#toetsen.groot button { grid-column: span 5; grid-row: auto; padding: 0; } #toetsen.groot button:nth-of-type(-n+5) { grid-column: span 4; }
+.reken #toetsen :is([data-t='^'], [data-t='('], [data-t=')']) { background: #E8F3EC; border-color: #E8F3EC; }
+#toetsen i { font-style: italic; pointer-events: none; } #toetsen sup { font-size: .65em; line-height: 0; }
