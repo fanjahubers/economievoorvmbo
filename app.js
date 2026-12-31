@@ -719,7 +719,7 @@
   const bgSlug = (w) => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const bgLetter = (w) => w.normalize('NFD')[0].toUpperCase();
   const gtLabel = (b) => (b && b.gt ? '<p class="gt-onder"><span class="gt-label">gt</span></p>' : '');
-  const GT_UITLEG = NIV === '2' || NIV === 'bk' ? '' : '<p class="gt-uitleg"><span class="gt-label">gt</span> Dit is extra stof voor het examen van gt: de gemengde en theoretische leerweg (gl en tl). Doe je bk (basis of kader)? Dan hoef je deze begrippen niet te kennen voor je centraal examen.</p>';
+  const GT_UITLEG = NIV === '2' || NIV === 'bk' ? '' : '<p class="gt-uitleg"><span class="gt-label">gt</span> Dit is extra stof voor het examen van gt: de gemengde en theoretische leerweg (gl en tl). Doe je bk (basis of kader)? Dan hoef je deze begrippen niet te kennen voor je centraal examen. Begrippen over de overheid horen bij bk in het schoolexamen.</p>';
   const NIVEAU_UITLEG = '<p class="niveau-uitleg"><b>bk</b> = basis- en kaderberoepsgerichte leerweg · <b>gt</b> = gemengde en theoretische leerweg (gl en tl)</p>';
   function begrippen(focus) {
     document.title = 'Begrippenlijst – Economie voor vmbo';
@@ -821,6 +821,7 @@
     ['Milieuschade', 'Maatschappelijke kosten', 'Extern effect'], ['Duurzaam', 'Recyclen'], ['Concurrentie', 'Volkomen concurrentie', 'Monopolistische concurrentie'], ['Markt', 'Arbeidsmarkt'], ['Producent', 'Eenmanszaak', 'Vof', 'Bv', 'Nv'], ['Winst', 'Dividend', 'Toegevoegde waarde', 'Brutowinst'], ['Zwart werk', 'Zwarte markt'], ['Rente', 'Kredietkosten'], ['Uitgaven', 'Vaste lasten', 'Variabele uitgaven'],
     ['Sparen', 'Reserveren', 'Buffer', 'Spaarmiddel'], ['Schuld', 'Rood staan'], ['Hypotheek', 'Persoonlijke lening'],
     ['CPI', 'Inflatie', 'Indexcijfer', 'Wegingsfactor'], ['Koopkracht', 'Reëel inkomen', 'Nominaal inkomen'], ['Prijscompensatie', 'Loon-prijsspiraal'], ['Monocultuur', 'Specialisatie'], ['Premie', 'Vaste lasten'], ['Inkomen', 'Inkomen uit arbeid'], ['Inkomen', 'Inkomen uit bezit'], ['Inkomen', 'Overdrachtsinkomen'], ['Inkomen', 'Modaal inkomen'], ['Inkomen uit bezit', 'Rente', 'Dividend', 'Pacht'], ['Inkomen uit arbeid', 'Loon in natura', 'Vakantiegeld', 'Brutoloon', 'Nettoloon'], ['Overdrachtsinkomen', 'Sociale voorziening', 'Volksverzekering', 'Werknemersverzekering', 'Sociale zekerheid'], ['Premie', 'Verzekering'],
+    ['Volkomen concurrentie', 'Homogeen product'], ['Monopolistische concurrentie', 'Heterogeen product'], ['Krappe arbeidsmarkt', 'Vacature'], ['Ruime arbeidsmarkt', 'Sollicitatie', 'Werkloosheid'], ['Arbeidsvoorwaarden', 'Arbeidscontract', 'Deeltijdbaan'],
     // Bij de aanvulling van 19-12-2026 en de lijst voor klas 2
     ['Behoefte', 'Basisbehoefte'], ['Goederen', 'Luxe goederen', 'Verbruiksgoed', 'Gebruiksgoed', 'Grondstof'], ['Collectief goed', 'Collectieve voorziening', 'Infrastructuur'], ['Commerciële reclame', 'Informatieve reclame', 'Merkreclame'],
     ['Ruilmiddel', 'Indirecte ruil'], ['Saldo', 'Debetsaldo', 'Creditsaldo', 'Giraal geld'], ['Rood staan', 'Debetsaldo'], ['Uitgaven', 'Incidentele uitgaven', 'Variabele uitgaven'], ['Persoonlijke lening', 'Doorlopend krediet', 'Hypotheek', 'Microkrediet'],

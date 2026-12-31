@@ -20,7 +20,7 @@ const WISSEL = (() => {
       t('Het invoerrecht op telefoons gaat omlaag. Wat gebeurt er meestal met de prijs?', 'Die gaat omlaag', ['Die gaat omhoog', 'Die verandert nooit'], 'De winkel betaalt minder om telefoons in te voeren.')],
     'hogergt': () => { const b = k(400, 600, 800, 900), [x, y] = k([10, 20], [5, 15], [10, 25]), a = b * (1 + x / 100), n = b * (1 + y / 100), p = (n - a) / a * 100; return q(`Met ${x}% invoerrecht kost een bestelling ${e(a)}. Met ${y}% is dat ${e(n)}. Hoeveel procent duurder is de bestelling?`, p, '%', `${e(n - a)} : ${e(a)} × 100 = ${c(p, 1)}%`, 1); },
     'vrijbk': [
-      t('Uit welk land kun je spullen halen zonder invoerrecht te betalen?', 'Polen', ['China', 'Amerika'], 'Polen zit in de EU. Binnen de EU betaal je geen invoerrecht.'),
+      t('Uit welk land kun je spullen halen zonder invoerrecht te betalen?', 'Polen', ['China', 'Thailand'], 'Polen zit in de EU. Binnen de EU betaal je geen invoerrecht.'),
       t('Wat is een voordeel van handel binnen de EU?', 'Je betaalt geen invoerrecht', ['Je betaalt nooit btw', 'Alles wordt gratis bezorgd'], 'De landen van de EU rekenen elkaar geen invoerrecht.')],
     'vrijgt': () => { const b = k(15, 20, 25, 30, 40), a = b * 1.1; return q(`Een rugzak kost met 10% invoerrecht ${e(a)}. Hoeveel kost hij zonder invoerrecht?`, b, '€', `${e(a)} is 110%. ${e(a)} : 110 × 100 = ${e(b)}`); },
     'retourbk': () => { const n = k(150, 200, 250, 300), p = k(8, 10, 12, 16, 20); return q(`Van de ${n} pakjes komen er ${n * p / 100} terug. Hoeveel procent is dat?`, p, '%', `${n * p / 100} : ${n} × 100 = ${p}%`); },

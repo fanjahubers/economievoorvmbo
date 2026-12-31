@@ -84,7 +84,10 @@ const kanInhalen = (s, i) => s.kas + INHAAL[i].g >= 0;
 const inhaal = (s, i) => { const f = (n) => n > 0 ? n * s.st4.inhaal : n; return { g: Math.round(f(INHAAL[i].g) / 10) * 10, s: Math.round(f(INHAAL[i].s)) }; };
 const inhaalGevolg = (s, i) => { const x = inhaal(s, i); return { g: x.g, s: Math.max(10, Math.min(50, s.st + x.s)) - s.st }; };
 function haalIn(s, i) { const x = inhaal(s, i); s.kas += x.g; ster(s, x.s); }
-const nodig = (s) => DOELEN[s.doel].nodig + (s.klas === '4' && ['snel', 'grens'].includes(s.doel) ? 1 : 0);
+const nodigIn = (doel, klas) => DOELEN[doel].nodig + (klas === '4' && ['snel', 'grens'].includes(doel) ? 1 : 0);
+const nodig = (s) => nodigIn(s.doel, s.klas);
+/* De tekst bij het doel, met het aantal dat bij de klas hoort. */
+const doelTekst = (doel, klas) => DOELEN[doel].uitleg.replace(String(DOELEN[doel].nodig), nodigIn(doel, klas));
 const gelukt = (s) => s.punten >= nodig(s);
 /* Einddoel: je eigen doel. In klas 4 moet je ook de laatste bestelling halen. */
 const gewonnen = (s) => gelukt(s) && (s.klas === '3' || !!s.doelen[REGELS.keer - 1]);

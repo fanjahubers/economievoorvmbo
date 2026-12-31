@@ -29,7 +29,7 @@ const EXAMENSTOF = {
         { naam: 'Sparen en lenen', punten: [
           'redenen noemen om te sparen: voor een doel, voor als er iets misgaat of voor de rente',
           'redenen noemen om te lenen, en uitleggen wat dat kost',
-          'leenvormen uit elkaar houden: persoonlijke lening, doorlopende lening, hypotheek, huurkoop, koop op afbetaling en leasing',
+          'leenvormen uit elkaar houden: persoonlijke lening, doorlopende lening, hypotheek, koop op afbetaling en leasing',
           'rente uitrekenen, ook rente over rente tot en met drie jaar',
           'uitleggen wat een bank doet: geld van spaarders uitlenen aan mensen en bedrijven'] },
         { naam: 'Je budget', punten: [
@@ -41,7 +41,7 @@ const EXAMENSTOF = {
           'vertellen waar je hulp krijgt, zoals bij het Nibud en de Consumentenbond'] },
       ],
       reken: [['Kredietkosten', 'alles wat je terugbetaalt − het geleende bedrag'], ['Reserveren per maand', '(aanschafprijs − restwaarde) : aantal maanden'], ['Kosten per kilometer', 'totale kosten : aantal kilometers']],
-      woorden: ['Behoefte', 'Goederen', 'Diensten', 'Keurmerk', 'Marketingmix', 'Ruilmiddel', 'Chartaal geld', 'Giraal geld', 'Rood staan', 'Rente', 'Kredietkosten', 'Hypotheek', 'Huurkoop', 'Koop op afbetaling', 'Vaste lasten', 'Begroting', 'Persoonlijke lening', 'Doorlopend krediet', 'Leasen', 'Reserveren', 'Incidentele uitgaven', 'Samengestelde rente', 'Gebruiksgoed', 'Nibud'],
+      woorden: ['Behoefte', 'Goederen', 'Diensten', 'Keurmerk', 'Marketingmix', 'Ruilmiddel', 'Chartaal geld', 'Giraal geld', 'Rood staan', 'Rente', 'Kredietkosten', 'Hypotheek', 'Koop op afbetaling', 'Vaste lasten', 'Begroting', 'Persoonlijke lening', 'Doorlopend krediet', 'Leasen', 'Reserveren', 'Incidentele uitgaven', 'Samengestelde rente', 'Gebruiksgoed', 'Nibud'],
       oefen: [['#/oefenexamen/consumeren', 'Oefenexamenvragen'], ['#/rekentrainer/budget', 'Reken met je budget'], ['#/rekentrainer/sparen-lenen', 'Reken met sparen en lenen'], ['#/begrippenquiz/geld-schulden', 'Quiz: geld en schulden'], ['#/begrippenquiz/consumeren', 'Quiz: consumeren']] },
     { slug: 'produceren', naam: 'Werken, produceren en ondernemen', code: 'K/5A', kort: 'Winst, bedrijven, arbeidsmarkt en werkloosheid',
       blokken: [

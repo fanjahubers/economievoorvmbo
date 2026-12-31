@@ -31,7 +31,7 @@ const deel = (n, van) => Math.max(0, Math.min(100, Math.round(n / van * 100)));
 const meter = (naam, waarde, n, van, tekst) => `<div class="meter"><div><span>${naam}</span><b>${waarde}</b></div><div class="lijn${n >= van ? ' vol' : ''}"><i style="width:${deel(n, van)}%"></i></div><small>Doel: ${tekst || van}</small></div>`;
 function meters() {
   const d = doel(s), b = DOELEN[s.doel];
-  return `<div class="meters drie">${meter('Geld', euro(eigen(s)), eigen(s), d.geld, euro(d.geld))}${meter('Sterren', sterren(s.st), s.st, d.st, sterren(d.st))}${meter(b.naam, s.punten, s.punten, b.nodig)}</div>`;
+  return `<div class="meters drie">${meter('Geld', euro(eigen(s)), eigen(s), d.geld, euro(d.geld))}${meter('Sterren', sterren(s.st), s.st, d.st, sterren(d.st))}${meter(b.naam, s.punten, s.punten, nodig(s))}</div>`;
 }
 const pad = () => `<div class="pad zes" role="img" aria-label="Bestelling ${s.nr + 1} van 6">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${i < s.nr ? (s.doelen[i] ? 'af' : 'net') : i === s.nr ? 'nu' : ''}"></i>`).join('')}</div>`;
 const balk = () => `<div class="balk"><span>Bestelling ${s.nr + 1}</span><span class="rechts">${pad()}${OPNIEUW}</span></div>${meters()}`;
@@ -63,13 +63,13 @@ function start() {
     <h2>Wat verkoop je?</h2><div class="drieknop" role="group" aria-label="Wat verkoop je?">${Object.entries(PRODUCTEN).map(([k, p]) => `<button class="waar" data-p="${k}" aria-pressed="${k === product}">${plaatje(k)}<span>${k === 'hoesje' ? 'Hoesjes' : p.naam}</span></button>`).join('')}</div>
     <h2>Kies je doel</h2>
     <div class="dromen">${Object.entries(DOELEN).map(([k, b]) => `<button class="droom" data-d="${k}" aria-pressed="${k === gekozen}">${kaartje(k)}<span>${b.titel}${af.includes(k) ? '<small class="af">Gehaald</small>' : ''}</span></button>`).join('')}</div>
-    <p id="wat" class="kop" role="status">${gekozen ? DOELEN[gekozen].uitleg : ''}</p>
+    <p id="wat" class="kop" role="status">${gekozen ? doelTekst(gekozen, klas) : ''}</p>
     <div class="knoppen"><button id="ga"${gekozen ? '' : ' disabled'}>Start</button><button id="uitleg" class="tekstknop">Hoe werkt het?</button></div>
     ${w.length ? `<h2>Jouw wereld: ${w.length} van de ${totaal} landen</h2>${wereldkaart(w)}` : ''}`);
   alle('[data-k]').forEach((k) => { k.onclick = () => { niveau = k.dataset.k; klas = k.dataset.j; zet('mijn-webshop-niveau', niveau); zet('mijn-webshop-klas', klas); start(); }; });
   const kies = (q, k) => alle(q).forEach((x) => x.setAttribute('aria-pressed', x === k));
   alle('[data-p]').forEach((k) => { k.onclick = () => { product = k.dataset.p; kies('[data-p]', k); }; });
-  alle('[data-d]').forEach((k) => { k.onclick = () => { gekozen = k.dataset.d; kies('[data-d]', k); $('#wat').textContent = DOELEN[gekozen].uitleg; $('#ga').disabled = false; }; });
+  alle('[data-d]').forEach((k) => { k.onclick = () => { gekozen = k.dataset.d; kies('[data-d]', k); $('#wat').textContent = doelTekst(gekozen, klas); $('#ga').disabled = false; }; });
   const begin = () => { s = nieuwSpel(product, gekozen, niveau, klas); keerStart(); };
   $('#ga').onclick = () => { if (haal('mijn-webshop-uitleg')) return begin(); rondleiding(begin); };
   $('#uitleg').onclick = () => rondleiding(start);
@@ -199,7 +199,7 @@ function keerEinde() {
   $('#niet').onclick = () => keerUitslag(true);
 }
 function keerUitslag(ingehaald) {
-  const ok = doelGehaald(s), laatste = s.nr === REGELS.keer - 1, b = DOELEN[s.doel], nog = b.nodig - s.punten;
+  const ok = doelGehaald(s), laatste = s.nr === REGELS.keer - 1, b = DOELEN[s.doel], nog = nodig(s) - s.punten;
   s.doelen.push(ok);
   if (!ok) { s.gemist = s.gemist || { geld: 0, st: 0 }; for (const [m, n] of [['geld', eigen(s)], ['st', s.st]]) if (n < doel(s)[m]) s.gemist[m]++; }
   toon(`${balk()}${wereldkaart(s.landen)}<h1 class="${ok ? 'goed' : ''}">Bestelling ${s.nr + 1} ${ok ? `${ingehaald ? 'toch ' : ''}gehaald!` : 'nog niet gehaald'}</h1>
@@ -210,7 +210,7 @@ function keerUitslag(ingehaald) {
 }
 
 function einde() {
-  const b = DOELEN[s.doel], win = gewonnen(s), w = winst(s), oud = record(), nieuw = oud === null || w > Number(oud), keren = s.doelen.filter(Boolean).length, nog = b.nodig - s.punten;
+  const b = DOELEN[s.doel], win = gewonnen(s), w = winst(s), oud = record(), nieuw = oud === null || w > Number(oud), keren = s.doelen.filter(Boolean).length, nog = nodig(s) - s.punten;
   if (nieuw) zet(plek('record'), w);
   if (win) erbij(plek('doelen'), DOELEN, [s.doel]);
   erbij('mijn-webshop-landen', LANDEN, s.landen);

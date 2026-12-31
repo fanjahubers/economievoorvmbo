@@ -21,7 +21,7 @@ const VRAGEN = (() => {
   const heffing1 = () => { const kg = k(400, 600, 800), p = k(0.25, 0.5); return q(`De gemeente vraagt ${e(p)} milieuheffing per kilo afval. Een festival heeft ${c(kg)} kilo afval. Hoeveel heffing is dat?`, kg * p, '€', `${c(kg)} × ${e(p)} = ${e(kg * p)}`); };
   const subsidie = () => { const a = k(3000, 4000, 6000), d = k(20, 25, 30), g = k(1800, 2000); return q(`Schone stroom kost ${e(a)}. De gemeente betaalt ${d}% subsidie. Een dieselgenerator kost ${e(g)}. Hoeveel duurder is schone stroom dan nog?`, a * (100 - d) / 100 - g, '€', `${e(a)} : 100 × ${d} = ${e(a * d / 100)} subsidie. ${e(a)} − ${e(a * d / 100)} − ${e(g)} = ${e(a * (100 - d) / 100 - g)}`); };
   const stijging = () => { const a = k(1400, 1700, 2300), b = a + k(150, 250, 380), p = (b - a) / a * 100; return q(`De beveiliging kostte vorig jaar ${e(a)} en nu ${e(b)}. Hoeveel procent is de prijs gestegen?`, p, '%', `${e(b - a)} : ${e(a)} × 100 = ${c(p, 1)}%`, 1); };
-  const btw = () => { const p = k(15, 20, 25, 35), a = p / 1.09; return q(`Een kaartje kost ${e(p)}, met 9% btw erbij. Hoeveel is de prijs zonder btw?`, a, '€', `${e(p)} : 109 × 100 = ${e(rond(a, 2))}`, 2); };
+  const btw = () => { const p = k(15, 20, 25, 35), a = p / 1.09; return q(`Een kaartje kost ${e(p)}, inclusief 9% btw. Hoeveel is de prijs zonder btw?`, a, '€', `${e(p)} : 109 × 100 = ${e(rond(a, 2))}`, 2); };
   const terugkomst = () => { const n = k(1400, 1800, 2300), r = k(1150, 1270, 1330), p = r / n * 100; return q(`Van de ${c(n)} statiegeldbekers komen er ${c(r)} terug. Hoeveel procent is dat?`, p, '%', `${c(r)} : ${c(n)} × 100 = ${c(p, 1)}%`, 1); };
 
   const statiegeld = kies(

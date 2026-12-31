@@ -38,7 +38,7 @@
   <div class="opdracht"><span class="nr">2</span>Noah en Yara verdienen per week precies evenveel. Leg uit hoe dat kan. <div class="lijn"></div></div>
   <div class="opdracht"><span class="nr">3</span>Sara en Noah zijn allebei 16. Waarom krijgt Sara per uur meer? <div class="lijn"></div></div>
   <div class="opdracht"><span class="nr">4</span>Lisa wil € 100 per maand verdienen. Hoeveel uur per week moet ze dan werken? <div class="lijn"></div></div>
-  <div class="opdracht"><span class="nr">5</span>Milan spaart voor een spelcomputer van € 420. Hoeveel weken moet hij werken? <div class="lijn"></div></div>
+  <div class="opdracht"><span class="nr">5</span>Milan spaart voor een spelcomputer van € 480. Hoeveel weken moet hij werken? <div class="lijn"></div></div>
   <div class="opdracht"><span class="nr">6</span>Welk baantje zou jij kiezen? Kijk niet alleen naar het geld. <div class="lijn"></div><div class="lijn"></div></div>
   <div class="voet"><span>economievoorvmbo.nl</span><span>Leerlingenblad</span></div>
 </section>
@@ -54,12 +54,12 @@
   const kaarten = [
     [1, 'Folders bezorgen', 'Lisa, 15 jaar', 'Op woensdagmiddag langs de deuren.', 5, 4],
     [2, 'Vakkenvuller', 'Daan, 15 jaar', 'Na schooltijd in de supermarkt.', 5, 8],
-    [3, 'Afwasser restaurant', 'Sara, 16 jaar', 'Op vrijdag- en zaterdagavond, tot laat.', 7, 9],
-    [4, 'Medewerker snackbar', 'Noah, 16 jaar', 'Friet bakken en bestellingen aannemen.', 6, 10],
-    [5, 'Kassamedewerker', 'Milan, 17 jaar', 'Achter de kassa in de bouwmarkt.', 7, 12],
-    [6, 'Vakkenvuller', 'Ayoub, 18 jaar', 'Na schooltijd in de supermarkt.', 9, 8],
-    [7, 'Fietskoerier', 'Yara, 18 jaar', 'Maaltijden bezorgen, ook als het regent.', 10, 6],
-    [8, 'Vakkenvuller', 'Jesse, 21 jaar', 'Naast zijn studie in de supermarkt.', 14, 8],
+    [3, 'Afwasser restaurant', 'Sara, 16 jaar', 'Op vrijdag- en zaterdagavond, tot laat.', 8, 9],
+    [4, 'Medewerker snackbar', 'Noah, 16 jaar', 'Friet bakken en bestellingen aannemen.', 7, 10],
+    [5, 'Kassamedewerker', 'Milan, 17 jaar', 'Achter de kassa in de bouwmarkt.', 8, 12],
+    [6, 'Vakkenvuller', 'Ayoub, 18 jaar', 'Na schooltijd in de supermarkt.', 10, 8],
+    [7, 'Fietskoerier', 'Yara, 18 jaar', 'Maaltijden bezorgen, ook als het regent.', 10, 7],
+    [8, 'Vakkenvuller', 'Jesse, 21 jaar', 'Naast zijn studie in de supermarkt.', 16, 8],
   ];
   document.getElementById('kaarten').innerHTML = kaarten.map(([nr, baan, wie, tekst, loon, uren]) =>
     `<div class="baan"><span class="label">Kaart ${nr} · ${baan}</span><span class="klein"><b>${wie}</b><br>${tekst}</span><span class="groot">€ ${loon} per uur</span><span class="klein">${uren} uur per week</span></div>`).join('');
