@@ -43,7 +43,30 @@
     // De leerlingpagina als app: icoon op het beginscherm en oefenen zonder internet (manifest en sw.js). Alleen bij /oefenapp/.
     if (window.ALLEEN_LEERLING) document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="leerling.webmanifest"><meta name="apple-mobile-web-app-title" content="Economie"><meta name="theme-color" content="#fbf7ef">');
     if (window.ALLEEN_LEERLING && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { /* zonder kan ook */ });
-    document.querySelector('.top nav').innerHTML = '<a href="#/">Oefenen</a><a href="#/begrippen">Begrippen</a><a href="#/puzzels">Puzzels</a><a class="breed" href="#/leertips">Leertips</a>' + (window.ALLEEN_LEERLING ? '' : '<a class="wissel" href="' + location.pathname + '#/">Voor docenten</a>');
+    // Het menu volgt de kopjes van de startpagina; de rest staat daar onder Meer. Examen alleen bij gt, net als op de startpagina.
+    const docent = window.ALLEEN_LEERLING ? '' : '<a class="wissel" href="' + location.pathname + '#/">Voor docenten</a>';
+    document.querySelector('.top nav').innerHTML = [['begrippen', 'Begrippen'], ['rekenen', 'Rekenen'], ['games', 'Games'], ...(NIV === 'gt' || !NIV ? [['examen', 'Examen']] : [])]
+      .map(([d, naam]) => `<a data-deel="${d}" href="#/start/${d}">${naam}</a>`).join('') + docent;
+    // Op een telefoon staat Voor docenten onderaan de pagina.
+    if (docent) document.querySelector('.bottom p').insertAdjacentHTML('beforeend', `<span class="voet-docent"> · ${docent}</span>`);
+    // Nog een keer op hetzelfde kopje klikken: er weer naartoe.
+    document.querySelector('.top nav').addEventListener('click', (e) => { const a = e.target.closest('[data-deel]'); if (a && a.hash === location.hash) naarDeel(); });
+  }
+  // Springt op de startpagina naar het kopje uit het menu (#/start/rekenen).
+  function naarDeel() {
+    const kop = document.querySelector(`#deel-${(location.hash.match(/^#\/start\/([a-z]+)$/) || [])[1]} h2`);
+    if (!kop) return;
+    kop.tabIndex = -1; kop.focus({ preventScroll: true }); kop.scrollIntoView();
+  }
+  // Laat in het menu zien bij welk onderdeel deze pagina hoort. Zonder gekozen klas is er op de startpagina nog niets om naartoe te gaan.
+  function toonMenu(h) {
+    const soort = h.split('/')[0];
+    const deel = /^(begrippen|begrippenquiz|flashcards)$/.test(soort) ? 'begrippen' : soort === 'rekentrainer' ? 'rekenen'
+      : /^(examenroute|oefenexamen|oude-examens|nakijkhulp|examenstof)$/.test(soort) || h === 'leertips/examen' ? 'examen' : '';
+    document.querySelectorAll('.top nav [data-deel]').forEach((a) => {
+      a.hidden = !NIV && (!soort || soort === 'start');
+      if (a.dataset.deel === deel) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
   }
 
   // Presenteren op het digibord: het blok schermvullend (met de fullscreen-functie van de browser waar die er is).
@@ -1295,25 +1318,25 @@
           <span class="ll-start">${knop} →</span>
         </a>`;
     const keuze = [['2', 'Klas 2', 'De basis van economie'], ['bk', 'Klas 3 en 4 bk', 'Basis en kader'], ['gt', 'Klas 3 en 4 gt', 'Gemengd en theoretisch (mavo)']];
-    const groep = (titel, lijst, soort = '') => `<section class="ll-groep ${soort}"><h2 class="ll-tussen">${titel}</h2><div class="ll-kaarten">${lijst.map(kaart).join('')}</div></section>`;
+    const groep = (titel, lijst, deel, soort = '') => `<section class="ll-groep ${soort}" id="deel-${deel}"><h2 class="ll-tussen">${titel}</h2><div class="ll-kaarten">${lijst.map(kaart).join('')}</div></section>`;
     const isApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     app.innerHTML = `
       <section class="ll-kop">
         <span class="label sectie-label">Voor leerlingen · economie</span>
         <h1>${NIV ? 'Wat wil je oefenen?' : 'In welke klas zit je?'}</h1>
         <div class="ll-niveaus${NIV ? ' klein' : ''}" role="group" aria-label="Kies je klas">
-          ${keuze.map(([n, naam, uitleg]) => `<a class="ll-niveau" href="?leerling&amp;niveau=${n}#/"${NIV === n ? ' aria-current="true"' : ''}><b>${NIV ? NIVEAUS[n] : naam}</b><span>${uitleg}</span></a>`).join('')}
+          ${keuze.map(([n, naam, uitleg]) => `<a class="ll-niveau" href="?leerling&amp;niveau=${n}${!NIV && location.hash.startsWith('#/start/') ? esc(location.hash) : '#/'}"${NIV === n ? ' aria-current="true"' : ''}><b>${NIV ? NIVEAUS[n] : naam}</b><span>${uitleg}</span></a>`).join('')}
         </div>
       </section>
       ${NIV ? `
-      ${groep('Begrippen', woorden)}
-      ${groep('Rekenen', rekenen)}
-      ${groep(APP_STORE ? 'Apps en games' : 'Games', apps, 'll-games')}
-      ${NIV === 'gt' ? `<section class="ll-examen">
+      ${groep('Begrippen', woorden, 'begrippen')}
+      ${groep('Rekenen', rekenen, 'rekenen')}
+      ${groep(APP_STORE ? 'Apps en games' : 'Games', apps, 'games', 'll-games')}
+      ${NIV === 'gt' ? `<section class="ll-examen" id="deel-examen">
         <div class="ll-examen-kop"><svg class="hoed" viewBox="0 0 48 48" aria-hidden="true">${HOED}</svg><div><h2>Examentraining</h2><p>Voor leerjaar 4, GL en TL.</p></div></div>
         <div class="ll-kaarten">${examen.map(kaart).join('')}</div>
       </section>` : ''}
-      ${groep('Meer', meer)}
+      ${groep('Meer', meer, 'meer')}
       ${isApp || !window.ALLEEN_LEERLING ? '' : `<details class="ll-installeer"><summary>Zet deze pagina als app op je telefoon</summary>
         <p><b>iPhone of iPad:</b> open de pagina in Safari, tik op Deel en kies “Zet op beginscherm”.</p>
         <p><b>Android of Chromebook:</b> open het menu van Chrome (⋮) en kies “Installeren” of “Toevoegen aan startscherm”.</p>
@@ -2121,6 +2144,7 @@
   function route() {
     const h = location.hash.replace(/^#\/?/, '');
     document.title = TITEL;
+    if (LEERLING) toonMenu(h);
     // Leerlingen: alleen de oefenpagina's, al het andere gaat naar hun startpagina.
     if (LEERLING && !/^(puzzels|puzzel|begrippenquiz|flashcards|leg-uit|begrippen|rekentrainer|leertips|oefenexamen|examenstof|examenroute|nakijkhulp|oude-examens)(\/|$)/.test(h)) leerlingHome();
     else if (h.startsWith('idee/')) detail(decodeURIComponent(h.slice(5)));
@@ -2146,6 +2170,7 @@
     else if (h === 'over') over();
     else home();
     window.scrollTo(0, 0);
+    if (LEERLING) naarDeel();
   }
   // Elke pagina apart tellen; de leerlingpagina's krijgen /leerling ervoor.
   const telPagina = () => tel((LEERLING ? '/leerling' : '') + '/' + location.hash.replace(/^#\/?/, ''));
