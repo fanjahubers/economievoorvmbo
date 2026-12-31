@@ -159,7 +159,7 @@ function verkocht(waar) {
     <div class="kaart"><table><tr><td>Omzet in Nederland</td><td class="goed">+ ${euro(e.omzet)}</td></tr>${waar !== 'NL' ? `<tr><td>Extra in ${LANDEN[waar].naam}</td><td class="${e.extra > 0 ? 'goed' : 'fout'}">${e.extra > 0 ? '+' : '−'} ${euro(Math.abs(e.extra))}</td></tr>` : ''}
     <tr><td>Bestelling</td><td class="fout">− ${euro(a.samen)}</td></tr><tr class="totaal"><td>Over van deze bestelling</td><td>${euro(e.winst)}</td></tr></table>${uitleg ? `<p>${uitleg}</p>` : ''}</div>
     ${chips({ s: e.s })}<button id="ga">Verder</button>`);
-  $('#ga').onclick = () => vraag(s.nu[s.niveau]);
+  $('#ga').onclick = () => vraag(wissel(s.nu[s.niveau], s.nu.id + s.niveau));
 }
 
 function vraag(q) {

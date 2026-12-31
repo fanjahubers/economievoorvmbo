@@ -123,7 +123,7 @@ function volgende() {
   s.i++;
   if (s.i < (s.inhaal ? REGELS.extra : REGELS.per)) return laatBericht();
   if (s.inhaal) return einde();
-  vraag(s.sommen[s.ronde]);
+  vraag(wissel(s.sommen[s.ronde], s.sommen[s.ronde].nr));
 }
 const naSom = () => {
   if (s.ronde < 2) { s.ronde++; return rondeStart(); }

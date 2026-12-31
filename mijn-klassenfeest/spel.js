@@ -120,7 +120,7 @@ function gebeurt() {
     const k = x.keuzes[b.dataset.i];
     kiesGebeurtenis(s, k);
     toon(`${balk()}${zaal(s, 'Dat is geregeld')}<h1>${k.u}</h1>${chips(k.g, k.s)}<div class="kaart"><p>${x.zit}</p></div><button id="ga">Verder</button>`);
-    $('#ga').onclick = () => vraag(s.sommen[s.i === 2 ? 0 : 1]);
+    $('#ga').onclick = () => { const q = s.sommen[s.i === 2 ? 0 : 1]; vraag(wissel(q, q.nr)); };
   }; });
 }
 

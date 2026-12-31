@@ -148,7 +148,7 @@ function situatie() {
 function gevolg(x, k, e) {
   toon(`${balk()}<p class="label">${x.titel}</p><h1>${k.k}</h1><p>${e.u}</p>${chips(e)}
     <div class="kaart"><h2>Zo zit het</h2><p>${x.zit}</p></div><button id="ga">Verder</button>`);
-  $('#ga').onclick = () => s.vraagNrs.includes(x.nr) && x[s.niveau] ? vraag(x[s.niveau]) : volgende();
+  $('#ga').onclick = () => s.vraagNrs.includes(x.nr) && x[s.niveau] ? vraag(wissel(x[s.niveau], parseInt(x.nr) + s.niveau)) : volgende();
 }
 function volgende() { const nul = opNul(s); if (nul) return hulpScherm(nul); situatie(); }
 

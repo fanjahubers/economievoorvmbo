@@ -131,7 +131,7 @@ function gebeurtenis() {
 function gevolg(x, k, e) {
   toon(`${balk()}<p class="label">${x.titel}</p><h1>${k.k}</h1><p>${k.u}</p>${chips(e)}${mensen(s.m, k.m)}
     <div class="kaart"><h2>Zo zit het</h2><p>${x.zit}</p></div><button id="ga">Verder</button>`);
-  $('#ga').onclick = () => vraag(x[s.niveau]);
+  $('#ga').onclick = () => vraag(wissel(x[s.niveau], x.nr + s.niveau));
 }
 
 function vraag(q) {
