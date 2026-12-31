@@ -1299,6 +1299,7 @@
         ['mijn-toekomst/', 'Mijn toekomst', 'Kies een droom en probeer die te halen voor je 26e.', 'Speel de game', 'var(--spel)', '<path d="M6 23L24 8l18 15M11 19v22h26V19M20 41V29h8v12"/>'],
         ['mijn-gemeente/', 'Mijn gemeente', 'Jij bent de baas van de gemeente. Maak je belofte waar in vier jaar.', 'Speel de game', 'var(--spel)', '<path d="M6 18L24 7l18 11zM11 18v19M20 18v19M28 18v19M37 18v19M6 41h36"/>'],
         ['mijn-webshop/', 'Mijn webshop', 'Koop slim in over de hele wereld en haal je doel.', 'Speel de game', 'var(--spel)', '<path d="M7 16l17-9 17 9v18l-17 9-17-9zM7 16l17 9 17-9M24 25v18"/>'],
+        ['mijn-bank/', 'Mijn bank', 'Leen geld uit aan bedrijven en clubs. Houd jij genoeg achter de hand?', 'Speel de game', 'var(--spel)', '<rect x="7" y="8" width="34" height="30" rx="4"/><circle cx="24" cy="23" r="7"/><path d="M24 12v4M24 30v4M13 38v4M35 38v4"/>'],
       ]),
     ];
     // Examentraining heeft een eigen kleur (zwart) en het afstudeerhoedje.
