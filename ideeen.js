@@ -26,7 +26,7 @@ const IDEEEN = [
       '<b>Uitleg (10 min):</b> een tekort gaat over één jaar, de staatsschuld is alles bij elkaar.',
       '<b>Drie jaar Muntland (15 min):</b> tweetallen vullen de tabel in. De schuld daalt een beetje, maar de quote veel meer. Hoe kan dat?',
       '<b>Jij bent de minister (15 min):</b> elke groep kiest maatregelen van samen minstens € 2 miljard en noemt wie het merkt.',
-      '<b>Afsluiting (5 min):</b> drie stellingen met wisbordjes.',
+      '<b>Afsluiting (5 min):</b> drie stellingen met wisbordjes, of laat leerlingen gaan staan of zitten.',
     ],
     materialen: ['Leerlingenblad (2 bladen)', 'Docentenhandleiding', 'Rekenmachine', 'Wisbordjes'],
     trucje: 'Speel eerst de escaperoom <a href="#/idee/escaperoom-overheid-begroting">Red de schatkist</a>. Dan kennen leerlingen Muntland al.',
@@ -260,7 +260,7 @@ const IDEEEN = [
     samenvatting: 'Bakkerij Bo vindt geen bakker, terwijl een kantoor veertig brieven krijgt voor één baan. Leerlingen ontdekken wat een krappe arbeidsmarkt met het loon doet, rekenen met fte en kiezen tussen een vaste en een flexibele baan.',
     leerdoel: 'Leerlingen kunnen vraag naar en aanbod van arbeid herkennen, uitleggen wat een krappe en een ruime arbeidsmarkt met het loon doen, rekenen met fte, een vaste en een flexibele baan vergelijken en betaald, onbetaald en zwart werk onderscheiden.',
     stappen: [
-      '<b>Instap (5 min):</b> "Wie heeft een bijbaan? Was die makkelijk te vinden?" Laat leerlingen raden waarom.',
+      '<b>Instap (5 min):</b> "Is een bijbaan nu makkelijk te vinden?" Laat leerlingen raden waarom.',
       '<b>Uitleg (10 min):</b> vraag naar en aanbod van arbeid, krap en ruim, en het loon als prijs van arbeid.',
       '<b>Opdracht 1 t/m 3 (15 min):</b> in tweetallen. Bespreek 2b: evenveel vacatures als werkzoekenden, en toch werkloosheid.',
       '<b>Opdracht 4 t/m 6 (15 min):</b> opdracht 5 is het nadenkertje. Laat eerst gokken welke baan meer oplevert.',
@@ -499,7 +499,7 @@ const IDEEEN = [
       "Hoe groot moet een buffer zijn?",
     ],
     materialen: [
-      "LessonUp-les voor les 1 (15 slides)",
+      "LessonUp-les voor les 1 (16 slides)",
       "Docentenhandleiding",
       "Opdrachtenboekje met logboek en rubric (30 punten)",
       "8 casuskaarten en 12 pechkaarten (knipvellen)",
@@ -535,12 +535,12 @@ const IDEEEN = [
       "Een bijbaan levert geld op, maar wat kost het je?",
     ],
     materialen: [
-      "LessonUp-les voor les 1 (15 slides)",
+      "LessonUp-les voor les 1 (16 slides)",
       "Opdrachtenboekje met logboek en rubric",
       "iPad of laptop voor rijksoverheid.nl en vacatures",
       "Rekenmachine",
     ],
-    trucje: "Laat leerlingen die al een bijbaan hebben in les 1 kort vertellen wat ze doen en verdienen. Dat motiveert de rest. De docentenhandleiding heeft een tabel met het minimumjeugdloon per 1 januari 2027; controleer de bedragen elk half jaar op rijksoverheid.nl.",
+    trucje: "Verzamel in les 1 samen zoveel mogelijk bijbanen op het bord. Vraag niet wat leerlingen zelf verdienen; reken met de bedragen uit de tabel. De docentenhandleiding heeft een tabel met het minimumjeugdloon per 1 januari 2027; controleer de bedragen elk half jaar op rijksoverheid.nl.",
     lessonupNoot: "De LessonUp-les is alleen voor les 1. Daarna werken leerlingen in het opdrachtenboekje.",
     lessonup: "https://www.lessonup.com/nl/channel/economievoorvmbo/lesson/2Nmzzh7NcXTqMm2PY",
     downloads: [
@@ -573,7 +573,7 @@ const IDEEEN = [
       "Is een aanbieding altijd voordelig voor familie Yilmaz?",
     ],
     materialen: [
-      "LessonUp-les voor les 1 (16 slides)",
+      "LessonUp-les voor les 1 (17 slides)",
       "Opdrachtenboekje met logboek",
       "Telefoon voor foto's van prijskaartjes",
       "Rekenmachine",
@@ -764,7 +764,7 @@ const IDEEEN = [
     samenvatting: "Hagelslag uit Ivoorkust, koffie uit Brazilië, een banaan uit Ecuador. Leerlingen zoeken uit waar hun ontbijt vandaan komt en ontdekken waarom de haven van Rotterdam zo belangrijk is.",
     leerdoel: "Leerlingen kunnen import, export en doorvoer uitleggen met voorbeelden uit hun eigen ontbijt en kunnen vertellen waarom Nederland een handelsland is.",
     stappen: [
-      "<b>Start (5 min):</b> \"Wat heb je vanochtend gegeten? Wat daarvan groeit in Nederland?\"",
+      "<b>Start (5 min):</b> \"Wat kun je allemaal eten bij een ontbijt? Wat daarvan groeit in Nederland?\"",
       "<b>Uitleg (10 min):</b> leg import, export en doorvoer uit.",
       "<b>Zoeken (15 min):</b> tweetallen zoeken met hints en de atlas het land en het werelddeel bij vijf ontbijtproducten.",
       "<b>Routes tekenen (10 min):</b> op de wereldkaart op het digibord trekken leerlingen lijnen van elk land naar Rotterdam.",
@@ -967,7 +967,7 @@ const IDEEEN = [
       '<b>Oefenen:</b> in tweetallen 6 aanbiedingen uit folders doorrekenen.',
       '<b>Afsluiten:</b> terug naar de instapvraag. Wie had het goed?',
     ],
-    materialen: ['Werkblad met 8 opgaven', 'Rekenmachine', 'Eventueel folders of foto\'s van aanbiedingen'],
+    materialen: ['Werkblad met 8 opgaven', 'Rekenmachine', 'Eventueel folders of foto\'s van aanbiedingen', 'Uitleg nodig? De LessonUp-les Procenten (andere opgaven dan op het werkblad)'],
     trucje: '2e halve prijs = 25% korting op twee producten. Laat ze dat zelf ontdekken met een product van € 10.',
     lessonup: 'https://www.lessonup.com/nl/channel/economievoorvmbo/lesson/a4ccGeTLbb88E4gbk',
     downloads: [{naam: 'Werkblad (printen)', url: 'materiaal/rekenles-procenten-uitverkoop.html'}, {naam: 'Docentenhandleiding (printen)', url: 'materiaal/rekenles-procenten-uitverkoop-docentenhandleiding.html'}],
@@ -1047,5 +1047,5 @@ IDEEEN.push(
   {"id": "werkvorm-vind-de-fout", "type": "Werkvorm", "titel": "Vind de fout", "onderwerp": "Werkvormen", "leerjaar": "vmbo BKGT 2-4", "duur": "flexibel", "datum": "2026-12-07", "samenvatting": "Word een foutenspeurder: vind de fout in een uitwerking, verbeter hem en leg uit wat er misging.", "leerdoel": "Een werkvorm die je bij elk onderwerp kunt gebruiken. De les in LessonUp legt de stappen uit aan de leerlingen.", "stappenKop": "In deze les", "stappen": ["Open de les in LessonUp en vul de vragen of stellingen in bij jouw onderwerp."], "materialen": ["Werkbladen", "Docentenhandleiding", "Digibord met LessonUp", "Vragen of stellingen bij jouw onderwerp"], "lessonup": "https://www.lessonup.com/nl/channel/economievoorvmbo/lesson/yPiGda6hufitrAEtZ", "downloads": [{"naam": "Werkbladen (printen)", "url": "materiaal/werkvorm-vind-de-fout.html"}, {"naam": "Docentenhandleiding (printen)", "url": "materiaal/werkvorm-vind-de-fout-docentenhandleiding.html"}]},
   {"id": "werkvorm-een-hoort-er-niet-bij", "type": "Werkvorm", "titel": "Eén hoort er niet bij", "onderwerp": "Werkvormen", "leerjaar": "vmbo BKGT 2-4", "duur": "flexibel", "datum": "2026-12-07", "samenvatting": "Vier woorden, drie horen bij elkaar. Welke is de vreemde eend? Goed voor begrippen.", "leerdoel": "Een werkvorm die je bij elk onderwerp kunt gebruiken. De les in LessonUp legt de stappen uit aan de leerlingen.", "stappenKop": "In deze les", "stappen": ["Open de les in LessonUp en vul de vragen of stellingen in bij jouw onderwerp."], "materialen": ["Werkbladen", "Docentenhandleiding", "Digibord met LessonUp", "Vragen of stellingen bij jouw onderwerp"], "lessonup": "https://www.lessonup.com/nl/channel/economievoorvmbo/lesson/dHd7XDmmQAYNKghhw", "downloads": [{"naam": "Werkbladen (printen)", "url": "materiaal/werkvorm-een-hoort-er-niet-bij.html"}, {"naam": "Docentenhandleiding (printen)", "url": "materiaal/werkvorm-een-hoort-er-niet-bij-docentenhandleiding.html"}]},
   {"id": "werkvorm-eerst-dacht-ik", "type": "Werkvorm", "titel": "Eerst dacht ik… nu denk ik…", "onderwerp": "Werkvormen", "leerjaar": "vmbo BKGT 2-4", "duur": "flexibel", "datum": "2026-12-07", "samenvatting": "Aan het begin en eind van de les opschrijven wat je denkt. Zo zie je hoe je denken verandert.", "leerdoel": "Een werkvorm die je bij elk onderwerp kunt gebruiken. De les in LessonUp legt de stappen uit aan de leerlingen.", "stappenKop": "In deze les", "stappen": ["Open de les in LessonUp en vul de vragen of stellingen in bij jouw onderwerp."], "materialen": ["Werkblad", "Docentenhandleiding", "Digibord met LessonUp", "Vragen of stellingen bij jouw onderwerp"], "lessonup": "https://www.lessonup.com/nl/channel/economievoorvmbo/lesson/TzBynCyvcEhkkDFZN", "downloads": [{"naam": "Werkblad (printen)", "url": "materiaal/werkvorm-eerst-dacht-ik.html"}, {"naam": "Docentenhandleiding (printen)", "url": "materiaal/werkvorm-eerst-dacht-ik-docentenhandleiding.html"}]},
-  {"id": "werkvorm-hoofdreken-bingo", "type": "Werkvorm", "ookType": ["Spel"], "titel": "Hoofdreken-bingo", "onderwerp": "Werkvormen", "leerjaar": "vmbo BKGT 2-4", "duur": "flexibel", "datum": "2026-12-07", "samenvatting": "Rekenen zonder rekenmachine: maak je eigen bingokaart en streep de antwoorden af.", "leerdoel": "Een werkvorm die je bij elk onderwerp kunt gebruiken. De les in LessonUp legt de stappen uit aan de leerlingen.", "stappenKop": "In deze les", "stappen": ["<b>Kaart invullen:</b> leerlingen zetten 16 van de 20 getallen in hun bingokaart.", "<b>Sommen voorlezen:</b> lees de sommen in willekeurige volgorde voor, zonder het antwoord te zeggen.", "<b>Bingo:</b> een rij, kolom of diagonaal vol? Controleer met de antwoordtabel.", "<b>Nabespreken:</b> laat een leerling voordoen hoe hij een lastige som uit zijn hoofd uitrekende."], "materialen": ["Docentenhandleiding", "Bingokaarten (4 per A4)", "Of: de LessonUp-les op het digibord"], "lessonup": "https://www.lessonup.com/nl/channel/economievoorvmbo/lesson/ZwRYa4jEMxXrRta3D", "downloads": [{"naam": "Bingokaarten (printen)", "url": "materiaal/werkvorm-hoofdreken-bingo.html"}, {"naam": "Docentenhandleiding (printen)", "url": "materiaal/werkvorm-hoofdreken-bingo-docentenhandleiding.html"}], "trucje": "Zet een vinkje bij elke som die je voorleest. Dan kun je een bingo snel controleren."}
+  {"id": "werkvorm-hoofdreken-bingo", "type": "Werkvorm", "ookType": ["Spel"], "titel": "Hoofdreken-bingo", "onderwerp": "Werkvormen", "leerjaar": "vmbo BKGT 2-4", "duur": "flexibel", "datum": "2026-12-07", "samenvatting": "Rekenen zonder rekenmachine: maak je eigen bingokaart en streep de antwoorden af.", "leerdoel": "Een werkvorm die je bij elk onderwerp kunt gebruiken. De les in LessonUp legt de stappen uit aan de leerlingen.", "stappenKop": "In deze les", "stappen": ["<b>Kaart invullen:</b> leerlingen zetten 16 van de 20 getallen in hun bingokaart.", "<b>Sommen voorlezen:</b> lees de sommen in willekeurige volgorde voor, zonder het antwoord te zeggen.", "<b>Bingo:</b> een rij, kolom of diagonaal vol? Controleer met de antwoordtabel.", "<b>Nabespreken:</b> laat een leerling voordoen hoe hij een lastige som uit zijn hoofd uitrekende."], "materialen": ["Docentenhandleiding", "Bingokaarten (4 per A4)", "Of: de LessonUp-les op het digibord (eigen kaart van 9 vakjes en andere sommen, dus zonder de geprinte kaarten)"], "lessonup": "https://www.lessonup.com/nl/channel/economievoorvmbo/lesson/ZwRYa4jEMxXrRta3D", "downloads": [{"naam": "Bingokaarten (printen)", "url": "materiaal/werkvorm-hoofdreken-bingo.html"}, {"naam": "Docentenhandleiding (printen)", "url": "materiaal/werkvorm-hoofdreken-bingo-docentenhandleiding.html"}], "trucje": "Zet een vinkje bij elke som die je voorleest. Dan kun je een bingo snel controleren."}
 );
