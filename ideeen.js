@@ -295,7 +295,7 @@ const IDEEEN = [
     downloads: [{naam: 'Werkbladen (printen)', url: 'materiaal/les-sociale-zekerheid.html'}, {naam: 'Docentenhandleiding (printen)', url: 'materiaal/les-sociale-zekerheid-docentenhandleiding.html'}],
   },
   {
-    id: 'les-geld-en-betalen', lesdias: [{ id: 'eurobiljet', titel: 'Is je oude briefje van 50 straks niks waard?' }, { id: 'cadeaukaart', titel: 'Cadeaukaart = geld?' }], doelen: ['EC/K/4A'],
+    id: 'les-geld-en-betalen', lesdias: [{ id: 'sportschool', titel: 'Wat kost één keer sporten?' }, { id: 'eurobiljet', titel: 'Is je oude briefje van 50 straks niks waard?' }], doelen: ['EC/K/4A'],
     type: 'Theorieles',
     titel: 'Geld en betalen',
     onderwerp: 'Consumeren, geld en banken',
