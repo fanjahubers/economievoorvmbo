@@ -1025,6 +1025,12 @@ button.fc-kaart { cursor: pointer; }
 .fc-knoppen { justify-content: center; margin-top: 16px; }
 @media (prefers-reduced-motion: no-preference) { .fc-kaart.om { animation: fc-om .25s ease-out; } @keyframes fc-om { from { transform: rotateX(60deg); opacity: .3; } } }
 
+/* Passende lesdia bij een lesidee */
+.les-lesdia { margin: 14px 0 16px; font-size: 16px; line-height: 1.4; }
+.les-lesdia .label { display: block; }
+.les-lesdia a { display: block; margin-top: 6px; color: var(--navy); font-weight: 600; }
+@media print { .les-lesdia { display: none; } }
+
 /* Passende lesdia bij een lesopening */
 .dag-lesdia { display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: center; max-width: 620px; margin: 22px 0 0; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 20px; color: var(--muted); font-size: 15px; line-height: 1.45; text-decoration: none; }
 .dag-lesdia img { width: 100%; height: auto; border-radius: 10px; display: block; }

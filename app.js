@@ -577,6 +577,7 @@
               ? `<a class="knop" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.naam)} ↗</a>`
               : `<a class="knop" href="${esc(d.url)}">${esc(d.naam)}</a>`).join('')}
             ${!i.lessonup && !(i.downloads || []).length ? '<p>Materiaal volgt binnenkort.</p>' : ''}
+            ${i.lesdias ? `<p class="les-lesdia"><span class="label">TikTok hierbij</span>${i.lesdias.map((d) => `<a href="https://onderwijsontwikkelaar.nl/lesdias/#${esc(d.id)}" target="_blank" rel="noopener">${esc(d.titel)} ↗</a>`).join('')}</p>` : ''}
             <button type="button" class="knop licht" id="afdrukken">Afdrukken</button>
           </div>
         </aside>
