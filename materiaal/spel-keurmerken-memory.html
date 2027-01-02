@@ -11,6 +11,10 @@
   .naamk { background: #eaf4fc; }
   .betek { background: #fff6d1; }
   .kaartjes > div { min-height: 36mm; }
+  #plakken > div { min-height: 33mm; }
+  .plak { background: #fff; display: flex; flex-direction: column; gap: 4px; }
+  .plakvak { flex: 1; min-height: 21mm; border: 2px dashed #9db4c8; border-radius: 8px; }
+  .plaknaam { font-size: 12px; text-align: center; }
 </style>
 </head>
 <body>
@@ -26,6 +30,13 @@
   <div class="vel-kop"><div><span class="label">Spel · knipvel 2</span><h1>Betekeniskaartjes (geel)</h1></div><img src="../logo.svg" alt=""></div>
   <div class="kaartjes" id="betekenissen"></div>
   <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel betekenissen</span></div>
+</section>
+
+<section class="vel">
+  <div class="vel-kop"><div><span class="label">Spel · knipvel 3 (extra)</span><h1>Kaartjes voor echte keurmerken</h1></div><img src="../logo.svg" alt=""></div>
+  <p>Knip keurmerken uit verpakkingen en plak ze op het goede kaartje. Speel daarna memory met deze kaartjes en de gele.</p>
+  <div class="kaartjes" id="plakken"></div>
+  <div class="voet"><span>economievoorvmbo.nl</span><span>Knipvel echte keurmerken</span></div>
 </section>
 
 <section class="vel">
@@ -64,6 +75,8 @@
   ];
   document.getElementById('namen').innerHTML = paren.map(([n]) =>
     `<div class="naamk"><span class="label">Keurmerk of label</span><span class="groot" style="font-size:19px">${n}</span></div>`).join('');
+  document.getElementById('plakken').innerHTML = paren.map(([n]) =>
+    `<div class="plak"><span class="plakvak"></span><span class="plaknaam">${n.replace('<br>', ' ')}</span></div>`).join('');
   const volgorde = [5, 0, 9, 3, 11, 7, 1, 10, 4, 8, 2, 6];
   document.getElementById('betekenissen').innerHTML = volgorde.map((i) =>
     `<div class="betek"><span class="label">Betekenis</span><span>${paren[i][1]}</span></div>`).join('');
