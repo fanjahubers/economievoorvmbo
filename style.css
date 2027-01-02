@@ -1111,3 +1111,34 @@ button.fc-kaart { cursor: pointer; }
 
 /* Heel smalle telefoons: lange kopjes passen in het blok Examentraining. */
 @media (max-width: 360px) { .ll-examen .ll-kaart h2 { font-size: 16px; } }
+
+/* Startpagina voor leerlingen compacter: kleinere blokken, icoon naast de titel, 3 of 4 naast elkaar. */
+@media (min-width: 721px) {
+  .ll-groep .ll-kaarten, .ll-examen .ll-kaarten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ll-groep .ll-kaarten { margin-bottom: 30px; }
+  .ll-groep .ll-kaart, .ll-examen .ll-kaart { display: grid; grid-template-columns: 34px 1fr; grid-template-rows: auto 1fr auto; column-gap: 12px; align-items: center; padding: 16px 20px; border-radius: 20px; }
+  .ll-groep .ll-kaart svg, .ll-examen .ll-kaart svg { width: 34px; height: 34px; }
+  .ll-groep .ll-kaart h2, .ll-examen .ll-kaart h2 { font-size: 20px; line-height: 1.2; margin: 0; }
+  .ll-groep .ll-kaart p, .ll-examen .ll-kaart p { grid-column: 1 / -1; align-self: start; font-size: 16px; line-height: 1.4; margin: 8px 0; }
+  .ll-groep .ll-start, .ll-examen .ll-start { grid-column: 1 / -1; font-size: 16px; }
+  .ll-groep .ll-kaart:last-child:nth-child(odd) { grid-column: auto; }
+  .ll-examen .ll-kaarten:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
+  .ll-examen { padding: 26px 28px 28px; margin-bottom: 30px; }
+  .ll-examen-kop { margin-bottom: 16px; }
+  .ll-groep .ll-kaarten:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ll-groep .ll-kaarten:has(> :nth-child(4):last-child) .ll-kaart { grid-template-rows: 48px 1fr auto; }
+}
+@media (min-width: 721px) and (max-width: 1000px) {
+  .ll-groep .ll-kaarten:has(> :nth-child(4):last-child), .ll-examen .ll-kaarten { grid-template-columns: 1fr 1fr; }
+  .ll-groep .ll-kaarten:has(> :nth-child(4):last-child) .ll-kaart { grid-template-rows: auto 1fr auto; }
+}
+@media (max-width: 720px) {
+  .ll-groep:not(.ll-games) .ll-kaarten { gap: 8px; margin-bottom: 28px; }
+  .ll-groep:not(.ll-games) .ll-kaart, .ll-examen .ll-kaart { grid-template-columns: 34px 1fr; column-gap: 12px; padding: 12px 16px; border-radius: 18px; }
+  .ll-groep:not(.ll-games) .ll-kaart svg, .ll-examen .ll-kaart svg { width: 34px; height: 34px; }
+  .ll-groep:not(.ll-games) .ll-kaart h2, .ll-examen .ll-kaart h2 { font-size: 18px; }
+  .ll-groep:not(.ll-games) .ll-kaart p, .ll-examen .ll-kaart p { font-size: 15px; line-height: 1.35; margin-bottom: 2px; }
+  .ll-examen .ll-kaarten { gap: 8px; }
+  .ll-groep:not(.ll-games) .ll-start, .ll-examen .ll-start { font-size: 15px; }
+  .ll-games .ll-kaarten, .ll-examen { margin-bottom: 28px; }
+}

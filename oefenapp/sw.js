@@ -1,6 +1,6 @@
 // Zorgt dat de leerlingpagina ook zonder internet werkt. Met internet wordt altijd eerst de nieuwste versie opgehaald.
 // Nieuw bestand op de leerlingpagina? Zet het in BESTANDEN en verhoog het nummer in NAAM.
-const NAAM = 'evv-leerling-11';
+const NAAM = 'evv-leerling-12';
 const BESTANDEN = ['./', 'style.css', 'fonts/lettertypen.css', 'fonts/inter-latin.woff2', 'fonts/space-grotesk-latin.woff2', 'logo.svg', 'img/maatje.svg', 'leerling.webmanifest', 'img/app-192.png',
   'teller.js', 'ideeen.js', 'dagopeningen.js', 'begrippen.js', 'begrippen-klas2.js', 'quizvragen.js', 'qrcode.js', 'puzzels.js', 'puzzel.js', 'formules.js', 'rekentrainer.js', 'leertips.js', 'oefenexamen.js', 'examenstof.js', 'eindtermen.js', 'app.js'];
 const basis = new URL('./', self.location).href;
